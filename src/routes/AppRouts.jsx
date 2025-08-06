@@ -1,0 +1,93 @@
+import { Routes, Route } from "react-router-dom";
+
+import FombuilderPage from "../pages/FombuilderPage";
+import { ClaimsPage } from "../pages/ClaimsPage";
+import AssignSurveyorPage from "../pages/AssignSurveyorPage";
+import ApprovalsPage from "../pages/ApprovalsPage";
+import InvoicePage from "../pages/InvoicePage";
+import SettingPage from "../pages/SettingPage";
+import { DashBoardPage } from "../pages/DashBoardPage";
+import SignInPage from "../pages/SignInPage";
+import TimelinePage from "../pages/TimeLinePage";
+import { MailInboxPage } from "../pages/MailInboxPage";
+
+// Timeline steps
+import Surveyor from "../components/survey/Surwayer";
+import Appointment from "../components/claim/Appointment";
+import LOR from "../components/forms/LOR";
+import ILP from "../components/forms/ILP";
+import Consent from "../components/forms/Consent";
+import FSR from "../components/forms/FSR";
+import Invoice from "../components/forms/Invoice";
+import Assessment from "../components/forms/Assessment";
+import BBND_DBND from "../components/forms/BBND-DBND";
+import Delivery from "../components/forms/Delivery";
+import Reconciliation from "../components/forms/Reconciliation";
+import Close from "../components/forms/Close";
+import AssignmentApproval from "../components/Approvals/Assignment-Approval";
+import CreditLimitApproval from "../components/Approvals/CreditLimit-Approval";
+import PolicyDocApproval from "../components/Approvals/PolicyDoc-Approval";
+import CustomerApproval from "../components/Approvals/Customer-Approval";
+import CustomerLORApproval from "../components/Approvals/CustomerLOR-Approval";
+import ILA_PSR_Approval from "../components/Approvals/ILA-PSR_Approval";
+import LORApproval from "../components/Approvals/LOR-Approval";
+import InvoiceApproval from "../components/Approvals/Invoice-Approval";
+import SBCApproval from "../components/Approvals/SBC-Approval";
+import Demo from "../components/Approvals/Demo";
+import FormList from "../formbuilder/components/FormList/FormList";
+import FormView from "../formbuilder/components/FormView/FormView";
+// import FormBuilder from "../formbuilder/components/FormBuilder/FormBuilder";
+
+const AppRoutes = () => {
+  return (
+    <Routes>
+      {/* Main Routes */}
+      <Route path="/" element={<DashBoardPage />} />
+      <Route path="/dashboard" element={<DashBoardPage />} />
+      <Route path="/claims" element={<ClaimsPage />} />
+      <Route path="/assign-surveyor" element={<AssignSurveyorPage />} />
+      <Route path="/approvals" element={<ApprovalsPage />} />
+      <Route path="/invoice" element={<InvoicePage />} />
+      <Route path="/form-builder" element={<FombuilderPage />} />
+      <Route path="/setting" element={<SettingPage />} />
+      <Route path="/signin" element={<SignInPage />} />
+      <Route path="/mail-inbox" element={<MailInboxPage />} />
+      <Route path="/forms" element={<FormList />} />
+              <Route path="/forms/:formId" element={<FormView />} />
+            {/* <Route path="/edit/:formId" element={<FormBuilder />} /> */}
+
+      {/* Timeline Route with nested pages */}
+      <Route path="/timeline" element={<TimelinePage />}>
+        <Route path="claims" element={<ClaimsPage />} />
+        <Route path="assign-surveyor" element={<AssignSurveyorPage />} />
+        <Route path="surveyor" element={<Surveyor />} />
+        <Route path="appointment" element={<Appointment />} />
+        <Route path="lor" element={<LOR />} />
+        <Route path="ilp" element={<ILP />} />
+        <Route path="consent" element={<Consent />} />
+        <Route path="fsr" element={<FSR />} />
+        <Route path="invoice" element={<Invoice />} />
+        <Route path="assessment" element={<Assessment />} />
+        <Route path="bbnd-dbnd" element={<BBND_DBND />} />
+        <Route path="delivery" element={<Delivery />} />
+        <Route path="reconciliation" element={<Reconciliation />} />
+        <Route path="close" element={<Close />} />
+      </Route>
+
+      <Route path="/approvals" element={<ApprovalsPage />}>
+        <Route index element={<Demo />} />
+        <Route path="ila-psr-approval" element={<ILA_PSR_Approval />} />
+        <Route path="lor-approval" element={<LORApproval />} />
+        <Route path="invoice-approval" element={<InvoiceApproval />} />
+        <Route path="sbc-approval" element={<SBCApproval />} />
+        <Route path="assignment-approval" element={<AssignmentApproval />} />
+        <Route path="credit-limit-approval" element={<CreditLimitApproval />} />
+        <Route path="policy-doc-approval" element={<PolicyDocApproval />} />
+        <Route path="customer-approval" element={<CustomerApproval />} />
+        <Route path="customer-lor-approval" element={<CustomerLORApproval />} />
+      </Route>
+    </Routes>
+  );
+};
+
+export default AppRoutes;
