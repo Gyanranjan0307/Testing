@@ -29,7 +29,7 @@ const App = () => {
     <MsalProvider instance={msalInstance}>
       <div className="min-h-screen flex flex-col bg-gray-50  ">
         {/* Header at the top (full-width) */}
-        <div className="flex flex-col flex-1 fixed top-0 left-0 right-0 z-50">
+        <div className="flex flex-col flex-1 fixed top-0 left-0  z-50">
         <Header />
         </div>
         {/* Body: Sidebar + Main content */}

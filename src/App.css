@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+.react-datepicker {
+    font-family: inherit;
+    border-radius: 10px;
+  }
+  
+  .react-datepicker__day--selected,
+  .react-datepicker__day--keyboard-selected,
+  .react-datepicker__time-list-item--selected {
+    background-color: #3b82f6;
+    color: white;
+  }
+  

@@ -138,7 +138,7 @@ export function getDefaultProps(type) {
       case "date":
         return {
           ...commonProps,
-          label: "Date",
+          label: "Date & Time",
           value: "",
           min: "",
           max: "",

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 const PreviewModal = ({
   isOpen,
   onClose,
@@ -157,34 +157,79 @@ const PreviewModal = ({
             placeholder={props.placeholder}
           />
         );
-      case "toggle":
+      case "toggle": {
+        const [isChecked, setIsChecked] = useState(props.checked || false);
+        const onLabel = props.onLabel || "ON";
+        const offLabel = props.offLabel || "OFF";
+
         return (
-          <div className="flex items-center">
-            <label className="inline-flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                className="sr-only peer"
-                required={props.required}
-              />
-              <div className="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-            </label>
-            <span className="ml-3 text-sm text-gray-700">
+          <div className="flex items-center  gap-4">
+            {/* Field Label */}
+            <span className={`text-sm font-medium ${props.disabled ? 'text-gray-400' : 'text-gray-700'}`}>
               {props.label}
               {props.required && <span className="text-red-500 ml-1">*</span>}
             </span>
+
+            {/* Toggle */}
+            <label className="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                className="sr-only"
+                checked={isChecked}
+                onChange={(e) => {
+                  setIsChecked(e.target.checked);
+                  props.onChange?.(e.target.checked);
+                }}
+                disabled={props.disabled}
+                required={props.required}
+              />
+
+              {/* Track with labels */}
+              <div
+                className={`w-20 h-8 rounded-full relative transition-colors duration-200
+                    ${isChecked ? "bg-blue-600" : "bg-gray-300"}
+                    ${props.disabled ? "opacity-50 cursor-not-allowed" : ""}
+                  `}
+              >
+                {/* ON Label (visible when checked) */}
+                <span
+                  className={`absolute left-2 top-1/2 transform -translate-y-1/2 text-xs font-semibold
+                      ${isChecked ? "text-white" : "text-transparent"}
+                    `}
+                >
+                  {onLabel}
+                </span>
+
+                {/* OFF Label (visible when not checked) */}
+                <span
+                  className={`absolute right-2 top-1/2 transform -translate-y-1/2 text-xs font-semibold
+                      ${isChecked ? "text-transparent" : "text-gray-700"}
+                    `}
+                >
+                  {offLabel}
+                </span>
+              </div>
+
+              {/* Thumb */}
+              <div
+                className={`absolute top-1 w-6 h-6 bg-white rounded-full transition-transform duration-200
+                    ${isChecked ? "translate-x-14" : "translate-x-1"}
+                    ${props.disabled ? "opacity-70" : ""}
+                  `}
+              />
+            </label>
           </div>
         );
+      }
+
       case "button":
         return (
           <button
             type={props.buttonType || "button"}
-            className={`px-4 py-2 rounded-md font-medium text-white bg-${
-              props.color || "blue"
-            }-600 hover:bg-${
-              props.color || "blue"
-            }-700 focus:outline-none focus:ring-2 focus:ring-${
-              props.color || "blue"
-            }-500 focus:ring-offset-2`}
+            className={`px-4 py-2 rounded-md font-medium text-white bg-${props.color || "blue"
+              }-600 hover:bg-${props.color || "blue"
+              }-700 focus:outline-none focus:ring-2 focus:ring-${props.color || "blue"
+              }-500 focus:ring-offset-2`}
           >
             {props.text || "Button"}
           </button>
@@ -208,11 +253,9 @@ const PreviewModal = ({
         };
         return (
           <HeaderTag
-            className={`${sizeClasses[props.size || "2xl"]} ${
-              weightClasses[props.weight || "bold"]
-            } text-${props.color || "gray"}-900 text-${
-              props.align || "left"
-            } my-2`}
+            className={`${sizeClasses[props.size || "2xl"]} ${weightClasses[props.weight || "bold"]
+              } text-${props.color || "gray"}-900 text-${props.align || "left"
+              } my-2`}
           >
             {props.text || "Header"}
           </HeaderTag>
@@ -227,11 +270,9 @@ const PreviewModal = ({
         };
         return (
           <p
-            className={`${labelSizeClasses[props.size || "base"]} font-${
-              props.weight || "normal"
-            } text-${props.color || "gray"}-900 text-${props.align || "left"} ${
-              props.margin || "mb-4"
-            } ${props.padding || "p-2"}`}
+            className={`${labelSizeClasses[props.size || "base"]} font-${props.weight || "normal"
+              } text-${props.color || "gray"}-900 text-${props.align || "left"} ${props.margin || "mb-4"
+              } ${props.padding || "p-2"}`}
           >
             {props.text || "Label"}
           </p>
@@ -270,47 +311,47 @@ const PreviewModal = ({
             />
           </div>
         );
-        case "file-multiple":
-          return (
-            <div className="flex flex-col space-y-2">
-              <label className="text-sm font-medium text-gray-700">
-                {props.label || "Upload Files"}{" "}
-                {props.required && <span className="text-red-500">*</span>}
-              </label>
-              <input
-                type="file"
-                multiple
-                accept={props.accept || "*/*"}
-                required={props.required}
-                className="block w-full text-sm text-gray-900 file:mr-4 file:py-2 file:px-4
+      case "file-multiple":
+        return (
+          <div className="flex flex-col space-y-2">
+            <label className="text-sm font-medium text-gray-700">
+              {props.label || "Upload Files"}{" "}
+              {props.required && <span className="text-red-500">*</span>}
+            </label>
+            <input
+              type="file"
+              multiple
+              accept={props.accept || "*/*"}
+              required={props.required}
+              className="block w-full text-sm text-gray-900 file:mr-4 file:py-2 file:px-4
                   file:rounded-md file:border-0 file:text-sm file:font-semibold
                   file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100"
-                onChange={(e) => {
-                  const files = Array.from(e.target.files);
-                  if (props.previewImages) {
-                    const previewsContainer = document.getElementById(`file-preview-${component.id}`);
-                    if (previewsContainer) {
-                      previewsContainer.innerHTML = "";
-                      files.forEach((file) => {
-                        if (file.type.startsWith("image/")) {
-                          const reader = new FileReader();
-                          reader.onload = () => {
-                            const img = document.createElement("img");
-                            img.src = reader.result;
-                            img.className = "w-20 h-20 object-cover rounded mr-2";
-                            previewsContainer.appendChild(img);
-                          };
-                          reader.readAsDataURL(file);
-                        }
-                      });
-                    }
+              onChange={(e) => {
+                const files = Array.from(e.target.files);
+                if (props.previewImages) {
+                  const previewsContainer = document.getElementById(`file-preview-${component.id}`);
+                  if (previewsContainer) {
+                    previewsContainer.innerHTML = "";
+                    files.forEach((file) => {
+                      if (file.type.startsWith("image/")) {
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                          const img = document.createElement("img");
+                          img.src = reader.result;
+                          img.className = "w-20 h-20 object-cover rounded mr-2";
+                          previewsContainer.appendChild(img);
+                        };
+                        reader.readAsDataURL(file);
+                      }
+                    });
                   }
-                }}
-              />
-              <div id={`file-preview-${component.id}`} className="flex gap-2 mt-2 flex-wrap"></div>
-            </div>
-          );
-        
+                }
+              }}
+            />
+            <div id={`file-preview-${component.id}`} className="flex gap-2 mt-2 flex-wrap"></div>
+          </div>
+        );
+
       case "divider":
         const dividerStyles = {
           solid: "border-solid",
@@ -323,20 +364,17 @@ const PreviewModal = ({
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                   <div
-                    className={`w-full border-t border-${
-                      props.color || "gray"
-                    }-300 ${dividerStyles[props.type || "solid"]}`}
+                    className={`w-full border-t border-${props.color || "gray"
+                      }-300 ${dividerStyles[props.type || "solid"]}`}
                   ></div>
                 </div>
                 <div
-                  className={`relative flex justify-${
-                    props.labelPosition || "center"
-                  }`}
+                  className={`relative flex justify-${props.labelPosition || "center"
+                    }`}
                 >
                   <span
-                    className={`px-2 bg-white text-sm text-${
-                      props.color || "gray"
-                    }-500`}
+                    className={`px-2 bg-white text-sm text-${props.color || "gray"
+                      }-500`}
                   >
                     {props.label}
                   </span>
@@ -344,9 +382,8 @@ const PreviewModal = ({
               </div>
             ) : (
               <hr
-                className={`border-t border-${props.color || "gray"}-300 ${
-                  dividerStyles[props.type || "solid"]
-                } my-${props.spacing || "4"}`}
+                className={`border-t border-${props.color || "gray"}-300 ${dividerStyles[props.type || "solid"]
+                  } my-${props.spacing || "4"}`}
               />
             )}
           </div>
@@ -397,59 +434,59 @@ const PreviewModal = ({
                   selectedTableFields.includes(c.id)
                 );
 
-                if (isTableRow) {
-                  const wasNotPrevTable =
-                    rowIndex > 0 &&
-                    !sortedRows[rowIndex - 1].every((c) =>
-                      selectedTableFields.includes(c.id)
-                    );
-                
-                  const columnCount = rowComponents.length;
-                  const columnWidth = `${100 / columnCount}%`;
-                
-                  return (
-                    <div key={rowIndex} className={`w-full ${wasNotPrevTable ? "mt-6" : ""}`}>
-                      <table className="w-full table-fixed border-collapse border border-gray-300">
-                        <tbody>
-                          <tr>
-                            {rowComponents.map((component) => (
-                              <td
-                                key={component.id}
-                                style={{ width: columnWidth }}
-                                className="border border-gray-300 p-3 align-top"
-                              >
-                                {![ "checkbox", "radio", "button", "header", "label", "divider", "file", "file-multiple" ].includes(component.type) && (
-                                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                                    {component.props.label}
-                                    {component.props.required && (
-                                      <span className="text-red-500 ml-1">*</span>
-                                    )}
-                                  </label>
-                                )}
-                
-                                {component.props.description && (
-                                  <p className="text-xs text-gray-500 mb-1">
-                                    {component.props.description}
-                                  </p>
-                                )}
-                
-                                {renderField(component)}
-                
-                                {component.props.helperText && (
-                                  <p className="mt-1 text-xs text-gray-500 mb-0">
-                                    {component.props.helperText}
-                                  </p>
-                                )}
-                              </td>
-                            ))}
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
+              if (isTableRow) {
+                const wasNotPrevTable =
+                  rowIndex > 0 &&
+                  !sortedRows[rowIndex - 1].every((c) =>
+                    selectedTableFields.includes(c.id)
                   );
-                }
-                
-                
+
+                const columnCount = rowComponents.length;
+                const columnWidth = `${100 / columnCount}%`;
+
+                return (
+                  <div key={rowIndex} className={`w-full ${wasNotPrevTable ? "mt-6" : ""}`}>
+                    <table className="w-full table-fixed border-collapse border border-gray-300">
+                      <tbody>
+                        <tr>
+                          {rowComponents.map((component) => (
+                            <td
+                              key={component.id}
+                              style={{ width: columnWidth }}
+                              className="border border-gray-300 p-3 align-top"
+                            >
+                              {!["checkbox", "radio", "button", "header", "label", "divider", "file", "file-multiple"].includes(component.type) && (
+                                <label className="block text-sm font-medium text-gray-700 mb-1">
+                                  {component.props.label}
+                                  {component.props.required && (
+                                    <span className="text-red-500 ml-1">*</span>
+                                  )}
+                                </label>
+                              )}
+
+                              {component.props.description && (
+                                <p className="text-xs text-gray-500 mb-1">
+                                  {component.props.description}
+                                </p>
+                              )}
+
+                              {renderField(component)}
+
+                              {component.props.helperText && (
+                                <p className="mt-1 text-xs text-gray-500 mb-0">
+                                  {component.props.helperText}
+                                </p>
+                              )}
+                            </td>
+                          ))}
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
+
+
               return (
                 <div
                   key={rowIndex}
@@ -460,9 +497,8 @@ const PreviewModal = ({
                   {rowComponents.map((component) => (
                     <div
                       key={component.id}
-                      className={`${
-                        component.type === "button" ? "flex items-end" : ""
-                      }`}
+                      className={`${component.type === "button" ? "flex items-end" : ""
+                        }`}
                     >
                       {![
                         "checkbox",
@@ -474,13 +510,13 @@ const PreviewModal = ({
                         "file",
                         "file-multiple"
                       ].includes(component.type) && (
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                          {component.props.label}
-                          {component.props.required && (
-                            <span className="text-red-500 ml-1">*</span>
-                          )}
-                        </label>
-                      )}
+                          <label className="block text-sm font-medium text-gray-700 mb-1">
+                            {component.props.label}
+                            {component.props.required && (
+                              <span className="text-red-500 ml-1">*</span>
+                            )}
+                          </label>
+                        )}
 
                       {component.props.description && (
                         <p className="text-xs text-gray-500 mb-1">

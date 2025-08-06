@@ -394,9 +394,7 @@ const {
         </div>
 
         <div className="w-80 bg-white border-l flex flex-col h-full">
-          <div className="p-4 border-b">
-            <h2 className="text-lg font-semibold">Properties</h2>
-          </div>
+         
           <div className="flex-1 overflow-y-auto">
             <PropertyPanel
               selectedComponent={components.find(

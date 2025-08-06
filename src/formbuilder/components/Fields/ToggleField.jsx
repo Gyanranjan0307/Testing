@@ -1,36 +1,63 @@
 import React from 'react';
 
-const ToggleField = ({ label, required, checked, onChange }) => {
+const ToggleField = ({
+  label,
+  required,
+  checked,
+  onChange,
+  disabled,
+  onLabel = 'ON',
+  offLabel = 'OFF',
+}) => {
+  // Dynamic padding for label length
+  const padding = Math.max(onLabel.length, offLabel.length) * 0.25 + 1;
+
   return (
-    <div className="flex items-center justify-between">
-      <label className="flex items-center cursor-pointer">
-        <div className="mr-3">
-          <span className="text-sm font-medium text-gray-700">
-            {label} {required && <span className="text-red-500">*</span>}
+    <div className="flex items-center justify-between w-full">
+      {/* Label */}
+      {label && (
+        <span className={`text-sm font-medium ${disabled ? 'text-gray-400' : 'text-gray-700'}`}>
+          {label}
+          {required && <span className="text-red-500 ml-1">*</span>}
+        </span>
+      )}
+
+      {/* Toggle Switch */}
+      <label className="relative inline-flex items-center cursor-pointer">
+        <input
+          type="checkbox"
+          className="sr-only"
+          checked={checked}
+          onChange={(e) => !disabled && onChange?.(e.target.checked)}
+          disabled={disabled}
+          required={required}
+        />
+        <div
+          className={`h-8 rounded-full transition-colors duration-200 flex items-center ${
+            checked ? 'bg-blue-600 justify-end' : 'bg-gray-300 justify-start'
+          } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+          style={{
+            paddingLeft: `${padding}rem`,
+            paddingRight: `${padding}rem`,
+            minWidth: `${padding * 2 + 2}rem`,
+          }}
+        >
+          <span
+            className={`text-xs font-semibold ${
+              checked ? 'text-white' : 'text-gray-600'
+            }`}
+          >
+            {checked ? onLabel : offLabel}
           </span>
         </div>
-        <div className="relative">
-          <input
-            type="checkbox"
-            className="sr-only"
-            checked={checked}
-            onChange={(e) => onChange(e.target.checked)}
-            required={required}
-          />
-          <div
-            className={`block w-14 h-8 rounded-full transition-colors duration-200 ease-in-out ${
-              checked ? 'bg-blue-600' : 'bg-gray-200'
-            }`}
-          />
-          <div
-            className={`absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition-transform duration-200 ease-in-out ${
-              checked ? 'transform translate-x-6' : ''
-            }`}
-          />
-        </div>
+        <div
+          className={`absolute top-1 w-6 h-6 bg-white rounded-full transition-all duration-200 ${
+            checked ? 'right-1' : 'left-1'
+          } ${disabled ? 'opacity-70' : ''}`}
+        />
       </label>
     </div>
   );
 };
 
-export default ToggleField; 
+export default ToggleField;

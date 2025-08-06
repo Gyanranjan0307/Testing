@@ -3,8 +3,9 @@ import React from 'react';
 const DefaultProperties = ({ component, onUpdate }) => {
   // Components that can have validation
   const validatableComponents = [
-    "input", "email", "password", "number", "textarea", 
-    "checkbox", "radio", "select", "date","image", "file", "file-multiple"
+    "input", "email", "password", "number", "textarea",
+    "checkbox", "radio", "select", "date", "image", "file", "file-multiple",
+    "toggle"
   ];
 
   return (
@@ -64,11 +65,11 @@ const DefaultProperties = ({ component, onUpdate }) => {
               className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
-          
+
         </>
       )}
-{/* File / File-Multiple Specific */}
-{["file", "file-multiple"].includes(component.type) && (
+      {/* File / File-Multiple Specific */}
+      {["file", "file-multiple"].includes(component.type) && (
         <>
           {/* <div>
             <label className="block text-sm font-medium text-gray-700">Accept File Types</label>
@@ -119,6 +120,72 @@ const DefaultProperties = ({ component, onUpdate }) => {
           )}
         </>
       )}
+      {/* Toggle Field Properties */}
+      {component.type === "toggle" && (
+        <div className="space-y-4">
+          {/* Label input */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700">Label Text</label>
+            <input
+              type="text"
+              value={component.props.label || ''}
+              onChange={(e) => onUpdate("label", e.target.value)}
+              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          {/* ON/OFF labels */}
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700">ON Text</label>
+              <input
+                type="text"
+                value={component.props.onLabel || 'ON'}
+                onChange={(e) => onUpdate("onLabel", e.target.value)}
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700">OFF Text</label>
+              <input
+                type="text"
+                value={component.props.offLabel || 'OFF'}
+                onChange={(e) => onUpdate("offLabel", e.target.value)}
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+
+          {/* Checkboxes: Default ON & Disabled */}
+          <div className="flex items-center space-x-4">
+            <div className="flex items-center">
+              <input
+                type="checkbox"
+                id="toggleDefault"
+                checked={component.props.checked || false}
+                onChange={(e) => onUpdate("checked", e.target.checked)}
+                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+              />
+              <label htmlFor="toggleDefault" className="ml-2 block text-sm text-gray-700">
+                Default ON
+              </label>
+            </div>
+            <div className="flex items-center">
+              <input
+                type="checkbox"
+                id="toggleDisabled"
+                checked={component.props.disabled || false}
+                onChange={(e) => onUpdate("disabled", e.target.checked)}
+                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+              />
+              <label htmlFor="toggleDisabled" className="ml-2 block text-sm text-gray-700">
+                Disabled
+              </label>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Date Field Properties */}
       {component.type === "date" && (
         <>
