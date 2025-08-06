@@ -14,10 +14,12 @@ const initialColumns = [
   { field: "status", label: "Status", visible: true },
 ];
 
+
+
 const dummyData = [
   {
     grNo: "IN11-1514-1545-0000",
-    insurer: "Reliance General Insurance Co Ltd",
+    insurer: "Reliance General     Insurance Co Ltd",
     insured: "Kamlesh Shahoo",
     policyType: "Marin Insurance",
     col: "Collision",
