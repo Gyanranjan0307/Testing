@@ -10,6 +10,8 @@ import { DashBoardPage } from "../pages/DashBoardPage";
 import SignInPage from "../pages/SignInPage";
 // import TimelinePage from "../pages/TimeLinePage";
 import { MailInboxPage } from "../pages/MailInboxPage";
+import ILATemplateSelection from "../components/TimeLine/ILA";
+import LORTemplateSelection from "../components/TimeLine/LOR";
 
 // Timeline steps
 // import Surveyor from "../components/survey/Surwayer";
@@ -79,13 +81,16 @@ const AppRoutes = () => {
       <Route path="/reimbursement" element={<ReimburesmentPage/>}/>
       <Route path="/knowledgebase" element={<KnowledgeBasePage/>}/>
       <Route path="/logistic" element={<LogisticPage/>}/>
+      <Route path="/ila-template" element={<ILATemplateSelection />} />
+      <Route path="/lor-template" element={<LORTemplateSelection />} />
       <Route path="/assignment/create" element={<AssignmentCreate/>}/>
       <Route path="/claim/:id" element={<ClaimDetailsPage />} />
             <Route path="/claim/:id/stage/:stage" element={<ClaimDetailsPage />} />
             <Route path="/claim/:id/stage/:stage/tab/:tab" element={<ClaimDetailsPage />} />
             <Route path="/claim/:id/timeline" element={<ClaimDetailsPage />} />
             <Route path="/assign-surveyor" element={<AssignSurveyorPage />} />
-
+ <Route path="ila" element={<ILATemplateSelection />} />
+        <Route path="lor-template" element={<LORTemplateSelection />} />
       {/* Timeline Route with nested pages */}
       {/* <Route path="/timeline" element={<ClaimDetailsPage />}>
         <Route path="assignment" element={<AssignmentCreate />} />
@@ -102,7 +107,12 @@ const AppRoutes = () => {
         <Route path="delivery" element={<Delivery />} />
         <Route path="reconciliation" element={<Reconciliation />} />
         <Route path="close" element={<Close />} />
+
       </Route> */}
+
+       
+     
+
 
       {/* <Route path="/approvals" element={<ApprovalsPage />}>
         <Route index element={<Demo />} />
