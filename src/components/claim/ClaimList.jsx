@@ -636,7 +636,8 @@ const ClaimList = () => {
                             );
                           case 'grNo':
                             return (
-                              <button className="text-blue-600 hover:text-blue-800 cursor-pointer font-medium transition-colors duration-200 underline" onClick={() => navigate(`/claim/${claim.grNo}/stage/appointment/tab/single-pager`)} style={{
+                              <button className="text-blue-600 hover:text-blue-800 cursor-pointer font-medium transition-colors duration-200 underline" 
+                              onClick={() => navigate(`/claim/${claim.grNo}/stage/appointment/tab/single-pager`)} style={{
                                 fontFamily: 'Ubuntu Sans',
                                 fontStyle: 'Regular',
                                 fontSize: '14.19px',
