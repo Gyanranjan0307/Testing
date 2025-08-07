@@ -10,6 +10,8 @@ import { DashBoardPage } from "../pages/DashBoardPage";
 import SignInPage from "../pages/SignInPage";
 import TimelinePage from "../pages/TimeLinePage";
 import { MailInboxPage } from "../pages/MailInboxPage";
+import ILATemplateSelection from "../components/TimeLine/ILA";
+import LORTemplateSelection from "../components/TimeLine/LOR";
 
 // Timeline steps
 import Surveyor from "../components/survey/Surwayer";
@@ -76,7 +78,8 @@ const AppRoutes = () => {
       <Route path="/reimbursement" element={<ReimburesmentPage/>}/>
       <Route path="/knowledgebase" element={<KnowledgeBasePage/>}/>
       <Route path="/logistic" element={<LogisticPage/>}/>
-
+      <Route path="/ila-template" element={<ILATemplateSelection />} />
+      <Route path="/lor-template" element={<LORTemplateSelection />} />
 
 
       {/* Timeline Route with nested pages */}
@@ -95,6 +98,8 @@ const AppRoutes = () => {
         <Route path="delivery" element={<Delivery />} />
         <Route path="reconciliation" element={<Reconciliation />} />
         <Route path="close" element={<Close />} />
+        <Route path="ila" element={<ILATemplateSelection />} />
+        <Route path="lor-template" element={<LORTemplateSelection />} />
       </Route>
 
       <Route path="/approvals" element={<ApprovalsPage />}>
