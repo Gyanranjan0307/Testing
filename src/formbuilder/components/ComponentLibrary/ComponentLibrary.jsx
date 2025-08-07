@@ -25,7 +25,7 @@ const COMPONENTS = [
   { type: 'password', label: 'Password', icon: <RiLockPasswordLine /> },
   { type: 'number', label: 'Number', icon: <FaHashtag /> },
   { type: 'textarea', label: 'Text Area', icon: <FaAlignLeft /> },
-    { type: 'checkbox', label: 'Checkbox', icon: <IoCheckboxOutline /> },
+  { type: 'checkbox', label: 'Checkbox', icon: <IoCheckboxOutline /> },
   { type: 'radio', label: 'Radio', icon: <GrRadialSelected /> },
   { type: 'select', label: 'Dropdown', icon: <GoSingleSelect /> },
   { type: 'toggle', label: 'Toggle', icon: <IoToggleOutline /> },
@@ -52,30 +52,36 @@ const ComponentLibrary = ({ onDragStart }) => {
     activeTab === 'fields' ? COMPONENTS : SYSTEM_COMPONENTS;
 
   return (
-    <div className="w-64 bg-white border-r border-gray-200 flex flex-col h-full">
+    <div className="w-64 bg-white  border-r border-gray-200 flex flex-col h-full justify-center items-center">
       {/* Tabs */}
-      <div className="flex border  border-gray-200">
-        <button
-          className={`flex-1 text-sm font-medium p-2 border-b-2 ${
-            activeTab === 'fields'
-              ? 'border-blue-500 text-blue-600 bg-blue-50'
-              : 'border-transparent text-gray-600 hover:text-blue-500'
-          }`}
-          onClick={() => setActiveTab('fields')}
-        >
-          Fields
-        </button>
-        <button
-          className={`flex-1 text-sm font-medium p-2 border-b-2 ${
-            activeTab === 'system'
-              ? 'border-blue-500 text-blue-600 bg-blue-50'
-              : 'border-transparent text-gray-600 hover:text-blue-500'
-          }`}
-          onClick={() => setActiveTab('system')}
-        >
-          System Fields
-        </button>
-      </div>
+      
+      <div className="flex mt-2 rounded-xl bg-gray-100 p-1">
+  <button
+    className={`w-30 text-sm font-medium py-2 rounded-lg text-center transition duration-150 ${
+      activeTab === 'fields'
+        ? 'bg-blue-600 text-white'
+        : 'text-black'
+    }`}
+    onClick={() => setActiveTab('fields')}
+  >
+    Fields
+  </button>
+
+  <div className="relative w-30">
+    <button
+      className={`w-full text-sm font-medium py-2 rounded-lg text-center transition duration-150 ${
+        activeTab === 'system'
+          ? 'bg-blue-600 text-white'
+          : 'text-black'
+      }`}
+      onClick={() => setActiveTab('system')}
+    >
+      System Fields
+    </button>
+
+    
+  </div>
+</div>
 
       {/* Component List */}
       <div className="flex-1 overflow-y-auto p-3">

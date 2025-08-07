@@ -1,5 +1,5 @@
 import React from 'react';
-
+import { RiDeleteBinLine } from "react-icons/ri";
 const FormComponent = ({
   component,
   isSelected,
@@ -54,7 +54,7 @@ const FormComponent = ({
       onDrop={(e) => onDrop(e, component)}
       onDragEnd={onDragEnd}
       onClick={onClick}
-      className={`p-4 relative group transition-all border-2 border-gray-200 bg-white`}
+      className={`p-4 relative group transition-all border-1   border-gray-200 rounded-lg bg-white`}
       style={{
         ...style,
         cursor: 'move'
@@ -106,26 +106,7 @@ const FormComponent = ({
 
       {/* Action buttons: Show in both normal and table view */}
       <div className="absolute top-2 right-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onMoveUp();
-          }}
-          className="p-1 bg-gray-200 rounded hover:bg-gray-300"
-          title="Move Up"
-        >
-          ↑
-        </button>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onMoveDown();
-          }}
-          className="p-1 bg-gray-200 rounded hover:bg-gray-300"
-          title="Move Down"
-        >
-          ↓
-        </button>
+        
         <button
           onClick={(e) => {
             e.stopPropagation();
@@ -134,7 +115,7 @@ const FormComponent = ({
           className="p-1 bg-red-100 text-red-600 rounded hover:bg-red-200"
           title="Remove Field"
         >
-          ×
+        <RiDeleteBinLine />
         </button>
       </div>
     </div>

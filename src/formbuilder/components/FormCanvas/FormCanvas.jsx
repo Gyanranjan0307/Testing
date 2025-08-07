@@ -1,6 +1,7 @@
 import React from "react";
 import FormComponent from "./FormComponent";
-
+import { BiCopy } from "react-icons/bi";
+import { LiaPasteSolid } from "react-icons/lia";
 const FormCanvas = ({
   formName,
   onFormNameChange,
@@ -98,7 +99,7 @@ const FormCanvas = ({
                             className="p-1 bg-gray-200 rounded hover:bg-gray-300"
                             title="Copy Row"
                           >
-                            ⎘
+                            <BiCopy />
                           </button>
                           {canPasteRow && (
                             <button
@@ -109,7 +110,8 @@ const FormCanvas = ({
                               className="p-1 bg-gray-200 rounded hover:bg-gray-300"
                               title="Paste Row Below"
                             >
-                              ⎘
+                              <LiaPasteSolid />
+
                             </button>
                           )}
                         </td>
@@ -171,10 +173,10 @@ const FormCanvas = ({
                         e.stopPropagation();
                         onCopyRow(rowNumber);
                       }}
-                      className="p-1 bg-gray-200 rounded hover:bg-gray-300"
+                      className="p-1 bg-gray-400 text-white rounded hover:bg-gray-500"
                       title="Copy Row"
                     >
-                      ⎘
+                  <BiCopy />
                     </button>
                     {canPasteRow && (
                       <button
@@ -182,10 +184,11 @@ const FormCanvas = ({
                           e.stopPropagation();
                           onPasteRow(rowNumber);
                         }}
-                        className="p-1 bg-gray-200 rounded hover:bg-gray-300"
+                        className="p-1 bg-gray-400 text-white rounded hover:bg-gray-500"
                         title="Paste Row Below"
                       >
-                        ⎘
+                        <LiaPasteSolid />
+
                       </button>
                     )}
                   </div>
