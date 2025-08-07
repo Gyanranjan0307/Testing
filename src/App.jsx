@@ -4,41 +4,20 @@ import Header from './components/common/Header';
 import AppRoutes from './routes/AppRouts';
 import { MsalProvider } from '@azure/msal-react';
 import { msalInstance } from './components/auth/msalConfig';
-import './App.css';
+import "./App.css"
 
 const App = () => {
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-
-  // Optional: sidebarItems could be moved to a separate file if you want
-  const sidebarItems = [
-    { path: '/dashboard', label: 'Dashboard' },
-    { path: '/claims', label: 'Claims' },
-    { path: '/assign-surveyor', label: 'Assign Surveyor' },
-    { path: '/approvals', label: 'Approvals' },
-    { path: '/form-builder', label: 'Form Builder' },
-    { path: '/forms', label: 'Forms' },
-    { path: '/invoice', label: 'Invoice' },
-    { path: '/delivery', label: 'Delivery' },
-    { path: '/policy-doc', label: 'Policy Doc' },
-    { path: '/reconciliation', label: 'Reconciliation' },
-    { path: '/location', label: 'Location' },
-    { path: '/consent', label: 'Consent' },
-  ];
+  
+  const [isSidebarExpanded, setIsSidebarExpanded] = useState(false)
 
   return (
     <MsalProvider instance={msalInstance}>
-      <div className="min-h-screen flex flex-col bg-gray-50  ">
-        {/* Header at the top (full-width) */}
-        <div className="flex flex-col flex-1 fixed top-0 left-0  z-50">
+      <div className="flex h-screen bg-gray-100">
+      <Sidebar isExpanded={isSidebarExpanded} setIsExpanded={setIsSidebarExpanded} />
+      <div className={`flex-1 flex flex-col transition-all duration-300 ${isSidebarExpanded ? 'ml-0 md:ml-[240px]' : 'ml-0 md:ml-[66px]'}`}>
         <Header />
-        </div>
-        {/* Body: Sidebar + Main content */}
-        <div className="flex flex-1 overflow-hidden">
-          {/* Sidebar */}
-          <Sidebar/>
-
-          {/* Page Content */}
-          <main className="flex-1 overflow-y-auto mt-16">
+     
+          <main className="flex-1 overflow-auto scrollbar-hide p-2 md:p-4 mt-16 md:mt-20">
             <AppRoutes />
           </main>
         </div>

@@ -2,10 +2,10 @@ import { Routes, Route } from "react-router-dom";
 
 import FombuilderPage from "../pages/FombuilderPage";
 import { ClaimsPage } from "../pages/ClaimsPage";
-import AssignSurveyorPage from "../pages/AssignSurveyorPage";
+import Assignments from "../pages/Assignments";
 import ApprovalsPage from "../pages/ApprovalsPage";
 import InvoicePage from "../pages/InvoicePage";
-import SettingPage from "../pages/SettingPage";
+import SettingPage from "../pages/CompanySetup";
 import { DashBoardPage } from "../pages/DashBoardPage";
 import SignInPage from "../pages/SignInPage";
 import TimelinePage from "../pages/TimeLinePage";
@@ -36,6 +36,17 @@ import SBCApproval from "../components/Approvals/SBC-Approval";
 import Demo from "../components/Approvals/Demo";
 import FormList from "../formbuilder/components/FormList/FormList";
 import FormView from "../formbuilder/components/FormView/FormView";
+import RolePage from "../pages/RolePage";
+import LocationPage from "../pages/LocationPage";
+import ProductPage from "../pages/ProductPage";
+import FinancePage from "../pages/FinancePage";
+import CustomersPage from "../pages/CustomersPage";
+import EmployeePage from "../pages/EmployeePage";
+import InsurancePage from "../pages/InsurancePage";
+import AssignmentsPage from "../pages/Assignments";
+import ReimburesmentPage from "../pages/ReimburesmentPage";
+import KnowledgeBasePage from "../pages/KnowledgeBasePage";
+import LogisticPage from "../pages/LogisticPage";
 // import FormBuilder from "../formbuilder/components/FormBuilder/FormBuilder";
 
 const AppRoutes = () => {
@@ -45,21 +56,33 @@ const AppRoutes = () => {
       <Route path="/" element={<DashBoardPage />} />
       <Route path="/dashboard" element={<DashBoardPage />} />
       <Route path="/claims" element={<ClaimsPage />} />
-      <Route path="/assign-surveyor" element={<AssignSurveyorPage />} />
+      <Route path="/assign-surveyor" element={<Assignments />} />
       <Route path="/approvals" element={<ApprovalsPage />} />
       <Route path="/invoice" element={<InvoicePage />} />
-      <Route path="/form-builder" element={<FombuilderPage />} />
-      <Route path="/setting" element={<SettingPage />} />
+      <Route path="/templates/item" element={<FombuilderPage />} />
+      <Route path="/company-setup" element={<SettingPage />} />
       <Route path="/signin" element={<SignInPage />} />
-      <Route path="/mail-inbox" element={<MailInboxPage />} />
+      <Route path="/email" element={<MailInboxPage />} />
       <Route path="/forms" element={<FormList />} />
-              <Route path="/forms/:formId" element={<FormView />} />
-            {/* <Route path="/edit/:formId" element={<FormBuilder />} /> */}
+      <Route path="/forms/:formId" element={<FormView />} />
+      <Route path="/role" element={<RolePage/>}/>
+      <Route path="/location" element={<LocationPage/>}/>
+      <Route path="/products" element={<ProductPage/>}/>
+      <Route path="/finance" element={<FinancePage/>}/>
+      <Route path="/customers" element={<CustomersPage/>}/>
+      <Route path="/employee" element={<EmployeePage/>}/>
+      <Route path="/insurance" element={<InsurancePage/>}/>
+      <Route path="/assignments" element={<AssignmentsPage/>}/>
+      <Route path="/reimbursement" element={<ReimburesmentPage/>}/>
+      <Route path="/knowledgebase" element={<KnowledgeBasePage/>}/>
+      <Route path="/logistic" element={<LogisticPage/>}/>
+
+
 
       {/* Timeline Route with nested pages */}
       <Route path="/timeline" element={<TimelinePage />}>
         <Route path="claims" element={<ClaimsPage />} />
-        <Route path="assign-surveyor" element={<AssignSurveyorPage />} />
+        <Route path="assign-surveyor" element={<Assignments />} />
         <Route path="surveyor" element={<Surveyor />} />
         <Route path="appointment" element={<Appointment />} />
         <Route path="lor" element={<LOR />} />

@@ -33,9 +33,8 @@ const ToggleField = ({
           required={required}
         />
         <div
-          className={`h-8 rounded-full transition-colors duration-200 flex items-center ${
-            checked ? 'bg-blue-600 justify-end' : 'bg-gray-300 justify-start'
-          } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+          className={`h-8 rounded-full transition-colors duration-200 flex items-center ${checked ? 'bg-blue-600 justify-end' : 'bg-gray-300 justify-start'
+            } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
           style={{
             paddingLeft: `${padding}rem`,
             paddingRight: `${padding}rem`,
@@ -43,17 +42,15 @@ const ToggleField = ({
           }}
         >
           <span
-            className={`text-xs font-semibold ${
-              checked ? 'text-white' : 'text-gray-600'
-            }`}
+            className={`text-xs font-semibold ${checked ? 'text-white' : 'text-gray-600'
+              }`}
           >
             {checked ? onLabel : offLabel}
           </span>
         </div>
         <div
-          className={`absolute top-1 w-6 h-6 bg-white rounded-full transition-all duration-200 ${
-            checked ? 'right-1' : 'left-1'
-          } ${disabled ? 'opacity-70' : ''}`}
+          className={`absolute top-1 w-6 h-6 bg-white rounded-full transition-all duration-200 ${checked ? 'right-1' : 'left-1'
+            } ${disabled ? 'opacity-70' : ''}`}
         />
       </label>
     </div>

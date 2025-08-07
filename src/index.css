@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+/* Set Ubuntu Sans as the default font family */
+* {
+  font-family: 'Ubuntu Sans', sans-serif;
+}
+
+body {
+  font-family: 'Ubuntu Sans', sans-serif;
+}
