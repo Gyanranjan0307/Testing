@@ -15,7 +15,7 @@ import LORTemplateSelection from "../components/TimeLine/LOR";
 
 // Timeline steps
 import Surveyor from "../components/survey/Surwayer";
-import Appointment from "../components/claim/Appointment";
+import AssignmentCreate from "../components/claim/AssignmentCreate";
 import LOR from "../components/forms/LOR";
 import ILP from "../components/forms/ILP";
 import Consent from "../components/forms/Consent";
@@ -80,6 +80,7 @@ const AppRoutes = () => {
       <Route path="/logistic" element={<LogisticPage/>}/>
       <Route path="/ila-template" element={<ILATemplateSelection />} />
       <Route path="/lor-template" element={<LORTemplateSelection />} />
+      <Route path="/assignment/create" element={<AssignmentCreate/>}/>
 
 
       {/* Timeline Route with nested pages */}
@@ -87,7 +88,7 @@ const AppRoutes = () => {
         <Route path="claims" element={<ClaimsPage />} />
         <Route path="assign-surveyor" element={<Assignments />} />
         <Route path="surveyor" element={<Surveyor />} />
-        <Route path="appointment" element={<Appointment />} />
+        <Route path="appointment" element={<AssignmentCreate />} />
         <Route path="lor" element={<LOR />} />
         <Route path="ilp" element={<ILP />} />
         <Route path="consent" element={<Consent />} />
