@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { getFormById } from "../../service/api";
 import { submitFormData } from "../../service/api";
 import FileViewerModal from "./Fileview";
+
 const FormView = () => {
   const { formId } = useParams();
   const navigate = useNavigate();
@@ -15,71 +16,94 @@ const FormView = () => {
   const [viewerOpen, setViewerOpen] = useState(false);
   const [selectedFileUrl, setSelectedFileUrl] = useState(null);
 
-
   useEffect(() => {
     const fetchForm = async () => {
       try {
         const res = await getFormById(formId);
         setFormName(res.form_name);
 
-        const parsedComponents = res.component.map((comp) => {
-          let props = {};
-          try {
-            props = JSON.parse(comp.props_data || "{}");
-          } catch (e) {
-            console.error("Invalid props_data");
-          }
+        let parsedComponents = [];
+        
+        if (res.components && Array.isArray(res.components)) {
+          parsedComponents = res.components.map((comp) => ({
+            id: comp.id.toString(),
+            type: comp.type,
+            props: {
+              ...comp.props,
+              label: comp.props?.label || "",
+              placeholder: comp.props?.placeholder || "",
+              required: Boolean(comp.props?.required),
+              pattern: comp.props?.pattern || "",
+              maxLength: parseInt(comp.props?.maxLength) || 0,
+              minLength: parseInt(comp.props?.minLength) || 0,
+              isInTableView: Boolean(comp.props?.isInTableView),
+              color: comp.props?.color || "",
+              align: comp.props?.align || "",
+              size: comp.props?.size || "",
+              weight: comp.props?.weight || "",
+              layout: comp.props?.layout || "vertical",
+              options: comp.props?.options || []
+            },
+            row: comp.row || 0,
+            columnIndex: comp.columnIndex || 0,
+            options: comp.props?.options || []
+          }));
+        } else if (res.component && Array.isArray(res.component)) {
+          parsedComponents = res.component.map((comp) => {
+            let props = {};
+            try {
+              props = JSON.parse(comp.props_data || "{}");
+            } catch (e) {
+              console.error("Invalid props_data");
+            }
 
-          // Merge backend properties with props_data
-          const mergedProps = {
-            ...props,
-            label: comp.field_label || props.label,
-            placeholder: comp.field_placeholder || props.placeholder,
-            required: comp.is_required || props.required,
-            pattern: comp.pattern || props.pattern,
-            maxLength: comp.maxlength || props.maxLength,
-            minLength: comp.minlength || props.minLength,
-            isInTableView: comp.isintableview || props.isInTableView || false,
-            color: comp.color || props.color,
-            align: comp.align || props.align,
-            size: comp.size || props.size,
-            weight: comp.weight || props.weight,
-            layout: comp.layout || props.layout,
-          };
+            const mergedProps = {
+              ...props,
+              label: comp.field_label || props.label,
+              placeholder: comp.field_placeholder || props.placeholder,
+              required: comp.is_required || props.required,
+              pattern: comp.pattern || props.pattern,
+              maxLength: comp.maxlength || props.maxLength,
+              minLength: comp.minlength || props.minLength,
+              isInTableView: comp.isintableview || props.isInTableView || false,
+              color: comp.color || props.color,
+              align: comp.align || props.align,
+              size: comp.size || props.size,
+              weight: comp.weight || props.weight,
+              layout: comp.layout || props.layout,
+            };
 
-          // Handle options layout
-          const options =
-            comp.options?.map((opt) => ({
-              ...opt,
-              layout: opt.layout || props.layout || "vertical",
-            })) || [];
+            const options =
+              comp.options?.map((opt) => ({
+                ...opt,
+                layout: opt.layout || props.layout || "vertical",
+              })) || [];
 
-          return {
-            id: comp.formfield_id.toString(),
-            type: comp.field_type,
-            props: mergedProps,
-            row: parseInt(comp.field_order?.charAt(0)) - 1 || 0,
-            columnIndex:
-              comp.field_order?.length > 1
-                ? comp.field_order.charCodeAt(1) - 97
-                : 0,
-            options: options,
-          };
-        });
+            return {
+              id: comp.formfield_id.toString(),
+              type: comp.field_type,
+              props: mergedProps,
+              row: parseInt(comp.field_order?.charAt(0)) - 1 || 0,
+              columnIndex:
+                comp.field_order?.length > 1
+                  ? comp.field_order.charCodeAt(1) - 97
+                  : 0,
+              options: options,
+            };
+          });
+        }
 
         setComponents(parsedComponents);
 
-        // Set selected table fields
         const tableFields = parsedComponents
           .filter((comp) => comp.props.isInTableView)
           .map((comp) => comp.id);
         setSelectedTableFields(tableFields);
 
-        // Initialize form data
         const initialData = {};
         parsedComponents.forEach((c) => {
           initialData[c.id] =
-            c.type === "checkbox" ? [] : c.type === "image" ? null : "";
+            c.type === "checkbox" ? [] : c.type === "file" || c.type === "file-multiple" ? null : "";
         });
         setFormData(initialData);
         setLoading(false);
@@ -91,14 +115,34 @@ const FormView = () => {
     fetchForm();
   }, [formId]);
 
+  // Group components into rows while maintaining their exact positions
+  const rows = {};
+  components.forEach((component) => {
+    const row = component.row || 0;
+    if (!rows[row]) {
+      rows[row] = [];
+    }
+    rows[row].push(component);
+  });
+
+  // Sort rows and sort components within each row by columnIndex
+  const sortedRows = Object.keys(rows)
+    .sort((a, b) => parseInt(a) - parseInt(b))
+    .map((rowKey) => {
+      return rows[rowKey].sort(
+        (a, b) => (a.columnIndex || 0) - (b.columnIndex || 0)
+      );
+    });
+
   const getGridColsClass = (count) => {
-    const map = {
+    const gridMap = {
       1: "grid-cols-1",
       2: "grid-cols-2",
       3: "grid-cols-3",
       4: "grid-cols-4",
+      5: "grid-cols-5",
     };
-    return map[count] || "grid-cols-1";
+    return gridMap[count] || "grid-cols-1";
   };
 
   const handleChange = (id, value) => {
@@ -116,6 +160,7 @@ const FormView = () => {
       };
     });
   };
+
   const handleImageChange = (id, file) => {
     if (file) {
       const fileURL = URL.createObjectURL(file);
@@ -125,54 +170,54 @@ const FormView = () => {
           url: fileURL,
           name: file.name,
           type: file.type,
-          file: file, // ✅ store file object for sending
+          file: file,
         },
       }));
     }
   };
-  
 
-  const rows = {};
-  components.forEach((c) => {
-    const r = c.row || 0;
-    if (!rows[r]) rows[r] = [];
-    rows[r].push(c);
-  });
- // Update the handleMultipleImagesChange function:
- const handleMultipleImagesChange = (id, files) => {
-  const fileArray = Array.from(files);
-  const previews = fileArray.map((file) => ({
-    url: URL.createObjectURL(file),
-    name: file.name,
-    type: file.type,
-    file: file, // ✅ store file object for sending
-  }));
+  const handleMultipleImagesChange = (id, files) => {
+    const fileArray = Array.from(files);
+    const previews = fileArray.map((file) => ({
+      url: URL.createObjectURL(file),
+      name: file.name,
+      type: file.type,
+      file: file,
+    }));
 
-  setFormData((prev) => ({ ...prev, [id]: previews }));
-};
+    setFormData((prev) => ({ ...prev, [id]: previews }));
+  };
 
-  const sortedRows = Object.keys(rows)
-    .sort((a, b) => parseInt(a) - parseInt(b))
-    .map((key) => rows[key].sort((a, b) => a.columnIndex - b.columnIndex));
-
-  const renderInput = (c) => {
-    const { type, props, options, id } = c;
+  const renderField = (component) => {
+    const { type, props, options, id } = component;
     const value = formData[id];
+
+    const inputClasses =
+      "w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500";
+    const checkboxClasses =
+      "h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded";
 
     switch (type) {
       case "input":
       case "email":
-      case "number":
       case "password":
+      case "number":
       case "date":
         return (
           <>
             <input
               type={type}
-              className="border p-2 w-full rounded"
-              placeholder={props.placeholder}
+              className={inputClasses}
+              placeholder={props.placeholder || ""}
               value={value}
               onChange={(e) => handleChange(id, e.target.value)}
+              required={props.required}
+              pattern={props.pattern}
+              minLength={props.minLength}
+              maxLength={props.maxLength}
+              min={props.min}
+              max={props.max}
+              step={props.step}
             />
             {formErrors[id] && (
               <p className="text-sm text-red-600 mt-1">{formErrors[id]}</p>
@@ -184,10 +229,11 @@ const FormView = () => {
           <>
             <textarea
               rows={props.rows || 3}
-              className="border p-2 w-full rounded"
-              placeholder={props.placeholder}
+              className={`${inputClasses} resize-y`}
+              placeholder={props.placeholder || ""}
               value={value}
               onChange={(e) => handleChange(id, e.target.value)}
+              required={props.required}
             />
             {formErrors[id] && (
               <p className="text-sm text-red-600 mt-1">{formErrors[id]}</p>
@@ -198,14 +244,15 @@ const FormView = () => {
         return (
           <>
             <select
-              className="border p-2 w-full rounded"
+              className={`${inputClasses} appearance-none bg-[url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwb2x5bGluZSBwb2ludHM9IjYgOSAxMiAxNSAxOCA5Ij48L3BvbHlsaW5lPjwvc3ZnPg==")] bg-no-repeat bg-[center_right_0.75rem]`}
               value={value}
               onChange={(e) => handleChange(id, e.target.value)}
+              required={props.required}
             >
-              <option value="">{props.placeholder}</option>
-              {options.map((o) => (
-                <option key={o.fieldoption_id} value={o.fieldoption_value}>
-                  {o.fieldoption_label}
+              <option value="">{props.placeholder || "Select an option"}</option>
+              {options.map((o, index) => (
+                <option key={o.id || o.fieldoption_id || index} value={o.value || o.fieldoption_value}>
+                  {o.label || o.fieldoption_label}
                 </option>
               ))}
             </select>
@@ -215,133 +262,223 @@ const FormView = () => {
           </>
         );
       case "checkbox":
-        const checkboxLayout =
-          options[0]?.layout === "horizontal" ? "flex-row gap-4" : "flex-col";
         return (
           <>
-            <div className={`flex ${checkboxLayout}`}>
-              {options.map((o) => (
-                <label
-                  key={o.fieldoption_id}
-                  className="flex items-center gap-2"
-                >
+            <fieldset className="space-y-2">
+              {options.map((o, index) => (
+                <div key={o.id || o.fieldoption_id || index} className="flex items-center">
                   <input
                     type="checkbox"
-                    checked={formData[id]?.includes(o.fieldoption_value)}
+                    id={`checkbox-${id}-${index}`}
+                    className={`${checkboxClasses} mr-2`}
+                    checked={formData[id]?.includes(o.value || o.fieldoption_value)}
                     onChange={() =>
-                      handleCheckboxChange(id, o.fieldoption_value)
+                      handleCheckboxChange(id, o.value || o.fieldoption_value)
                     }
                   />
-                  {o.fieldoption_label}
-                </label>
+                  <label
+                    htmlFor={`checkbox-${id}-${index}`}
+                    className="text-sm text-gray-700"
+                  >
+                    {o.label || o.fieldoption_label}
+                  </label>
+                </div>
               ))}
-            </div>
+            </fieldset>
             {formErrors[id] && (
               <p className="text-sm text-red-600 mt-1">{formErrors[id]}</p>
             )}
           </>
         );
-
       case "radio":
-        const radioLayout =
-          options[0]?.layout === "horizontal" ? "flex-row gap-4" : "flex-col";
         return (
           <>
-            <div className={`flex ${radioLayout}`}>
-              {options.map((o) => (
-                <label
-                  key={o.fieldoption_id}
-                  className="flex items-center gap-2"
-                >
+            <fieldset className="space-y-2">
+              {options.map((o, index) => (
+                <div key={o.id || o.fieldoption_id || index} className="flex items-center">
                   <input
                     type="radio"
-                    name={id}
-                    value={o.fieldoption_value}
-                    checked={formData[id] === o.fieldoption_value}
-                    onChange={() => handleChange(id, o.fieldoption_value)}
+                    id={`radio-${id}-${index}`}
+                    name={`radio-${id}`}
+                    value={o.value || o.fieldoption_value}
+                    className={`${checkboxClasses.replace(
+                      "rounded",
+                      "rounded-full"
+                    )} mr-2`}
+                    checked={formData[id] === (o.value || o.fieldoption_value)}
+                    onChange={() => handleChange(id, o.value || o.fieldoption_value)}
+                    required={props.required}
                   />
-                  {o.fieldoption_label}
-                </label>
+                  <label
+                    htmlFor={`radio-${id}-${index}`}
+                    className="text-sm text-gray-700"
+                  >
+                    {o.label || o.fieldoption_label}
+                  </label>
+                </div>
               ))}
-            </div>
+            </fieldset>
             {formErrors[id] && (
               <p className="text-sm text-red-600 mt-1">{formErrors[id]}</p>
             )}
           </>
         );
-        case "file":
-          return (
-            <>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                {props.label || "Upload File"}
-                {props.required && <span className="text-red-500 ml-1">*</span>}
-              </label>
-              <input
-                type="file"
-                onChange={(e) => handleImageChange(id, e.target.files[0])}
-                className="block w-full border border-gray-300 rounded px-3 py-2 text-sm"
-              />
-              {value && value.url && (
-                <div
-                  className="mt-2 text-blue-600 underline cursor-pointer text-sm"
-                  onClick={() => {
-                    setSelectedFileUrl(value);
-                    setViewerOpen(true);
-                  }}
-                >
-                  {value.name || "Preview file"}
-                </div>
-              )}
-            </>
-          );
-        
-        case "file-multiple":
-          return (
-            <>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                {props.label || "Upload Multiple Files"}
-                {props.required && <span className="text-red-500 ml-1">*</span>}
-              </label>
-              <input
-                type="file"
-                multiple
-                onChange={(e) => handleMultipleImagesChange(id, e.target.files)}
-                className="block w-full border border-gray-300 rounded px-3 py-2 text-sm"
-              />
-              {Array.isArray(value) && value.length > 0 && (
-                <div className="flex flex-wrap gap-2 mt-2">
-                  {value.map((fileObj, index) => (
-                    <div
-                      key={index}
-                      onClick={() => {
-                        setSelectedFileUrl(fileObj);
-                        setViewerOpen(true);
-                      }}
-                      className="text-blue-600 underline cursor-pointer text-sm"
-                    >
-                      {fileObj.name || `File ${index + 1}`}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </>
-          );
-        
+      case "file":
+        return (
+          <>
+            <input
+              type="file"
+              onChange={(e) => handleImageChange(id, e.target.files[0])}
+              className="block w-full text-sm text-gray-900 file:mr-4 file:py-2 file:px-4
+                   file:rounded-md file:border-0 file:text-sm file:font-semibold
+                   file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100"
+              required={props.required}
+            />
+            {value && value.url && (
+              <div
+                className="mt-2 text-blue-600 underline cursor-pointer text-sm"
+                onClick={() => {
+                  setSelectedFileUrl(value);
+                  setViewerOpen(true);
+                }}
+              >
+                {value.name || "Preview file"}
+              </div>
+            )}
+          </>
+        );
+      case "file-multiple":
+        return (
+          <>
+            <input
+              type="file"
+              multiple
+              onChange={(e) => handleMultipleImagesChange(id, e.target.files)}
+              className="block w-full text-sm text-gray-900 file:mr-4 file:py-2 file:px-4
+                  file:rounded-md file:border-0 file:text-sm file:font-semibold
+                  file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100"
+              required={props.required}
+            />
+            {Array.isArray(value) && value.length > 0 && (
+              <div className="flex flex-wrap gap-2 mt-2">
+                {value.map((fileObj, index) => (
+                  <div
+                    key={index}
+                    onClick={() => {
+                      setSelectedFileUrl(fileObj);
+                      setViewerOpen(true);
+                    }}
+                    className="text-blue-600 underline cursor-pointer text-sm"
+                  >
+                    {fileObj.name || `File ${index + 1}`}
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
+        );
       case "button":
         return (
           <button
             type="button"
-            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            className={`px-4 py-2 rounded-md font-medium text-white bg-${
+              props.color || "blue"
+            }-600 hover:bg-${
+              props.color || "blue"
+            }-700 focus:outline-none focus:ring-2 focus:ring-${
+              props.color || "blue"
+            }-500 focus:ring-offset-2`}
           >
-            {props.label || "Click Me"}
+            {props.text || props.label || "Button"}
           </button>
         );
       case "label":
-        return <p className="text-gray-700">{props.text}</p>;
+        const labelSizeClasses = {
+          xl: "text-xl",
+          lg: "text-lg",
+          base: "text-left",
+          sm: "text-sm",
+          xs: "text-xs",
+        };
+        return (
+          <p
+            className={`${labelSizeClasses[props.size || "base"]} font-${
+              props.weight || "normal"
+            } text-${props.color || "gray"}-900 text-${props.align || "left"} ${
+              props.margin || "mb-4"
+            } ${props.padding || "p-2"}`}
+          >
+            {props.text || props.label || "Label"}
+          </p>
+        );
       case "header":
-        return <h3 className="text-xl font-semibold">{props.text}</h3>;
+        const HeaderTag = props.type || "h1";
+        const sizeClasses = {
+          "2xl": "text-2xl",
+          xl: "text-xl",
+          lg: "text-lg",
+          md: "text-left",
+          sm: "text-sm",
+          xs: "text-xs",
+        };
+        const weightClasses = {
+          bold: "font-bold",
+          semibold: "font-semibold",
+          medium: "font-medium",
+          normal: "font-normal",
+          light: "font-light",
+        };
+        return (
+          <HeaderTag
+            className={`${sizeClasses[props.size || "2xl"]} ${
+              weightClasses[props.weight || "bold"]
+            } text-${props.color || "gray"}-900 text-${
+              props.align || "left"
+            } my-2`}
+          >
+            {props.text || props.label || "Header"}
+          </HeaderTag>
+        );
       case "divider":
-        return <hr className="border-t border-gray-300" />;
+        const dividerStyles = {
+          solid: "border-solid",
+          dashed: "border-dashed",
+          dotted: "border-dotted",
+        };
+        return (
+          <div className={`my-${props.spacing || "4"}`}>
+            {props.label ? (
+              <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                  <div
+                    className={`w-full border-t border-${
+                      props.color || "gray"
+                    }-300 ${dividerStyles[props.type || "solid"]}`}
+                  ></div>
+                </div>
+                <div
+                  className={`relative flex justify-${
+                    props.labelPosition || "center"
+                  }`}
+                >
+                  <span
+                    className={`px-2 bg-white text-sm text-${
+                      props.color || "gray"
+                    }-500`}
+                  >
+                    {props.label}
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <hr
+                className={`border-t border-${props.color || "gray"}-300 ${
+                  dividerStyles[props.type || "solid"]
+                } my-${props.spacing || "4"}`}
+              />
+            )}
+          </div>
+        );
       default:
         return null;
     }
@@ -352,50 +489,49 @@ const FormView = () => {
       state: { formId, formName, components },
     });
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-  console.log("data submitted");
+    
     const allFields = components
-  .filter((c) => !["header", "label", "divider"].includes(c.type))
-  .map((comp) => {
-    const value = formData[comp.id];
-    let field_value = "";
+      .filter((c) => !["header", "label", "divider"].includes(c.type))
+      .map((comp) => {
+        const value = formData[comp.id];
+        let field_value = "";
 
-    if (comp.type === "file") {
-      field_value = value?.name || "";
-    } else if (comp.type === "file-multiple") {
-      field_value = Array.isArray(value)
-        ? value.map((v) => v.name).join(",")
-        : "";
-    } else if (comp.type === "checkbox") {
-      field_value = Array.isArray(value) ? value.join(",") : "";
-    } else if (comp.type === "radio" || comp.type === "select") {
-      field_value = value || "";
-    } else {
-      field_value = value ?? "";
-    }
+        if (comp.type === "file") {
+          field_value = value?.name || "";
+        } else if (comp.type === "file-multiple") {
+          field_value = Array.isArray(value)
+            ? value.map((v) => v.name).join(",")
+            : "";
+        } else if (comp.type === "checkbox") {
+          field_value = Array.isArray(value) ? value.join(",") : "";
+        } else if (comp.type === "radio" || comp.type === "select") {
+          field_value = value || "";
+        } else {
+          field_value = value ?? "";
+        }
 
-    const fieldData = {
-      formfield_id: parseInt(comp.id),
-      field_value,
-    };
+        const fieldData = {
+          formfield_id: parseInt(comp.id),
+          field_value,
+        };
 
-    if (["radio", "checkbox","select"].includes(comp.type)) {
-      const option = comp.options?.find((opt) =>
-        comp.type === "radio"
-          ? opt.fieldoption_value === value
-          : value.includes(opt.fieldoption_value)
-      );
-      fieldData.fieldoption_id = option ? option.fieldoption_id : null;
-    } else {
-      fieldData.fieldoption_id = null;
-    }
-console.log(fieldData);
-    return fieldData;
-  });
+        if (["radio", "checkbox", "select"].includes(comp.type)) {
+          const option = comp.options?.find((opt) =>
+            comp.type === "radio"
+              ? (opt.value || opt.fieldoption_value) === value
+              : value.includes(opt.value || opt.fieldoption_value)
+          );
+          fieldData.fieldoption_id = option ? (option.id || option.fieldoption_id) : null;
+        } else {
+          fieldData.fieldoption_id = null;
+        }
+        
+        return fieldData;
+      });
 
-  
-  
     try {
       await submitFormData(formId, allFields, components, formData);
       alert("Form submitted successfully!");
@@ -404,13 +540,16 @@ console.log(fieldData);
       console.error(err);
     }
   };
-  
+
   if (loading) return <p className="p-4">Loading...</p>;
 
   return (
     <div className="max-w-5xl mx-auto p-6 bg-white rounded shadow">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">{formName}</h1>
+        <div>
+          <h1 className="text-2xl font-bold">{formName}</h1>
+          <p className="text-sm text-gray-500 mt-1">Form ID: {formId}</p>
+        </div>
         <button
           onClick={() => handleEdit(formId)}
           className="inline-flex items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md text-green-700 bg-green-100 hover:bg-green-200"
@@ -428,136 +567,156 @@ console.log(fieldData);
       </div>
 
       <form onSubmit={handleSubmit}>
-        {sortedRows.map((rowComponents, rowIndex) => {
-          const isTableRow = rowComponents.every((c) =>
-            selectedTableFields.includes(c.id)
-          );
-          const wasPrevTable =
-            rowIndex > 0 &&
-            sortedRows[rowIndex - 1].every((c) =>
-              selectedTableFields.includes(c.id)
-            );
-          const isNextTable =
-            rowIndex < sortedRows.length - 1 &&
-            sortedRows[rowIndex + 1].every((c) =>
+        <div className="overflow-y-auto p-6">
+          {sortedRows.map((rowComponents, rowIndex) => {
+            const isTableRow = rowComponents.every((c) =>
               selectedTableFields.includes(c.id)
             );
 
-          if (isTableRow) {
-            const columnCount = rowComponents.length;
-            const columnWidth = `${100 / columnCount}%`;
+            const wasPrevTable =
+              rowIndex > 0 &&
+              sortedRows[rowIndex - 1].every((c) =>
+                selectedTableFields.includes(c.id)
+              );
 
+            if (isTableRow) {
+              const wasNotPrevTable =
+                rowIndex > 0 &&
+                !sortedRows[rowIndex - 1].every((c) =>
+                  selectedTableFields.includes(c.id)
+                );
+
+              const columnCount = rowComponents.length;
+              const columnWidth = `${100 / columnCount}%`;
+
+              return (
+                <div
+                  key={rowIndex}
+                  className={`w-full ${wasNotPrevTable ? "mt-6" : ""}`}
+                >
+                  <table className="w-full table-fixed border-collapse border border-gray-300">
+                    <tbody>
+                      <tr>
+                        {rowComponents.map((component) => (
+                          <td
+                            key={component.id}
+                            style={{ width: columnWidth }}
+                            className="border border-gray-300 p-3 align-top"
+                          >
+                            {![
+                              "checkbox",
+                              "radio",
+                              "button",
+                              "header",
+                              "label",
+                              "divider",
+                              "file",
+                              "file-multiple",
+                            ].includes(component.type) && (
+                              <label className="flex text-sm font-medium text-gray-700 mb-1">
+                                {component.props.label}
+                                {component.props.required && (
+                                  <span className="text-red-500 ml-1">*</span>
+                                )}
+                              </label>
+                            )}
+
+                            {component.props.description && (
+                              <p className="text-xs text-gray-500 mb-1">
+                                {component.props.description}
+                              </p>
+                            )}
+
+                            {renderField(component)}
+
+                            {component.props.helperText && (
+                              <p className="mt-1 text-xs text-gray-500 mb-0">
+                                {component.props.helperText}
+                              </p>
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              );
+            }
+
+            // Use grid layout for non-table rows
             return (
               <div
                 key={rowIndex}
-                className={`w-full ${
-                  rowIndex > 0 && !wasPrevTable ? "mt-6" : ""
-                } ${!isNextTable ? "mb-6" : ""}`}
+                className={`grid ${getGridColsClass(
+                  rowComponents.length
+                )} gap-4 mb-4 w-full ${wasPrevTable ? "mt-6" : ""}`}
               >
-                <table className="w-full table-fixed border-collapse border border-gray-300">
-                  <tbody>
-                    <tr>
-                      {rowComponents.map((component, index) => (
-                        <td
-                          key={component.id}
-                          style={{ width: columnWidth }}
-                          className={`p-3 align-top border-t border-b border-l ${
-                            index === rowComponents.length - 1 ? "border-r" : ""
-                          } border-gray-300`}
-                        >
-                          {![
-                            "checkbox",
-                            "radio",
-                            "button",
-                            "header",
-                            "label",
-                            "divider",
-                            
-                            "file",
-                            "file-multiple",
-                          ].includes(component.type) && (
-                            <label className="block text-sm font-medium text-gray-700 mb-1">
-                              {component.props.label}
-                              {component.props.required && (
-                                <span className="text-red-500 ml-1">*</span>
-                              )}
-                            </label>
-                          )}
-                          {renderInput(component)}
-                        </td>
-                      ))}
-                    </tr>
-                  </tbody>
-                </table>
+                {rowComponents.map((component) => (
+                  <div
+                    key={component.id}
+                    className={`${
+                      component.type === "button" ? "flex items-end" : ""
+                    }`}
+                  >
+                    {![
+                      "checkbox",
+                      "radio",
+                      "button",
+                      "header",
+                      "label",
+                      "divider",
+                      "file",
+                      "file-multiple",
+                    ].includes(component.type) && (
+                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                        {component.props.label}
+                        {component.props.required && (
+                          <span className="text-red-500 ml-1">*</span>
+                        )}
+                      </label>
+                    )}
+
+                    {component.props.description && (
+                      <p className="text-xs text-gray-500 mb-1">
+                        {component.props.description}
+                      </p>
+                    )}
+
+                    {renderField(component)}
+
+                    {component.props.helperText && (
+                      <p className="mt-1 text-xs text-gray-500">
+                        {component.props.helperText}
+                      </p>
+                    )}
+                  </div>
+                ))}
               </div>
             );
-          }
-
-          return (
-            <div
-              key={rowIndex}
-              className={`grid ${getGridColsClass(
-                rowComponents.length
-              )} gap-4 ${!wasPrevTable ? "mt-6" : ""} ${
-                !isNextTable ? "mb-6" : ""
-              }`}
-            >
-              {rowComponents.map((component) => (
-                <div
-                  key={component.id}
-                  className={`${
-                    component.type === "button" ? "flex items-end" : ""
-                  }`}
-                >
-                  {![
-                    "checkbox",
-                    "radio",
-                    "button",
-                    "header",
-                    "label",
-                    "divider",
-                    "file",
-                    "file-multiple",
-
-                  ].includes(component.type) && (
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                      {component.props.label}
-                      {component.props.required && (
-                        <span className="text-red-500 ml-1">*</span>
-                      )}
-                    </label>
-                  )}
-                  {renderInput(component)}
-                </div>
-              ))}
-            </div>
-          );
-        })}
+          })}
+        </div>
 
         <div className="mt-6 flex justify-end gap-3">
           <button
             type="button"
             onClick={() => window.history.back()}
-            className="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-100"
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             Back
           </button>
-
           <button
             type="submit"
-            className="inline-flex items-center px-4 py-2 border border-transparent rounded-md text-sm font-medium text-white bg-blue-600 hover:bg-blue-700"
+            className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             Submit
           </button>
         </div>
       </form>
       <FileViewerModal
-  isOpen={viewerOpen}
-  file={selectedFileUrl}
-  onClose={() => setViewerOpen(false)}
-/>
-
-
+        isOpen={viewerOpen}
+        file={selectedFileUrl}
+        onClose={() => setViewerOpen(false)}
+      />
     </div>
   );
 };

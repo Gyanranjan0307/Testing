@@ -56,7 +56,7 @@ const FormCanvas = ({
 
   return (
     <div
-      className="min-h-full w-full px-4"
+      className="min-h-full w-full px-4 "
       onDragOver={(e) => onDragOver(e, null)}
       onDrop={(e) => onDrop(e, null)}
       onDragLeave={onDragLeave}
@@ -111,7 +111,6 @@ const FormCanvas = ({
                               title="Paste Row Below"
                             >
                               <LiaPasteSolid />
-
                             </button>
                           )}
                         </td>
@@ -176,7 +175,7 @@ const FormCanvas = ({
                       className="p-1 bg-gray-400 text-white rounded hover:bg-gray-500"
                       title="Copy Row"
                     >
-                  <BiCopy />
+                      <BiCopy />
                     </button>
                     {canPasteRow && (
                       <button
@@ -188,7 +187,6 @@ const FormCanvas = ({
                         title="Paste Row Below"
                       >
                         <LiaPasteSolid />
-
                       </button>
                     )}
                   </div>

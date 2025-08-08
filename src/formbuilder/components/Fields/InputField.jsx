@@ -75,7 +75,7 @@ const InputField = ({
 
   return (
     <div className="space-y-2">
-      <label className={`block font-medium text-gray-700 ${size === "small" ? "text-sm" : size === "large" ? "text-lg" : "text-base"}`}>
+      <label className={`block font-medium text-gray-700 ${size === "small" ? "text-sm" : size === "large" ? "text-lg" : "text-left"}`}>
         {label} {required && <span className="text-red-500">*</span>}
       </label>
       <input
@@ -94,7 +94,7 @@ const InputField = ({
         }`}
       />
       {touched && error && (
-        <p className={`text-red-600 ${size === "small" ? "text-sm" : size === "large" ? "text-base" : "text-sm"}`}>
+        <p className={`text-red-600 ${size === "small" ? "text-sm" : size === "large" ? "text-left" : "text-left"}`}>
           {error}
         </p>
       )}

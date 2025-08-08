@@ -37,7 +37,7 @@ import LORApproval from "../components/Approvals/LOR-Approval";
 import InvoiceApproval from "../components/Approvals/Invoice-Approval";
 import SBCApproval from "../components/Approvals/SBC-Approval";
 import Demo from "../components/Approvals/Demo";
-import FormList from "../formbuilder/components/FormList/FormList";
+// import FormList from "../formbuilder/components/FormList/FormList";
 import FormView from "../formbuilder/components/FormView/FormView";
 import RolePage from "../pages/RolePage";
 import LocationPage from "../pages/LocationPage";
@@ -53,7 +53,7 @@ import LogisticPage from "../pages/LogisticPage";
 import ClaimDetailsPage from "../components/TimeLine/ClaimDetailsPage";
  
 import AssignSurveyorPage from "../components/TimeLine/AssignSurveyorPage";
-
+import FormList from "../formbuilder/components/FormList/FormList";
 // import FormBuilder from "../formbuilder/components/FormBuilder/FormBuilder";
 
 const AppRoutes = () => {
@@ -95,6 +95,7 @@ const AppRoutes = () => {
             <Route path="/assign-surveyor" element={<AssignSurveyorPage />} />
  <Route path="ila" element={<ILATemplateSelection />} />
         <Route path="lor-template" element={<LORTemplateSelection />} />
+        <Route path="templates/display" element={<FormList />} />
       {/* Timeline Route with nested pages */}
       {/* <Route path="/timeline" element={<ClaimDetailsPage />}>
         <Route path="assignment" element={<AssignmentCreate />} />
