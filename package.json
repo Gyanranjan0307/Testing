@@ -3,12 +3,13 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "homepage": "https://key-prince-dev.github.io/genius-claim-client-code",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "homepage": "https://key-prince-dev.github.io/Puri-Crawfors_Genius"
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@azure/msal-browser": "^4.15.0",
@@ -19,6 +20,7 @@
     "@fontsource/ubuntu-sans": "^5.2.8",
     "@tailwindcss/vite": "^4.1.11",
     "date-fns": "^4.1.0",
+    "gh-pages": "^6.3.0",
     "react": "^19.1.0",
     "react-data-table-component": "^7.7.0",
     "react-datepicker": "^8.4.0",
