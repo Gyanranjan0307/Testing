@@ -12,7 +12,7 @@ import { HTML5Backend } from 'react-dnd-html5-backend'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-     <BrowserRouter basename="/genius-claim-client-code">
+     <BrowserRouter>
     <DndProvider backend={HTML5Backend}>
       <App />
     </DndProvider>
