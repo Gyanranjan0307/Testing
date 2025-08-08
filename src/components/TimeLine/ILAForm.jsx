@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ClaimDetailsPage from './ClaimDetailsPage';
 
 const ILAForm = () => {
   const [snapShortExpanded, setSnapShortExpanded] = useState(true);
@@ -16,7 +17,7 @@ const ILAForm = () => {
           className="flex items-center justify-between p-4 bg-gray-50 rounded-lg cursor-pointer"
           onClick={() => setSnapShortExpanded(!snapShortExpanded)}
         >
-          <h3 className="text-md font-semibold text-gray-700">Snap Short</h3>
+          <h3 className="text-md font-semibold text-gray-700">Snapshot</h3>
           <svg 
             className={`w-5 h-5 text-gray-600 transition-transform ${snapShortExpanded ? 'rotate-180' : ''}`}
             fill="none" 

@@ -37,9 +37,10 @@ const ILATemplateSelection = ({ onTemplateSelected }) => {
   const navigate = useNavigate();
 
   const handleSelect = (template) => {
-    if (onTemplateSelected) {
-      onTemplateSelected(template);
-    }
+  
+      // Navigate to ILA form with selected template
+      navigate('/claim/IN11-1514-1545-0000/stage/ila-form/tab/single-pager', { state: { template } });
+  
   };
 
   const handleClose = () => {
@@ -53,8 +54,8 @@ const ILATemplateSelection = ({ onTemplateSelected }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+    <div className="">
+      <div className="">
         {/* Content Container */}
         <div className="bg-white rounded-lg shadow-sm border border-gray-200">
           <div className="p-8">

@@ -4,6 +4,7 @@ import { FiSearch } from 'react-icons/fi'
 import { useNavigate, useParams } from 'react-router-dom'
 import AssignSurveyorPage from './AssignSurveyorPage'
 import ILAForm from './ILAForm'
+import ILATemplateSelection from './ILA'
 import Assignment from '../../assets/Assignment.svg'
 import Surveyor from '../../assets/Surveyor.svg'
 import JIR from '../../assets/JIR.svg'
@@ -17,6 +18,7 @@ import DBND from '../../assets/DBND.svg'
 import Delivery from '../../assets/Delivery.svg'
 import Reconcilation from '../../assets/Reconcilation.svg'
 import Closed from '../../assets/Closed.svg'
+import JIRComponent from './JIRComponent';
 
 const steps = [
   { icon: <img src={Assignment} alt="Assignment" style={{ width: '20px', height: '20px' }} />, label: 'Assignment', status: 'completed' },
@@ -118,6 +120,9 @@ const ClaimDetailsPage = () => {
       // TODO: Move to next stage (LOR Process)
       console.log('Moving to LOR Process');
     }
+    else if (stage === 'ila-form') {
+      navigateToStage('ila-form');
+    }
   };
 
   // Function to expand all ILA sections
@@ -158,6 +163,13 @@ const ClaimDetailsPage = () => {
         return { ...step, status: 'pending' };
       });
     } else if (stage === 'ila-process') {
+      return steps.map((step, index) => {
+        if (index <= 2) return { ...step, status: 'completed' };
+        if (index === 3) return { ...step, status: 'current' };
+        return { ...step, status: 'pending' };
+      });
+    }
+    else if (stage === 'ila-form') {
       return steps.map((step, index) => {
         if (index <= 2) return { ...step, status: 'completed' };
         if (index === 3) return { ...step, status: 'current' };
@@ -251,24 +263,10 @@ const ClaimDetailsPage = () => {
             <div className="flex flex-col justify-center ml-5 flex-1">
               <div className="font-bold text-gray-900 text-xs mb-1">Reliance General Insurance Co Ltd</div>
               <div className="text-gray-700 text-xs mb-1">Jupiter International Ltd</div>
-              <div className="text-blue-600 font-medium text-xs">Marin Cargo</div>
+              <div className="text-blue-600 font-medium text-xs">Marine Cargo</div>
             </div>
 
-            {/* Right Component - Action Buttons */}
-            <div className="grid grid-cols-2 gap-1 ml-6 mr-2">
-              <button className="px-2 py-1 border border-blue-600 text-blue-600 rounded text-xs font-medium hover:bg-blue-50 transition-colors">
-                Survey
-              </button>
-              <button className="px-2 py-1 border border-blue-600 text-blue-600 rounded text-xs font-medium hover:bg-blue-50 transition-colors">
-                Message
-              </button>
-              <button className="px-2 py-1 border border-blue-600 text-blue-600 rounded text-xs font-medium hover:bg-blue-50 transition-colors">
-                Assignment
-              </button>
-              <button className="px-2 py-1 border border-blue-600 text-blue-600 rounded text-xs font-medium hover:bg-blue-50 transition-colors">
-                Email
-              </button>
-            </div>
+            
           </div>
         </div>
       </div>
@@ -308,13 +306,21 @@ const ClaimDetailsPage = () => {
               >
                 <div className={`w-10 h-10 flex items-center justify-center rounded-full border mb-2 relative z-10 ${
                   step.status === 'completed' 
-                    ? 'border-green-500 bg-white text-gray-400' 
+                    ? 'border-green-500 bg-green-50 text-green-600' 
                     : step.status === 'current'
-                    ? 'border-blue-600 bg-white text-blue-600'
+                    ? 'border-blue-600 bg-blue-50 text-blue-600'
                     : 'border-gray-300 bg-gray-100 text-gray-400'
                 } ${isClickable ? 'hover:scale-110 transition-transform' : ''}`}>
                   {step.status === 'completed' ? (
-                    <img src={Assignment} alt="Assignment" style={{ width: '20px', height: '20px' }} />
+                    <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
+                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  ) : step.status === 'current' ? (
+                    <div className="w-5 h-5 flex items-center justify-center" style={{ filter: 'invert(31%) sepia(91%) saturate(5064%) hue-rotate(210deg) brightness(88%) contrast(103%)' }}>
+                      {step.icon}
+                    </div>
                   ) : (
                     step.icon
                   )}
@@ -328,13 +334,21 @@ const ClaimDetailsPage = () => {
                   letterSpacing: '0%',
                   textAlign: 'center',
                   verticalAlign: 'middle',
-                  color: 'var(--Text-Colot, rgba(58, 58, 58, 1))'
+                  color: step.status === 'completed' ? '#10B981' : (step.status === 'current' ? '#3B82F6' : 'var(--Text-Colot, rgba(58, 58, 58, 1))')
                 }}>
                   {step.label}
+                  {/* {step.status === 'current' && step.label === 'JIR' && (
+                    <div className="mt-2">
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-blue-600 h-2 rounded-full" style={{ width: '60%' }}></div>
+                      </div>
+                    </div>
+                  )} */}
                 </div>
                 {idx < currentSteps.length - 1 && (
                   <div className="absolute left-1/2 right-[-50%] top-5 h-px z-0" style={{ 
-                    backgroundImage: step.status === 'completed' ? 'repeating-linear-gradient(to right, #10B981 0px, #10B981 4px, transparent 4px, transparent 8px)' : 'repeating-linear-gradient(to right, rgb(203, 212, 225) 0px, rgb(203, 212, 225) 4px, transparent 4px, transparent 8px)'
+                    backgroundImage: step.status === 'completed' ? 'none' : 'repeating-linear-gradient(to right, rgb(203, 212, 225) 0px, rgb(203, 212, 225) 4px, transparent 4px, transparent 8px)',
+                    backgroundColor: step.status === 'completed' ? '#10B981' : 'transparent'
                   }} />
                 )}
               </div>
@@ -343,8 +357,8 @@ const ClaimDetailsPage = () => {
         </div>
       </div>
 
-      {/* Tabs Section - Below Timeline */}
-      <div className="flex justify-end mb-6">
+      {/* Tabs Section - Below Timeline - HIDDEN */}
+      {/* <div className="flex justify-end mb-6">
         <div className="claim-details-tab-container-fixed flex border border-blue-600 rounded-lg overflow-hidden">
           <button
             onClick={() => navigateToTab('single-pager')}
@@ -367,11 +381,11 @@ const ClaimDetailsPage = () => {
             <span className="claim-details-activity-timeline-tab-label">Activity Timeline</span>
           </button>
         </div>
-      </div>
+      </div> */}
 
-      {/* ILA Form */}
+      {/* ILA Template Selection */}
       {currentStage === 'ila-process' && (
-        <ILAForm />
+        <ILATemplateSelection />
       )}
 
       {/* Surveyor Stage */}
@@ -602,34 +616,12 @@ const ClaimDetailsPage = () => {
 
       {/* JIR Stage */}
       {currentStage === 'jir' && (
-        <div className="bg-white rounded-xl shadow p-8 mb-6 w-full">
-          <div className="mb-6">
-            <h2 className="text-gray-700 text-left" style={{ fontFamily: 'Ubuntu Sans', fontWeight: 600, fontStyle: 'normal', fontSize: '18px', lineHeight: '30px', letterSpacing: '0%' }}>JIR Details</h2>
-            <p className="text-gray-500 text-sm mt-2">Joint Inspection Report details will be added here later.</p>
-          </div>
-          
-          {/* Placeholder content for JIR stage */}
-          <div className="bg-gray-50 rounded-lg p-6 text-center">
-            <div className="text-gray-400 mb-4">
-              <svg className="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            </div>
-            <h3 className="text-lg font-semibold text-gray-600 mb-2">JIR Stage</h3>
-            <p className="text-gray-500">Joint Inspection Report functionality will be implemented here.</p>
-          </div>
-          
-          {/* Next Stage Button for JIR Stage */}
-          <div className="flex justify-center mt-6">
-            <button 
-              className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
-              onClick={() => handleSubmit('jir')}
-            >
-              Next Stage
-            </button>
-          </div>
-        </div>
+        <JIRComponent />
       )}
+{currentStage === 'ila-form' && (
+        <ILAForm />
+      )}
+
 
       {/* Appointment Stage - Now empty since Assign Surveyor moved to Surveyor stage */}
       {/* {currentStage === 'appointment' && (
