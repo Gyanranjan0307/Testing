@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://key-prince-dev.github.io/Puri-Crawfors_Genius",
+  "homepage": "https://key-prince-dev.github.io/genius-claim-client-code",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
