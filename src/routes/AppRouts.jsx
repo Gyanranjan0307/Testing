@@ -8,17 +8,16 @@ import InvoicePage from "../pages/InvoicePage";
 import SettingPage from "../pages/CompanySetup";
 import { DashBoardPage } from "../pages/DashBoardPage";
 import SignInPage from "../pages/SignInPage";
-import TimelinePage from "../pages/TimeLinePage";
+// import TimelinePage from "../pages/TimeLinePage";
 import { MailInboxPage } from "../pages/MailInboxPage";
 import ILATemplateSelection from "../components/TimeLine/ILA";
 import LORTemplateSelection from "../components/TimeLine/LOR";
 import JIRComponent from "../components/TimeLine/JIRComponent";
 
 // Timeline steps
-import Surveyor from "../components/survey/Surwayer";
+// import Surveyor from "../components/survey/Surwayer";
 import AssignmentCreate from "../components/claim/AssignmentCreate";
 import LOR from "../components/forms/LOR";
-import ILP from "../components/forms/ILP";
 import Consent from "../components/forms/Consent";
 import FSR from "../components/forms/FSR";
 import Invoice from "../components/forms/Invoice";
@@ -50,6 +49,10 @@ import AssignmentsPage from "../pages/Assignments";
 import ReimburesmentPage from "../pages/ReimburesmentPage";
 import KnowledgeBasePage from "../pages/KnowledgeBasePage";
 import LogisticPage from "../pages/LogisticPage";
+import ClaimDetailsPage from "../components/TimeLine/ClaimDetailsPage";
+ 
+import AssignSurveyorPage from "../components/TimeLine/AssignSurveyorPage";
+
 // import FormBuilder from "../formbuilder/components/FormBuilder/FormBuilder";
 
 const AppRoutes = () => {
@@ -83,21 +86,26 @@ const AppRoutes = () => {
       <Route path="/lor-template" element={<LORTemplateSelection />} />
       <Route path="/jir" element={<JIRComponent />} />
       <Route path="/assignment/create" element={<AssignmentCreate/>}/>
-
-
+      <Route path="/claim/:id" element={<ClaimDetailsPage />} />
+            <Route path="/claim/:id/stage/:stage" element={<ClaimDetailsPage />} />
+            <Route path="/claim/:id/stage/:stage/tab/:tab" element={<ClaimDetailsPage />} />
+            <Route path="/claim/:id/timeline" element={<ClaimDetailsPage />} />
+            <Route path="/assign-surveyor" element={<AssignSurveyorPage />} />
+ <Route path="ila" element={<ILATemplateSelection />} />
+        <Route path="lor-template" element={<LORTemplateSelection />} />
       {/* Timeline Route with nested pages */}
-      <Route path="/timeline" element={<TimelinePage />}>
-        <Route path="claims" element={<ClaimsPage />} />
-        <Route path="assign-surveyor" element={<Assignments />} />
-        <Route path="surveyor" element={<Surveyor />} />
-        <Route path="appointment" element={<AssignmentCreate />} />
-        <Route path="lor" element={<LOR />} />
-        <Route path="ilp" element={<ILP />} />
+      {/* <Route path="/timeline" element={<ClaimDetailsPage />}>
+        <Route path="assignment" element={<AssignmentCreate />} />
+        <Route path="surveyor" element={<SurveyorStage/>} />
+        <Route path="jir" element={<JIRStage />} />
+        <Route path="ilaprocess" element={<ILAForm />} />
+        <Route path="lorprocess" element={<LOR />} />
+        <Route path="assessment" element={<ILAForm />} />
         <Route path="consent" element={<Consent />} />
         <Route path="fsr" element={<FSR />} />
         <Route path="invoice" element={<Invoice />} />
-        <Route path="assessment" element={<Assessment />} />
-        <Route path="bbnd-dbnd" element={<BBND_DBND />} />
+        <Route path="bbnddbnd" element={<Assessment />} />
+      
         <Route path="delivery" element={<Delivery />} />
         <Route path="reconciliation" element={<Reconciliation />} />
         <Route path="close" element={<Close />} />
@@ -117,7 +125,7 @@ const AppRoutes = () => {
         <Route path="policy-doc-approval" element={<PolicyDocApproval />} />
         <Route path="customer-approval" element={<CustomerApproval />} />
         <Route path="customer-lor-approval" element={<CustomerLORApproval />} />
-      </Route>
+      </Route> */}
     </Routes>
   );
 };
