@@ -219,7 +219,7 @@ input[type="radio"]:checked::after {
 .font-extrabold { font-weight: 800; }
 .font-black { font-weight: 900; }
 
-#root {
+/* #root {
   margin: 0;
   padding: 0.5rem;
   text-align: center;
@@ -236,7 +236,7 @@ input[type="radio"]:checked::after {
 }
 .logo.react:hover {
   filter: drop-shadow(0 0 2em #61dafbaa);
-}
+} */
 
 @keyframes logo-spin {
   from {
@@ -262,30 +262,30 @@ input[type="radio"]:checked::after {
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
-.scrollbar-hide::-webkit-scrollbar {
+/* .scrollbar-hide::-webkit-scrollbar {
   display: none;
-}
+} */
 /* Hide scrollbar for IE, Edge and Firefox */
-.scrollbar-hide {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;     /* Firefox */
-}
+/* .scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+} */
 
 /* ClaimDetailsPage - Tab Container */
-.claim-details-tab-container-fixed {
+/* .claim-details-tab-container-fixed {
   width: 211px;
   height: 28px;
-}
+} */
 
 /* ClaimDetailsPage - Single Pager Tab Button */
-.claim-details-single-pager-tab-btn {
+/* .claim-details-single-pager-tab-btn {
   width: 94px;
   height: 28px;
   opacity: 1;
   gap: 8px;
   border-top-left-radius: 6px;
   border-bottom-left-radius: 6px;
-  /* border-width: 1px; */
+  border-width: 1px;
   padding-top: 4px;
   padding-right: 12px;
   padding-bottom: 4px;
@@ -293,13 +293,13 @@ input[type="radio"]:checked::after {
   display: flex;
   align-items: center;
   justify-content: center;
-}
+} */
 
 /* ClaimDetailsPage - Single Pager Tab Label */
-.claim-details-single-pager-tab-label {
+/* .claim-details-single-pager-tab-label {
   width: 70px;
   height: 20px;
-  /* opacity: 1; */
+  opacity: 1;
   gap: 8px;
   font-family: Ubuntu Sans;
   font-weight: 600;
@@ -310,10 +310,10 @@ input[type="radio"]:checked::after {
   display: flex;
   align-items: center;
   justify-content: center;
-}
+} */
 
 /* ClaimDetailsPage - Activity Timeline Tab Button */
-.claim-details-activity-timeline-tab-btn {
+/* .claim-details-activity-timeline-tab-btn {
   width: 118px;
   height: 28px;
   opacity: 1;
@@ -327,15 +327,15 @@ input[type="radio"]:checked::after {
   display: flex;
   align-items: center;
   justify-content: center;
-}
+} */
 
 /* ClaimDetailsPage - Activity Timeline Tab Label */
-.claim-details-activity-timeline-tab-label {
-  width: 94px;
+/* .claim-details-activity-timeline-tab-label { */
+  /* width: 94px;
   height: 20px;
-  line-height: 20px;
+  line-height: 20px; */
   /* opacity: 1; */
-  gap: 8px;
+  /* gap: 8px;
   font-family: Ubuntu Sans;
   font-weight: 600;
   font-style: SemiBold;
@@ -344,11 +344,11 @@ input[type="radio"]:checked::after {
   letter-spacing: 0%;
   display: flex;
   align-items: center;
-  justify-content: center;
-}
+  justify-content: center; */
+/* } */
 
 /* ClaimTable - All Status Dropdown */
-.claim-table-all-status-dropdown {
+/* .claim-table-all-status-dropdown {
   width: 147px;
   height: 28px;
   padding: 6px 8px;
@@ -360,10 +360,10 @@ input[type="radio"]:checked::after {
   line-height: 100%;
   letter-spacing: 0%;
   vertical-align: middle;
-}
+} */
 
 /* ClaimTable - Policy Type Dropdown */
-.claim-table-policy-type-dropdown {
+/* .claim-table-policy-type-dropdown {
   width: 160px;
   height: 28px;
   padding: 6px 8px;
@@ -375,19 +375,19 @@ input[type="radio"]:checked::after {
   line-height: 100%;
   letter-spacing: 0%;
   vertical-align: middle;
-}
+} */
 
 /* ClaimTable - Create Button */
-.claim-table-create-button {
+/* .claim-table-create-button {
   width: 90px;
   height: 28px;
   opacity: 1;
   gap: 3px;
   border-radius: 6px;
-}
+} */
 
 /* ClaimTable - Create Button Text */
-.claim-table-create-button-text {
+/* .claim-table-create-button-text {
   width: 49px;
   height: 30px;
   opacity: 1;
@@ -398,17 +398,17 @@ input[type="radio"]:checked::after {
   line-height: 30px;
   letter-spacing: 0%;
   text-align: center;
-}
+} */
 
 /* ClaimTable - Create Button Plus Icon */
-.claim-table-create-button-plus-icon {
+/* .claim-table-create-button-plus-icon {
   width: 12px;
   height: 12px;
   opacity: 1;
-}
+} */
 
 /* ClaimTable - Create Button Plus Text */
-.claim-table-create-button-plus-text {
+/* .claim-table-create-button-plus-text {
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -420,16 +420,16 @@ input[type="radio"]:checked::after {
   font-family: 'Ubuntu Sans', sans-serif;
   font-weight: 500;
   color: white;
-}
+} */
 
 /* ClaimTable - All Status Dropdown Content */
-.claim-table-all-status-dropdown-content {
+/* .claim-table-all-status-dropdown-content {
   height: 14px;
   opacity: 1;
-}
+} */
 
 /* ClaimTable - Filter Button */
-.claim-table-filter-button {
+/* .claim-table-filter-button {
   width: 81px;
   height: 28px;
   opacity: 1;
@@ -439,10 +439,10 @@ input[type="radio"]:checked::after {
   display: flex;
   align-items: center;
   justify-content: center;
-}
+} */
 
 /* ClaimTable - Filter Button Text */
-.claim-table-filter-button-text {
+/* .claim-table-filter-button-text {
   font-family: 'Ubuntu Sans', sans-serif;
   font-weight: 400;
   font-style: normal;
@@ -451,38 +451,38 @@ input[type="radio"]:checked::after {
   letter-spacing: 0%;
   text-align: center;
   color: rgba(255, 255, 255, 1);
-}
+} */
 
 /* ClaimTable - Filter Button Icon */
-.claim-table-filter-button-icon {
+/* .claim-table-filter-button-icon {
   width: 11px;
   height: 12px;
   opacity: 1;
   display: inline-block;
   vertical-align: middle;
-}
+} */
 
 /* ClaimDetailsPage - Primary Container */
-.claim-details-primary-container {
+/* .claim-details-primary-container {
   width: 1329px;
   height: 130px;
   opacity: 1;
   overflow: hidden;
   position: relative;
-}
+} */
 
 /* ClaimDetailsPage - Content Layout */
-.claim-details-content-layout {
+/* .claim-details-content-layout {
   width: 951px;
   height: 65px;
   opacity: 1;
   display: flex;
   align-items: center;
   gap: 3px;
-}
+} */
 
 /* ClaimDetailsPage - Left Section Layout */
-.claim-details-left-section-layout {
+/* .claim-details-left-section-layout {
   width: 324px;
   height: 60px;
   opacity: 1;
@@ -676,7 +676,7 @@ input[type="radio"]:checked::after {
 
 .claim-details-details-label-absolute {
   position: absolute;
-}
+} */
 .hide-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

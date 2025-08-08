@@ -8,7 +8,7 @@ const LabelField = ({ text, size, color, weight, align }) => {
       case 'sm':
         return 'text-sm';
       case 'base':
-        return 'text-base';
+        return 'text-left';
       case 'lg':
         return 'text-lg';
       case 'xl':
@@ -16,7 +16,7 @@ const LabelField = ({ text, size, color, weight, align }) => {
       case '2xl':
         return 'text-2xl';
       default:
-        return 'text-base';
+        return 'text-left';
     }
   };
 

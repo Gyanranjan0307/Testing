@@ -165,7 +165,11 @@ const PreviewModal = ({
         return (
           <div className="flex items-center  gap-4">
             {/* Field Label */}
-            <span className={`text-sm font-medium ${props.disabled ? 'text-gray-400' : 'text-gray-700'}`}>
+            <span
+              className={`text-sm font-medium ${
+                props.disabled ? "text-gray-400" : "text-gray-700"
+              }`}
+            >
               {props.label}
               {props.required && <span className="text-red-500 ml-1">*</span>}
             </span>
@@ -226,10 +230,13 @@ const PreviewModal = ({
         return (
           <button
             type={props.buttonType || "button"}
-            className={`px-4 py-2 rounded-md font-medium text-white bg-${props.color || "blue"
-              }-600 hover:bg-${props.color || "blue"
-              }-700 focus:outline-none focus:ring-2 focus:ring-${props.color || "blue"
-              }-500 focus:ring-offset-2`}
+            className={`px-4 py-2 rounded-md font-medium text-white bg-${
+              props.color || "blue"
+            }-600 hover:bg-${
+              props.color || "blue"
+            }-700 focus:outline-none focus:ring-2 focus:ring-${
+              props.color || "blue"
+            }-500 focus:ring-offset-2`}
           >
             {props.text || "Button"}
           </button>
@@ -240,7 +247,7 @@ const PreviewModal = ({
           "2xl": "text-2xl",
           xl: "text-xl",
           lg: "text-lg",
-          md: "text-base",
+          md: "text-left",
           sm: "text-sm",
           xs: "text-xs",
         };
@@ -253,9 +260,11 @@ const PreviewModal = ({
         };
         return (
           <HeaderTag
-            className={`${sizeClasses[props.size || "2xl"]} ${weightClasses[props.weight || "bold"]
-              } text-${props.color || "gray"}-900 text-${props.align || "left"
-              } my-2`}
+            className={`${sizeClasses[props.size || "2xl"]} ${
+              weightClasses[props.weight || "bold"]
+            } text-${props.color || "gray"}-900 text-${
+              props.align || "left"
+            } my-2`}
           >
             {props.text || "Header"}
           </HeaderTag>
@@ -264,15 +273,17 @@ const PreviewModal = ({
         const labelSizeClasses = {
           xl: "text-xl",
           lg: "text-lg",
-          base: "text-base",
+          base: "text-left",
           sm: "text-sm",
           xs: "text-xs",
         };
         return (
           <p
-            className={`${labelSizeClasses[props.size || "base"]} font-${props.weight || "normal"
-              } text-${props.color || "gray"}-900 text-${props.align || "left"} ${props.margin || "mb-4"
-              } ${props.padding || "p-2"}`}
+            className={`${labelSizeClasses[props.size || "base"]} font-${
+              props.weight || "normal"
+            } text-${props.color || "gray"}-900 text-${props.align || "left"} ${
+              props.margin || "mb-4"
+            } ${props.padding || "p-2"}`}
           >
             {props.text || "Label"}
           </p>
@@ -329,7 +340,9 @@ const PreviewModal = ({
               onChange={(e) => {
                 const files = Array.from(e.target.files);
                 if (props.previewImages) {
-                  const previewsContainer = document.getElementById(`file-preview-${component.id}`);
+                  const previewsContainer = document.getElementById(
+                    `file-preview-${component.id}`
+                  );
                   if (previewsContainer) {
                     previewsContainer.innerHTML = "";
                     files.forEach((file) => {
@@ -348,7 +361,10 @@ const PreviewModal = ({
                 }
               }}
             />
-            <div id={`file-preview-${component.id}`} className="flex gap-2 mt-2 flex-wrap"></div>
+            <div
+              id={`file-preview-${component.id}`}
+              className="flex gap-2 mt-2 flex-wrap"
+            ></div>
           </div>
         );
 
@@ -364,17 +380,20 @@ const PreviewModal = ({
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                   <div
-                    className={`w-full border-t border-${props.color || "gray"
-                      }-300 ${dividerStyles[props.type || "solid"]}`}
+                    className={`w-full border-t border-${
+                      props.color || "gray"
+                    }-300 ${dividerStyles[props.type || "solid"]}`}
                   ></div>
                 </div>
                 <div
-                  className={`relative flex justify-${props.labelPosition || "center"
-                    }`}
+                  className={`relative flex justify-${
+                    props.labelPosition || "center"
+                  }`}
                 >
                   <span
-                    className={`px-2 bg-white text-sm text-${props.color || "gray"
-                      }-500`}
+                    className={`px-2 bg-white text-sm text-${
+                      props.color || "gray"
+                    }-500`}
                   >
                     {props.label}
                   </span>
@@ -382,8 +401,9 @@ const PreviewModal = ({
               </div>
             ) : (
               <hr
-                className={`border-t border-${props.color || "gray"}-300 ${dividerStyles[props.type || "solid"]
-                  } my-${props.spacing || "4"}`}
+                className={`border-t border-${props.color || "gray"}-300 ${
+                  dividerStyles[props.type || "solid"]
+                } my-${props.spacing || "4"}`}
               />
             )}
           </div>
@@ -394,7 +414,7 @@ const PreviewModal = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 bg-gray bg-opacity-50 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
       <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col">
         <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center z-10">
           <h2 className="text-xl font-semibold text-gray-800">
@@ -445,7 +465,10 @@ const PreviewModal = ({
                 const columnWidth = `${100 / columnCount}%`;
 
                 return (
-                  <div key={rowIndex} className={`w-full ${wasNotPrevTable ? "mt-6" : ""}`}>
+                  <div
+                    key={rowIndex}
+                    className={`w-full ${wasNotPrevTable ? "mt-6" : ""}`}
+                  >
                     <table className="w-full table-fixed border-collapse border border-gray-300">
                       <tbody>
                         <tr>
@@ -455,8 +478,17 @@ const PreviewModal = ({
                               style={{ width: columnWidth }}
                               className="border border-gray-300 p-3 align-top"
                             >
-                              {!["checkbox", "radio", "button", "header", "label", "divider", "file", "file-multiple"].includes(component.type) && (
-                                <label className="block text-sm font-medium text-gray-700 mb-1">
+                              {![
+                                "checkbox",
+                                "radio",
+                                "button",
+                                "header",
+                                "label",
+                                "divider",
+                                "file",
+                                "file-multiple",
+                              ].includes(component.type) && (
+                                <label className="flex  text-sm font-medium text-gray-700 mb-1">
                                   {component.props.label}
                                   {component.props.required && (
                                     <span className="text-red-500 ml-1">*</span>
@@ -486,7 +518,6 @@ const PreviewModal = ({
                 );
               }
 
-
               return (
                 <div
                   key={rowIndex}
@@ -497,8 +528,9 @@ const PreviewModal = ({
                   {rowComponents.map((component) => (
                     <div
                       key={component.id}
-                      className={`${component.type === "button" ? "flex items-end" : ""
-                        }`}
+                      className={`${
+                        component.type === "button" ? "flex items-end" : ""
+                      }`}
                     >
                       {![
                         "checkbox",
@@ -508,15 +540,15 @@ const PreviewModal = ({
                         "label",
                         "divider",
                         "file",
-                        "file-multiple"
+                        "file-multiple",
                       ].includes(component.type) && (
-                          <label className="block text-sm font-medium text-gray-700 mb-1">
-                            {component.props.label}
-                            {component.props.required && (
-                              <span className="text-red-500 ml-1">*</span>
-                            )}
-                          </label>
-                        )}
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                          {component.props.label}
+                          {component.props.required && (
+                            <span className="text-red-500 ml-1">*</span>
+                          )}
+                        </label>
+                      )}
 
                       {component.props.description && (
                         <p className="text-xs text-gray-500 mb-1">
@@ -547,12 +579,12 @@ const PreviewModal = ({
           >
             Close
           </button>
-          <button
+          {/* <button
             type="submit"
             className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             Submit
-          </button>
+          </button> */}
         </div>
       </div>
     </div>

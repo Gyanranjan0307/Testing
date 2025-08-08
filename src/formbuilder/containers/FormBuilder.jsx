@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 import ComponentLibrary from "../components/ComponentLibrary/ComponentLibrary";
 import FormCanvas from "../components/FormCanvas/FormCanvas";
@@ -23,38 +23,38 @@ import MultipleFileInput from "../components/Fields/MultiplefileField";
 import useFormLoader from "../hooks/useFormLoader";
 import useDragDrop from "../hooks/useDragDrop";
 import { getDefaultProps } from "../utils/getDefaultProps";
-import { transformBackendComponents } from "../utils/transformBackendComponents"; 
+import { transformBackendComponents } from "../utils/transformBackendComponents";
 const FormBuilder = () => {
   const { formId: urlFormId } = useParams();
-const location = useLocation();
+  const location = useLocation();
 
-const {
-  formId,
-  setFormId,
-  formName,
-  setFormName,
-  components,
-  setComponents,
-  isLoading,
-  isEditing,
-  setIsEditing
-} = useFormLoader({ urlFormId, locationState: location.state });
-const {
-  draggedComponent,
-  dropIndicator,
-  setDraggedComponent,
-  setDropIndicator,
-  handleDragStart,
-  handleDragOver,
-  handleDragLeave,
-  handleDragEnd,
-  handleDrop,
-} = useDragDrop({ components, setComponents, getDefaultProps });
+  const {
+    formId,
+    setFormId,
+    formName,
+    setFormName,
+    components,
+    setComponents,
+    isLoading,
+    isEditing,
+    setIsEditing,
+  } = useFormLoader({ urlFormId, locationState: location.state });
+  const {
+    draggedComponent,
+    dropIndicator,
+    setDraggedComponent,
+    setDropIndicator,
+    handleDragStart,
+    handleDragOver,
+    handleDragLeave,
+    handleDragEnd,
+    handleDrop,
+  } = useDragDrop({ components, setComponents, getDefaultProps });
 
   const navigate = useNavigate();
   const [selectedComponentId, setSelectedComponentId] = useState(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
- 
+
   const moveComponent = (id, direction) => {
     const index = components.findIndex((c) => c.id === id);
     if (
@@ -116,7 +116,7 @@ const {
       id: component.id,
       ...component.props,
       onChange: (value) => updateComponent(component.id, { value }),
-      layout: component.props.layout || "vertical"
+      layout: component.props.layout || "vertical",
     };
 
     switch (component.type) {
@@ -125,7 +125,7 @@ const {
       case "password":
       case "number":
         return <InputField {...commonProps} />;
-      case "textarea":  
+      case "textarea":
         return <TextareaField {...commonProps} />;
       case "button":
         return <ButtonField {...commonProps} />;
@@ -133,8 +133,8 @@ const {
         return <HeaderField {...component.props} />;
       case "file":
         return <ImageField {...commonProps} />;
-        case"file-multiple":
-        return<MultipleFileInput{...commonProps}/>;
+      case "file-multiple":
+        return <MultipleFileInput {...commonProps} />;
       case "divider":
         return <DividerField {...component.props} />;
       case "checkbox":
@@ -323,7 +323,7 @@ const {
       }
 
       // Show success message
-      console.log("save:-",formData);
+      console.log("save:-", formData);
       alert("Form saved successfully!");
       navigate("/forms", { state: { success: true } });
     } catch (error) {
@@ -340,62 +340,64 @@ const {
   }
 
   return (
-    <div className="flex flex-col w-full h-screen bg-gray-50 border-2 border-black">
-      <FormToolbar
-        onPreview={handlePreview}
-        onExport={handleExport}
-        onSave={handleSave}
-        onTableView={() => setShowTableView(true)}
-      />
+    <div>
+      <div className="flex justify-between  ">
+        <h1 className="text-2xl font-bold mt-5 px-1">Form Builder</h1>
+        <FormToolbar
+          onPreview={handlePreview}
+          onExport={handleExport}
+          onSave={handleSave}
+          onTableView={() => setShowTableView(true)}
+        />
+      </div>
 
-      <div className="flex flex-1 overflow-hidden w-full">
-        <ComponentLibrary onDragStart={handleDragStart} />
+      <div className="flex flex-col w-full h-screen ">
+        <div className="flex flex-1 gap-2 overflow-hidden w-full">
+          <ComponentLibrary onDragStart={handleDragStart} />
 
-        <div className="flex flex-1 w-full flex-col min-w-0">
-          <div className="p-3 border-b bg-white">
-            <input
-              type="text"
-              value={formName}
-              onChange={(e) => setFormName(e.target.value)}
-              className="flex w-full text-center text-xl font-semibold bg-transparent border border-black focus:outline-none focus:ring-2 focus:ring-blue-500 rounded px-2 py-1"
-              placeholder="Enter form name..."
-            />
+          <div className="flex bg-white flex-1 w-full flex-col min-w-0 ">
+            <div className="p-3  bg-white">
+              <input
+                type="text"
+                value={formName}
+                onChange={(e) => setFormName(e.target.value)}
+                className="w-full text-xl text-gray-500 font-bold bg-transparent border-2 border-white rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-gray-300"
+                placeholder="Enter form name..."
+              />
+            </div>
+            {showTableView && (
+              <TableView
+                fields={components}
+                onFieldSelect={handleFieldSelect}
+                selectedFields={selectedTableFields}
+                onClose={() => setShowTableView(false)}
+              />
+            )}
+            <div className="flex-1 overflow-y-auto p-6">
+              <FormCanvas
+                formName={formName}
+                onFormNameChange={setFormName}
+                components={components}
+                selectedComponentId={selectedComponentId}
+                onSelectComponent={setSelectedComponentId}
+                onDragStart={handleDragStart}
+                onDragOver={handleDragOver}
+                onDrop={handleDrop}
+                onDragLeave={handleDragLeave}
+                onDragEnd={handleDragEnd}
+                dropIndicator={dropIndicator}
+                onMoveComponent={moveComponent}
+                onRemoveComponent={removeComponent}
+                renderComponent={renderComponent}
+                onCopyRow={handleCopyRow}
+                onPasteRow={handlePasteRow}
+                canPasteRow={!!copiedRow}
+                selectedTableFields={selectedTableFields}
+              />
+            </div>
           </div>
-          {showTableView && (
-            <TableView
-              fields={components}
-              onFieldSelect={handleFieldSelect}
-              selectedFields={selectedTableFields}
-              onClose={() => setShowTableView(false)}
-            />
-          )}
-          <div className="flex-1 overflow-y-auto p-6">
-            <FormCanvas
-              formName={formName}
-              onFormNameChange={setFormName}
-              components={components}
-              selectedComponentId={selectedComponentId}
-              onSelectComponent={setSelectedComponentId}
-              onDragStart={handleDragStart}
-              onDragOver={handleDragOver}
-              onDrop={handleDrop}
-              onDragLeave={handleDragLeave}
-              onDragEnd={handleDragEnd}
-              dropIndicator={dropIndicator}
-              onMoveComponent={moveComponent}
-              onRemoveComponent={removeComponent}
-              renderComponent={renderComponent}
-              onCopyRow={handleCopyRow}
-              onPasteRow={handlePasteRow}
-              canPasteRow={!!copiedRow}
-              selectedTableFields={selectedTableFields}
-            />
-          </div>
-        </div>
 
-        <div className="w-80 bg-white border-l flex flex-col h-full">
-         
-          <div className="flex-1 overflow-y-auto">
+          <div className="w-65 bg-white rounded-xl flex flex-col h-full overflow-y-auto">
             <PropertyPanel
               selectedComponent={components.find(
                 (c) => c.id === selectedComponentId
@@ -404,15 +406,15 @@ const {
             />
           </div>
         </div>
-      </div>
 
-      <PreviewModal
-        isOpen={isPreviewOpen}
-        onClose={() => setIsPreviewOpen(false)}
-        formName={formName}
-        components={components}
-        selectedTableFields={selectedTableFields}
-      />
+        <PreviewModal
+          isOpen={isPreviewOpen}
+          onClose={() => setIsPreviewOpen(false)}
+          formName={formName}
+          components={components}
+          selectedTableFields={selectedTableFields}
+        />
+      </div>
     </div>
   );
 };

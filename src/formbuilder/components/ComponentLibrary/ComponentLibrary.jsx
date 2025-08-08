@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   FaHashtag,
   FaAlignLeft,
@@ -6,7 +6,7 @@ import {
   FaMinus,
   FaIdBadge,
   FaUserShield,
-} from 'react-icons/fa';
+} from "react-icons/fa";
 import { MdOutlineMail } from "react-icons/md";
 import { RiLockPasswordLine } from "react-icons/ri";
 import { HiMiniCalendarDateRange } from "react-icons/hi2";
@@ -20,68 +20,60 @@ import { GrRadialSelected } from "react-icons/gr";
 import { LiaTextWidthSolid } from "react-icons/lia";
 import { HiH1 } from "react-icons/hi2";
 const COMPONENTS = [
-  { type: 'input', label: 'Text', icon: <LiaTextWidthSolid /> },
-  { type: 'email', label: 'Email', icon: <MdOutlineMail /> },
-  { type: 'password', label: 'Password', icon: <RiLockPasswordLine /> },
-  { type: 'number', label: 'Number', icon: <FaHashtag /> },
-  { type: 'textarea', label: 'Text Area', icon: <FaAlignLeft /> },
-  { type: 'checkbox', label: 'Checkbox', icon: <IoCheckboxOutline /> },
-  { type: 'radio', label: 'Radio', icon: <GrRadialSelected /> },
-  { type: 'select', label: 'Dropdown', icon: <GoSingleSelect /> },
-  { type: 'toggle', label: 'Toggle', icon: <IoToggleOutline /> },
-  { type: 'button', label: 'Button', icon: <FaRegSquare /> },
-  { type: 'header', label: 'Header', icon: <HiH1 /> },
-  { type: 'label', label: 'Label', icon: <MdOutlineNewLabel /> },
-  { type: 'file', label: 'File', icon: <BsCloudArrowUp /> },
-  { type: 'file-multiple', label: 'Files', icon: <PiFiles /> },
-  { type: 'divider', label: 'Divider', icon: <FaMinus /> },
-  { type: 'date', label: 'Date & Time', icon: <HiMiniCalendarDateRange /> },
+  { type: "input", label: "Text", icon: <LiaTextWidthSolid /> },
+  { type: "email", label: "Email", icon: <MdOutlineMail /> },
+  { type: "password", label: "Password", icon: <RiLockPasswordLine /> },
+  { type: "number", label: "Number", icon: <FaHashtag /> },
+  { type: "textarea", label: "Text Area", icon: <FaAlignLeft /> },
+  { type: "checkbox", label: "Checkbox", icon: <IoCheckboxOutline /> },
+  { type: "radio", label: "Radio", icon: <GrRadialSelected /> },
+  { type: "select", label: "Dropdown", icon: <GoSingleSelect /> },
+  { type: "toggle", label: "Toggle", icon: <IoToggleOutline /> },
+  { type: "button", label: "Button", icon: <FaRegSquare /> },
+  { type: "header", label: "Header", icon: <HiH1 /> },
+  { type: "label", label: "Label", icon: <MdOutlineNewLabel /> },
+  { type: "file", label: "File", icon: <BsCloudArrowUp /> },
+  { type: "file-multiple", label: "Files", icon: <PiFiles /> },
+  { type: "divider", label: "Divider", icon: <FaMinus /> },
+  { type: "date", label: "Date & Time", icon: <HiMiniCalendarDateRange /> },
 ];
 
-
-
 const SYSTEM_COMPONENTS = [
-  { type: 'user_id', label: 'User ID', icon: <FaIdBadge /> },
-  { type: 'admin_note', label: 'Admin Note', icon: <FaUserShield /> },
+  { type: "user_id", label: "User ID", icon: <FaIdBadge /> },
+  { type: "admin_note", label: "Admin Note", icon: <FaUserShield /> },
 ];
 
 const ComponentLibrary = ({ onDragStart }) => {
-  const [activeTab, setActiveTab] = useState('fields');
+  const [activeTab, setActiveTab] = useState("fields");
 
   const currentComponents =
-    activeTab === 'fields' ? COMPONENTS : SYSTEM_COMPONENTS;
+    activeTab === "fields" ? COMPONENTS : SYSTEM_COMPONENTS;
 
   return (
-    <div className="w-64 bg-white  border-r border-gray-200 flex flex-col h-full justify-center items-center">
+    <div className="w-64 bg-white rounded-xl border-r border-gray-200 flex flex-col h-full justify-center items-center">
       {/* Tabs */}
-      
-      <div className="flex mt-2 rounded-xl bg-gray-100 p-1">
-  <button
-    className={`w-30 text-sm font-medium py-2 rounded-lg text-center transition duration-150 ${
-      activeTab === 'fields'
-        ? 'bg-blue-600 text-white'
-        : 'text-black'
-    }`}
-    onClick={() => setActiveTab('fields')}
-  >
-    Fields
-  </button>
 
-  <div className="relative w-30">
-    <button
-      className={`w-full text-sm font-medium py-2 rounded-lg text-center transition duration-150 ${
-        activeTab === 'system'
-          ? 'bg-blue-600 text-white'
-          : 'text-black'
-      }`}
-      onClick={() => setActiveTab('system')}
-    >
-      System Fields
-    </button>
+      <div className="flex  mt-2 rounded-lg bg-gray-100 p-1">
+        <button
+          className={`w-28 text-sm font-medium py-2 rounded-lg text-center transition duration-150 ${
+            activeTab === "fields" ? "bg-blue-600 text-white" : "text-black"
+          }`}
+          onClick={() => setActiveTab("fields")}
+        >
+          Fields
+        </button>
 
-    
-  </div>
-</div>
+        <div className="relative w-28">
+          <button
+            className={`w-full text-sm font-medium py-2 rounded-lg text-center transition duration-150 ${
+              activeTab === "system" ? "bg-blue-600 text-white" : "text-black"
+            }`}
+            onClick={() => setActiveTab("system")}
+          >
+            System Fields
+          </button>
+        </div>
+      </div>
 
       {/* Component List */}
       <div className="flex-1 overflow-y-auto p-3">
