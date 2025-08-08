@@ -8,7 +8,7 @@ const surveyors = [
     role: 'Field',
     distance: '12 km',
     location: 'Durgapur, West Bengal',
-    fee: '₹ 500',
+    
     avatar: 'https://randomuser.me/api/portraits/women/65.jpg',
     phone: '95625 65822',
     email: 'estherhoward@example.com',
@@ -18,7 +18,7 @@ const surveyors = [
     role: 'Field',
     distance: '12 km',
     location: 'Durgapur, West Bengal',
-    fee: '₹ 500',
+    // fee: '₹ 500',
     avatar: 'https://randomuser.me/api/portraits/men/32.jpg',
     phone: '95625 65823',
     email: 'cameronwilliamson@example.com',
@@ -38,7 +38,7 @@ const surveyors = [
     role: 'Field',
     distance: '75 km',
     location: 'Ranigunj, West Bengal',
-    fee: '₹ 500',
+    // fee: '₹ 500',
     avatar: 'https://randomuser.me/api/portraits/men/34.jpg',
     phone: '95625 65825',
     email: 'guyhawkins@example.com',
@@ -48,7 +48,7 @@ const surveyors = [
     role: 'Field',
     distance: '75 km',
     location: 'Ranigunj, West Bengal',
-    fee: '₹ 500',
+    // fee: '₹ 500',
     avatar: 'https://randomuser.me/api/portraits/men/35.jpg',
     phone: '95625 65826',
     email: 'robertfox@example.com',
@@ -58,7 +58,7 @@ const surveyors = [
     role: 'Field',
     distance: '75 km',
     location: 'Ranigunj, West Bengal',
-    fee: '₹ 500',
+    // fee: '₹ 500',
     avatar: 'https://randomuser.me/api/portraits/men/36.jpg',
     phone: '95625 65827',
     email: 'jacobjones@example.com',
@@ -68,7 +68,7 @@ const surveyors = [
     role: 'Field',
     distance: '75 km',
     location: 'Ranigunj, West Bengal',
-    fee: '₹ 500',
+    // fee: '₹ 500',
     avatar: 'https://randomuser.me/api/portraits/men/37.jpg',
     phone: '95625 65828',
     email: 'albertflores@example.com',
@@ -139,9 +139,9 @@ const AssignSurveyorPage = ({ onSurveyorSelected }) => {
                 <div className="flex flex-col mr-4 min-w-[160px]">
                   <span className="text-xs text-gray-500 leading-tight">{s.location}</span>
                 </div>
-                <div className="flex flex-col mr-4 min-w-[80px]">
+                {/* <div className="flex flex-col mr-4 min-w-[80px]">
                   <span className="text-sm font-semibold text-gray-700 leading-tight">Fee: <span className="text-black">{s.fee}</span></span>
-                </div>
+                </div> */}
               </div>
               <button 
                 className="ml-4 border border-blue-600 text-blue-600 px-5 py-1.5 rounded font-semibold hover:bg-blue-50 transition text-sm"

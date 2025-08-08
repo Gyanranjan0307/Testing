@@ -649,10 +649,10 @@ const ClaimDetailsPage = () => {
                           }}>{s.distance}</span>
                           <span className="surveyor-location-text text-xs text-gray-500">{s.location}</span>
                         </div>
-                        <div className="surveyor-fee min-w-[80px] flex flex-col items-start">
+                        {/* <div className="surveyor-fee min-w-[80px] flex flex-col items-start">
                           <span className="surveyor-fee-text text-sm text-gray-600">Fee</span>
                           <span className="surveyor-fee-amount font-semibold text-sm text-gray-800">{s.fee}</span>
-                        </div>
+                        </div> */}
                       </div>
                       <button 
                         className="surveyor-assign-btn border border-blue-600 text-blue-600 px-6 py-2 rounded font-semibold hover:bg-blue-50 transition text-sm mr-12"
