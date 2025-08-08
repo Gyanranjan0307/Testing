@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const JIRComponent = () => {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -71,7 +72,14 @@ const JIRComponent = () => {
   const jirReports = [
     { id: 1, src: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=80&h=80&fit=crop', alt: 'JIR Report' },
   ];
+  const navigate = useNavigate();
 
+  const handleSelect = () => {
+  
+      // Navigate to ILA form with selected template
+      navigate('/claim/IN11-1514-1545-0000/stage/ila-process/tab/single-pager');
+  
+  };
   return (
     <div className="min-h-screen">
       <div className="mx-auto bg-white rounded-lg border border-gray-200 shadow-sm">
@@ -270,6 +278,15 @@ const JIRComponent = () => {
                 </div>
               </div>
             </div>
+          </div>
+          <div className="flex justify-center mt-6">
+            <button
+              type="button"
+              onClick={() => handleSelect()}
+              className="px-8 py-2 bg-blue-600 text-white rounded-md shadow hover:bg-blue-700 transition-colors font-semibold"
+            >
+              Next Stage
+            </button>
           </div>
         </div>
       </div>
