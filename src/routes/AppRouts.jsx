@@ -12,6 +12,7 @@ import TimelinePage from "../pages/TimeLinePage";
 import { MailInboxPage } from "../pages/MailInboxPage";
 import ILATemplateSelection from "../components/TimeLine/ILA";
 import LORTemplateSelection from "../components/TimeLine/LOR";
+import JIRComponent from "../components/TimeLine/JIRComponent";
 
 // Timeline steps
 import Surveyor from "../components/survey/Surwayer";
@@ -80,6 +81,7 @@ const AppRoutes = () => {
       <Route path="/logistic" element={<LogisticPage/>}/>
       <Route path="/ila-template" element={<ILATemplateSelection />} />
       <Route path="/lor-template" element={<LORTemplateSelection />} />
+      <Route path="/jir" element={<JIRComponent />} />
       <Route path="/assignment/create" element={<AssignmentCreate/>}/>
 
 
@@ -99,6 +101,7 @@ const AppRoutes = () => {
         <Route path="delivery" element={<Delivery />} />
         <Route path="reconciliation" element={<Reconciliation />} />
         <Route path="close" element={<Close />} />
+        <Route path="jir" element={<JIRComponent />} />
         <Route path="ila" element={<ILATemplateSelection />} />
         <Route path="lor-template" element={<LORTemplateSelection />} />
       </Route>
