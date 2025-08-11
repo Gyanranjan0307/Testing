@@ -12,8 +12,6 @@ import SignInPage from "../pages/SignInPage";
 import { MailInboxPage } from "../pages/MailInboxPage";
 import ILATemplateSelection from "../components/TimeLine/ILA";
 import LORTemplateSelection from "../components/TimeLine/LOR";
-import JIRComponent from "../components/TimeLine/JIRComponent";
-import ILAForm from "../components/TimeLine/ILAForm";
 
 // Timeline steps
 // import Surveyor from "../components/survey/Surwayer";
@@ -85,9 +83,7 @@ const AppRoutes = () => {
       <Route path="/knowledgebase" element={<KnowledgeBasePage/>}/>
       <Route path="/logistic" element={<LogisticPage/>}/>
       <Route path="/ila-template" element={<ILATemplateSelection />} />
-      {/* <Route path="/ila-form" element={<ILAForm/>} /> */}
       <Route path="/lor-template" element={<LORTemplateSelection />} />
-      <Route path="/jir" element={<JIRComponent />} />
       <Route path="/assignment/create" element={<AssignmentCreate/>}/>
       <Route path="/claim/:id" element={<ClaimDetailsPage />} />
             <Route path="/claim/:id/stage/:stage" element={<ClaimDetailsPage />} />
@@ -115,12 +111,14 @@ const AppRoutes = () => {
         <Route path="delivery" element={<Delivery />} />
         <Route path="reconciliation" element={<Reconciliation />} />
         <Route path="close" element={<Close />} />
-        <Route path="jir" element={<JIRComponent />} />
-        <Route path="ila" element={<ILATemplateSelection />} />
-        <Route path="lor-template" element={<LORTemplateSelection />} />
-      </Route>
 
-      <Route path="/approvals" element={<ApprovalsPage />}>
+      </Route> */}
+
+       
+     
+
+
+      {/* <Route path="/approvals" element={<ApprovalsPage />}>
         <Route index element={<Demo />} />
         <Route path="ila-psr-approval" element={<ILA_PSR_Approval />} />
         <Route path="lor-approval" element={<LORApproval />} />
@@ -137,3 +135,4 @@ const AppRoutes = () => {
 };
 
 export default AppRoutes;
+ 

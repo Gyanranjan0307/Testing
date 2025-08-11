@@ -47,10 +47,147 @@ const ClaimDetailsPage = () => {
   const [currentStage, setCurrentStage] = useState(stage || 'surveyor');
   const [showAssignSurveyor, setShowAssignSurveyor] = useState(false);
   const [selectedSurveyor, setSelectedSurveyor] = useState(null);
-  // const [ilaSections, setIlaSections] = useState({
-  //   snapShort: false,
-  //   consignment: false
-  // });
+  
+  // Surveyor filtering state
+  const [selectedZone, setSelectedZone] = useState('');
+  const [selectedCity, setSelectedCity] = useState('');
+  const [selectedDate, setSelectedDate] = useState('2025-07-22');
+  const [selectedTime, setSelectedTime] = useState('17:30');
+  const [searchTerm, setSearchTerm] = useState('');
+  
+  // Surveyor data
+  const [surveyors] = useState([
+    {
+      id: 1,
+      name: 'Esther Howard',
+      role: 'Field',
+      distance: '12 km',
+      location: 'Durgapur, West Bengal',
+      zone: 'North',
+      city: 'Durgapur',
+      avatar: 'https://randomuser.me/api/portraits/women/65.jpg',
+      phone: '95625 65822',
+      email: 'estherhoward@example.com',
+      fee: '₹2,500',
+      available: true
+    },
+    {
+      id: 2,
+      name: 'Cameron Williamson',
+      role: 'Field',
+      distance: '12 km',
+      location: 'Durgapur, West Bengal',
+      zone: 'North',
+      city: 'Durgapur',
+      avatar: 'https://randomuser.me/api/portraits/men/32.jpg',
+      phone: '95625 65823',
+      email: 'cameronwilliamson@example.com',
+      fee: '₹2,800',
+      available: true
+    },
+    {
+      id: 3,
+      name: 'Wade Warren',
+      role: 'Field',
+      distance: '45 km',
+      location: 'Durgapur, West Bengal',
+      zone: 'South',
+      city: 'Durgapur',
+      avatar: 'https://randomuser.me/api/portraits/men/33.jpg',
+      phone: '95625 65824',
+      email: 'wadewarren@example.com',
+      fee: '₹3,200',
+      available: true
+    },
+    {
+      id: 4,
+      name: 'Guy Hawkins',
+      role: 'Field',
+      distance: '75 km',
+      location: 'Ranigunj, West Bengal',
+      zone: 'East',
+      city: 'Ranigunj',
+      avatar: 'https://randomuser.me/api/portraits/men/34.jpg',
+      phone: '95625 65825',
+      email: 'guyhawkins@example.com',
+      fee: '₹3,500',
+      available: true
+    },
+    {
+      id: 5,
+      name: 'Robert Fox',
+      role: 'Field',
+      distance: '75 km',
+      location: 'Ranigunj, West Bengal',
+      zone: 'West',
+      city: 'Ranigunj',
+      avatar: 'https://randomuser.me/api/portraits/men/35.jpg',
+      phone: '95625 65826',
+      email: 'robertfox@example.com',
+      fee: '₹2,900',
+      available: true
+    },
+    {
+      id: 6,
+      name: 'Jacob Jones',
+      role: 'Field',
+      distance: '75 km',
+      location: 'Ranigunj, West Bengal',
+      zone: 'Central',
+      city: 'Ranigunj',
+      avatar: 'https://randomuser.me/api/portraits/women/66.jpg',
+      phone: '95625 65827',
+      email: 'jacobjones@example.com',
+      fee: '₹3,100',
+      available: true
+    },
+    {
+      id: 7,
+      name: 'Albert Flores',
+      role: 'Field',
+      distance: '75 km',
+      location: 'Ranigunj, West Bengal',
+      zone: 'Central',
+      city: 'Ranigunj',
+      avatar: 'https://randomuser.me/api/portraits/men/37.jpg',
+      phone: '95625 65828',
+      email: 'albertflores@example.com',
+      fee: '₹2,700',
+      available: true
+    },
+  ]);
+
+  // Filter surveyors based on selected criteria
+  const filteredSurveyors = surveyors.filter(surveyor => {
+    const matchesZone = !selectedZone || surveyor.zone === selectedZone;
+    const matchesCity = !selectedCity || surveyor.city === selectedCity;
+    const matchesSearch = !searchTerm || 
+      surveyor.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      surveyor.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      surveyor.phone.includes(searchTerm);
+    
+    return matchesZone && matchesCity && matchesSearch;
+  });
+
+  // Function to handle surveyor selection from modal
+  const handleSurveyorSelected = (surveyor) => {
+    setSelectedSurveyor(surveyor);
+    setShowAssignSurveyor(false);
+  };
+
+  // Function to handle surveyor assignment
+  const handleAssignSurveyor = (surveyor) => {
+    setSelectedSurveyor(surveyor);
+    // You can add additional logic here like API calls to assign the surveyor
+    console.log('Surveyor assigned:', surveyor);
+  };
+
+  // Function to clear filters
+  const clearFilters = () => {
+    setSelectedZone('');
+    setSelectedCity('');
+    setSearchTerm('');
+  };
 
   // Function to determine stage based on claim ID (you can modify this logic)
   useEffect(() => {
@@ -88,26 +225,6 @@ const ClaimDetailsPage = () => {
   const navigateToTab = (newTab) => {
     setActiveTab(newTab);
     navigate(`/claim/${id}/stage/${currentStage}/tab/${newTab}`);
-  };
-
-  // const navigateToTimeline = () => {
-  //   navigate(`/claim/${id}/timeline`);
-  // };
-
-  // const navigateBack = () => {
-  //   // Navigate back to claims list
-  //   navigate('/claims');
-  // };
-
-  // // Function to handle surveyor assignment
-  // const handleAssignSurveyor = () => {
-  //   setShowAssignSurveyor(true);
-  // };
-
-  // Function to handle surveyor selection from modal
-  const handleSurveyorSelected = (surveyor) => {
-    setSelectedSurveyor(surveyor);
-    setShowAssignSurveyor(false);
   };
 
   // Function to submit and move to next stage
@@ -324,8 +441,18 @@ const ClaimDetailsPage = () => {
               {/* Filters */}
               <div className="surveyor-assignment-filters flex items-center gap-3 mb-6">
                 <div className="surveyor-zone-select-container relative" style={{ width: '163px', height: '40px' }}>
-                  <select className="surveyor-zone-select rounded px-3 py-2 w-full h-full appearance-none" style={{ borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle', paddingRight: '30px' }}>
-                    <option>--Select Zone--</option>
+                  <select 
+                    className="surveyor-zone-select rounded px-3 py-2 w-full h-full appearance-none" 
+                    style={{ borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle', paddingRight: '30px' }}
+                    value={selectedZone}
+                    onChange={(e) => setSelectedZone(e.target.value)}
+                  >
+                    <option value="">--Select Zone--</option>
+                    <option value="North">North</option>
+                    <option value="South">South</option>
+                    <option value="East">East</option>
+                    <option value="West">West</option>
+                    <option value="Central">Central</option>
                   </select>
                   <div className="absolute pointer-events-none" style={{ top: '17px', left: '144px' }}>
                     <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -334,8 +461,19 @@ const ClaimDetailsPage = () => {
                   </div>
                 </div>
                 <div className="surveyor-city-select-container relative" style={{ width: '147px', height: '40px' }}>
-                  <select className="surveyor-city-select rounded px-3 py-2 w-full h-full appearance-none" style={{ borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle', paddingRight: '30px' }}>
-                    <option>--Select City--</option>
+                  <select 
+                    className="surveyor-city-select rounded px-3 py-2 w-full h-full appearance-none" 
+                    style={{ borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle', paddingRight: '30px' }}
+                    value={selectedCity}
+                    onChange={(e) => setSelectedCity(e.target.value)}
+                  >
+                    <option value="">--Select City--</option>
+                    <option value="Durgapur">Durgapur</option>
+                    <option value="Ranigunj">Ranigunj</option>
+                    <option value="Kolkata">Kolkata</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Bangalore">Bangalore</option>
                   </select>
                   <div className="absolute pointer-events-none" style={{ top: '17px', left: '128px' }}>
                     <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -344,7 +482,14 @@ const ClaimDetailsPage = () => {
                   </div>
                 </div>
                 <div className="surveyor-date-container relative" style={{ width: '122px', height: '40px' }}>
-                  <input type="date" className="surveyor-date-input rounded px-3 py-2 w-full h-full appearance-none" style={{ width: '122px', height: '40px', borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle', paddingRight: '30px' }} value="2025-07-22" readOnly />
+                  <input 
+                    type="date" 
+                    className="surveyor-date-input rounded px-3 py-2 w-full h-full appearance-none" 
+                    style={{ width: '122px', height: '40px', borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle', paddingRight: '30px' }} 
+                    value={selectedDate}
+                    onChange={(e) => setSelectedDate(e.target.value)}
+                    readOnly
+                  />
                   <div className="absolute pointer-events-none" style={{ top: '12px', right: '8px' }}>
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6" style={{ color: '#3B82F6', width: '16px', height: '16px' }}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 2.994v2.25m10.5-2.25v2.25m-14.252 13.5V7.491a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v11.251m-18 0a2.25 2.25 0 0 0 2.25 2.25h13.5a2.25 2.25 0 0 0 2.25-2.25m-18 0v-7.5a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v7.5m-6.75-6h2.25m-9 2.25h4.5m.002-2.25h.005v.006H12v-.006Zm-.001 4.5h.006v.006h-.006v-.005Zm-2.25.001h.005v.006H9.75v-.006Zm-2.25 0h.005v.005h-.006v-.005Zm6.75-2.247h.005v.005h-.005v-.005Zm0 2.247h.006v.006h-.006v-.006Zm2.25-2.248h.006V15H16.5v-.005Z" />
@@ -352,7 +497,14 @@ const ClaimDetailsPage = () => {
                   </div>
                 </div>
                 <div className="surveyor-time-container relative" style={{ width: '120px', height: '40px' }}>
-                  <input type="time" className="surveyor-time-input rounded px-3 py-2 w-full h-full appearance-none" style={{ width: '120px', height: '40px', borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle', paddingRight: '30px' }} value="17:30" readOnly />
+                  <input 
+                    type="time" 
+                    className="surveyor-time-input rounded px-3 py-2 w-full h-full appearance-none" 
+                    style={{ width: '120px', height: '40px', borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle', paddingRight: '30px' }} 
+                    value={selectedTime}
+                    readOnly
+                    onChange={(e) => setSelectedTime(e.target.value)}
+                  />
                   <div className="absolute pointer-events-none" style={{ top: '12px', right: '15px' }}>
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6" style={{ color: '#3B82F6', width: '16px', height: '16px' }}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -360,117 +512,97 @@ const ClaimDetailsPage = () => {
                   </div>
                 </div>
                 <div className="surveyor-search-container flex items-center gap-2">
-                  <input type="text" className="surveyor-search-input rounded px-3 py-2 w-full h-full appearance-none" style={{ width: '192px', height: '40px', borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle' }} placeholder="Search" />
-                                     <button className="surveyor-search-btn flex items-center justify-center bg-white border border-blue-700" style={{ width: '37px', height: '37px', borderRadius: '6px' }}>
-                     <FiSearch className="text-blue-700" style={{ width: '20px', height: '20px', top: '10px', left: '16px', opacity: 1 }} />
-                   </button>
+                  <input 
+                    type="text" 
+                    className="surveyor-search-input rounded px-3 py-2 w-full h-full appearance-none" 
+                    style={{ width: '192px', height: '40px', borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle' }} 
+                    placeholder="Search surveyors..." 
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
+                  <button 
+                    className="surveyor-search-btn flex items-center justify-center bg-white border border-blue-700" 
+                    style={{ width: '37px', height: '37px', borderRadius: '6px' }}
+                    onClick={() => setSearchTerm('')}
+                  >
+                    <FiSearch className="text-blue-700" style={{ width: '20px', height: '20px', top: '10px', left: '16px', opacity: 1 }} />
+                  </button>
                 </div>
+                {/* Clear Filters Button */}
+                {(selectedZone || selectedCity || searchTerm) && (
+                  <button 
+                    onClick={clearFilters}
+                    className="text-blue-600 hover:text-blue-800 text-sm font-medium px-3 py-2 border border-blue-600 rounded hover:bg-blue-50"
+                  >
+                    Clear Filters
+                  </button>
+                )}
               </div>
               
               {/* Surveyor List */}
               <div className="surveyor-list-container divide-y divide-gray-200 bg-white rounded-lg border border-gray-200">
-                {[
-                  {
-                    name: 'Esther Howard',
-                    role: 'Field',
-                    distance: '12 km',
-                    location: 'Durgapur, West Bengal',
-                    avatar: 'https://randomuser.me/api/portraits/women/65.jpg',
-                    phone: '95625 65822',
-                    email: 'estherhoward@example.com',
-                  },
-                  {
-                    name: 'Cameron ',
-                    role: 'Field',
-                    distance: '12 km',
-                    location: 'Durgapur, West Bengal',
-                    avatar: 'https://randomuser.me/api/portraits/men/32.jpg',
-                    phone: '95625 65823',
-                    email: 'cameronwilliamson@example.com',
-                  },
-                  {
-                    name: 'Wade Warren',
-                    role: 'Field',
-                    distance: '45 km',
-                    location: 'Durgapur, West Bengal',
-                    avatar: 'https://randomuser.me/api/portraits/men/33.jpg',
-                    phone: '95625 65824',
-                    email: 'wadewarren@example.com',
-                  },
-                  {
-                    name: 'Guy Hawkins',
-                    role: 'Field',
-                    distance: '75 km',
-                    location: 'Ranigunj, West Bengal',
-                    avatar: 'https://randomuser.me/api/portraits/men/34.jpg',
-                    phone: '95625 65825',
-                    email: 'guyhawkins@example.com',
-                  },
-                  {
-                    name: 'Robert Fox',
-                    role: 'Field',
-                    distance: '75 km',
-                    location: 'Ranigunj, West Bengal',
-                    avatar: 'https://randomuser.me/api/portraits/men/35.jpg',
-                    phone: '95625 65826',
-                    email: 'robertfox@example.com',
-                  },
-                  {
-                    name: 'Jacob Jones',
-                    role: 'Field',
-                    distance: '75 km',
-                    location: 'Ranigunj, West Bengal',
-                    avatar: 'https://randomuser.me/api/portraits/women/66.jpg',
-                    phone: '95625 65827',
-                    email: 'jacobjones@example.com',
-                  },
-                  {
-                    name: 'Albert Flores',
-                    role: 'Field',
-                    distance: '75 km',
-                    location: 'Ranigunj, West Bengal',
-                    avatar: 'https://randomuser.me/api/portraits/men/37.jpg',
-                    phone: '95625 65828',
-                    email: 'albertflores@example.com',
-                  },
-                ].map((s, idx) => (
-                  <div key={idx} className="surveyor-list-item flex items-center py-2 px-2 hover:bg-gray-50">
-                    <img src={s.avatar} alt={s.name} className="surveyor-avatar w-12 h-12 rounded-full object-cover border-2 border-white shadow mr-4" />
-                    <div className="surveyor-details flex-1 flex items-center gap-44">
-                      <div className="surveyor-name-role flex flex-col min-w-[140px] items-start">
-                        <span className="surveyor-name font-semibold text-sm text-gray-800" style={{
-                          fontFamily: 'Ubuntu Sans',
-                          fontWeight: 600,
-                          fontStyle: 'SemiBold',
-                          fontSize: '16px',
-                          lineHeight: '100%',
-                          letterSpacing: '0%',
-                          verticalAlign: 'middle'
-                        }}>{s.name}</span>
-                        <span className="surveyor-role text-xs text-gray-500">{s.role}</span>
+                {filteredSurveyors.length > 0 ? (
+                  filteredSurveyors.map((s, idx) => (
+                    <div key={s.id} className="surveyor-list-item flex items-center py-2 px-2 hover:bg-gray-50">
+                      <img src={s.avatar} alt={s.name} className="surveyor-avatar w-12 h-12 rounded-full object-cover border-2 border-white shadow mr-4" />
+                      <div className="surveyor-details flex-1 flex items-center gap-44">
+                        <div className="surveyor-name-role flex flex-col min-w-[140px] items-start">
+                          <span className="surveyor-name font-semibold text-sm text-gray-800" style={{
+                            fontFamily: 'Ubuntu Sans',
+                            fontWeight: 600,
+                            fontStyle: 'SemiBold',
+                            fontSize: '16px',
+                            lineHeight: '100%',
+                            letterSpacing: '0%',
+                            verticalAlign: 'middle'
+                          }}>{s.name}</span>
+                          <span className="surveyor-role text-xs text-gray-500">{s.role}</span>
+                        </div>
+                        <div className="surveyor-distance-location min-w-[180px] flex flex-col items-start">
+                          <span className="surveyor-distance-text" style={{
+                            color: 'var(--Primary-Color, rgba(0, 89, 223, 1))',
+                            fontFamily: 'Ubuntu Sans',
+                            fontWeight: 600,
+                            fontStyle: 'SemiBold',
+                            fontSize: '16px',
+                            lineHeight: '100%',
+                            letterSpacing: '0%',
+                            verticalAlign: 'middle'
+                          }}>{s.distance}</span>
+                          <span className="surveyor-location-text text-xs text-gray-500">{s.location}</span>
+                        </div>
+                        {/* <div className="surveyor-fee min-w-[80px] flex flex-col items-start">
+                          <span className="surveyor-fee-text text-sm text-gray-600">Fee</span>
+                          <span className="surveyor-fee-amount font-semibold text-sm text-gray-800">{s.fee}</span>
+                        </div> */}
                       </div>
-                      <div className="surveyor-distance-location min-w-[180px] flex flex-col items-start">
-                        <span className="surveyor-distance-text" style={{
-                          color: 'var(--Primary-Color, rgba(0, 89, 223, 1))',
-                          fontFamily: 'Ubuntu Sans',
-                          fontWeight: 600,
-                          fontStyle: 'SemiBold',
-                          fontSize: '16px',
-                          lineHeight: '100%',
-                          letterSpacing: '0%',
-                          verticalAlign: 'middle'
-                        }}>{s.distance}</span>
-                        <span className="surveyor-location-text text-xs text-gray-500">{s.location}</span>
-                      </div>
+                      <button 
+                        className="surveyor-assign-btn border border-blue-600 text-blue-600 px-6 py-2 rounded font-semibold hover:bg-blue-50 transition text-sm mr-12"
+                        onClick={() => handleAssignSurveyor(s)}
+                      >
+                        Assign
+                      </button>
                     </div>
-                    <button 
-                      className="surveyor-assign-btn border border-blue-600 text-blue-600 px-6 py-2 rounded font-semibold hover:bg-blue-50 transition text-sm mr-12"
-                      onClick={() => handleSurveyorSelected(s)}
-                    >
-                      Assign
-                    </button>
+                  ))
+                ) : (
+                  <div className="py-8 text-center">
+                    <div className="text-gray-500 text-lg mb-2">No surveyors found</div>
+                    <div className="text-gray-400 text-sm mb-4">
+                      {selectedZone || selectedCity || searchTerm 
+                        ? "Try adjusting your filters or search terms"
+                        : "No surveyors are currently available"
+                      }
+                    </div>
+                    {(selectedZone || selectedCity || searchTerm) && (
+                      <button 
+                        onClick={clearFilters}
+                        className="text-blue-600 hover:text-blue-800 text-sm font-medium px-4 py-2 border border-blue-600 rounded hover:bg-blue-50"
+                      >
+                        Clear All Filters
+                      </button>
+                    )}
                   </div>
-                ))}
+                )}
               </div>
               
               {/* Next Stage Button */}

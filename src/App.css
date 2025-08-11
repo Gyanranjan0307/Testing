@@ -463,26 +463,26 @@ input[type="radio"]:checked::after {
 } */
 
 /* ClaimDetailsPage - Primary Container */
-/* .claim-details-primary-container {
+.claim-details-primary-container {
   width: 1329px;
   height: 130px;
   opacity: 1;
   overflow: hidden;
   position: relative;
-} */
+}
 
 /* ClaimDetailsPage - Content Layout */
-/* .claim-details-content-layout {
+.claim-details-content-layout {
   width: 951px;
   height: 65px;
   opacity: 1;
   display: flex;
   align-items: center;
   gap: 3px;
-} */
+}
 
 /* ClaimDetailsPage - Left Section Layout */
-/* .claim-details-left-section-layout {
+.claim-details-left-section-layout {
   width: 324px;
   height: 60px;
   opacity: 1;
