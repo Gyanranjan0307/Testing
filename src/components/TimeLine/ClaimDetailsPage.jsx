@@ -19,6 +19,7 @@ import Delivery from '../../assets/Delivery.svg'
 import Reconcilation from '../../assets/Reconcilation.svg'
 import Closed from '../../assets/Closed.svg'
 import JIRComponent from './JIRComponent';
+import Timeline from './Timeline';
 
 const steps = [
   { icon: <img src={Assignment} alt="Assignment" style={{ width: '20px', height: '20px' }} />, label: 'Assignment', status: 'completed' },
@@ -67,18 +68,19 @@ const ClaimDetailsPage = () => {
     }
   }, [id]);
 
-  // Handle URL parameter changes
+  // Always sync currentStage with URL param
   useEffect(() => {
-    if (stage) {
+    if (stage && currentStage !== stage) {
       setCurrentStage(stage);
     }
-    if (tab) {
+    if (tab && activeTab !== tab) {
       setActiveTab(tab);
     }
-  }, [stage, tab]);
+  }, [stage, tab, currentStage, activeTab]);
 
   // Navigation functions
   const navigateToStage = (newStage) => {
+    console.log('Navigating to stage:', newStage);
     setCurrentStage(newStage);
     navigate(`/claim/${id}/stage/${newStage}/tab/${activeTab}`);
   };
@@ -272,90 +274,10 @@ const ClaimDetailsPage = () => {
       </div>
 
       {/* Progress Timeline */}
-      <div className="bg-white rounded-xl shadow p-6 mb-8">
-        <div className="flex items-center justify-between gap-2">
-          {currentSteps.map((step, idx) => {
-            const stageMap = {
-              'Appointment': 'appointment',
-              'Surveyor': 'surveyor',
-              'JIR': 'jir',
-              'ILA Process': 'ila-process',
-              'LOR Process': 'lor-process',
-              'Assessment': 'assessment',
-              'Consent': 'consent',
-              'FSR': 'fsr',
-              'Invoice': 'invoice',
-              'BBND/DBND': 'bbnd-dbnd',
-              'Delivery': 'delivery',
-              'Reconciliation': 'reconciliation',
-              'Closed': 'closed'
-            };
-            
-            const stageKey = stageMap[step.label];
-            const isClickable = step.status === 'completed' || step.status === 'current';
-            
-            return (
-              <div 
-                key={step.label} 
-                className="flex flex-col items-center flex-1 relative cursor-pointer"
-                onClick={() => {
-                  if (stageKey) {
-                    navigateToStage(stageKey);
-                  }
-                }}
-              >
-                <div className={`w-10 h-10 flex items-center justify-center rounded-full border mb-2 relative z-10 ${
-                  step.status === 'completed' 
-                    ? 'border-green-500 bg-green-50 text-green-600' 
-                    : step.status === 'current'
-                    ? 'border-blue-600 bg-blue-50 text-blue-600'
-                    : 'border-gray-300 bg-gray-100 text-gray-400'
-                } ${isClickable ? 'hover:scale-110 transition-transform' : ''}`}>
-                  {step.status === 'completed' ? (
-                    <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
-                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                    </div>
-                  ) : step.status === 'current' ? (
-                    <div className="w-5 h-5 flex items-center justify-center" style={{ filter: 'invert(31%) sepia(91%) saturate(5064%) hue-rotate(210deg) brightness(88%) contrast(103%)' }}>
-                      {step.icon}
-                    </div>
-                  ) : (
-                    step.icon
-                  )}
-                </div>
-                <div className="text-center relative z-10" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 500,
-                  fontStyle: 'Medium',
-                  fontSize: '13px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  textAlign: 'center',
-                  verticalAlign: 'middle',
-                  color: step.status === 'completed' ? '#10B981' : (step.status === 'current' ? '#3B82F6' : 'var(--Text-Colot, rgba(58, 58, 58, 1))')
-                }}>
-                  {step.label}
-                  {/* {step.status === 'current' && step.label === 'JIR' && (
-                    <div className="mt-2">
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div className="bg-blue-600 h-2 rounded-full" style={{ width: '60%' }}></div>
-                      </div>
-                    </div>
-                  )} */}
-                </div>
-                {idx < currentSteps.length - 1 && (
-                  <div className="absolute left-1/2 right-[-50%] top-5 h-px z-0" style={{ 
-                    backgroundImage: step.status === 'completed' ? 'none' : 'repeating-linear-gradient(to right, rgb(203, 212, 225) 0px, rgb(203, 212, 225) 4px, transparent 4px, transparent 8px)',
-                    backgroundColor: step.status === 'completed' ? '#10B981' : 'transparent'
-                  }} />
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      <Timeline
+        steps={currentSteps}
+        onStageClick={navigateToStage}
+      />
 
       {/* Tabs Section - Below Timeline - HIDDEN */}
       {/* <div className="flex justify-end mb-6">

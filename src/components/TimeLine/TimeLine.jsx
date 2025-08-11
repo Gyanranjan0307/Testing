@@ -1,51 +1,95 @@
-// import React, { useState, useEffect } from "react";
-// import { useNavigate } from "react-router-dom";
-// import Assignment from '../../assets/Assignment.svg';
-// import Surveyor from '../../assets/Surveyor.svg';
-// import JIR from '../../assets/JIR.svg';
-// import ILA from '../../assets/ILA.svg';
-// import LOR from '../../assets/LOR.svg';
-// import Assessment from '../../assets/Assessment.svg';
-// import Consent from '../../assets/Consent.svg';
-// import FSR from '../../assets/FSR.svg';
-// import Invoice from '../../assets/Invoice.svg';
-// import DBND from '../../assets/DBND.svg';
-// import Delivery from '../../assets/Delivery.svg';
-// import Reconcilation from '../../assets/Reconcilation.svg';
-// import Closed from '../../assets/Closed.svg';
-// import CompletedIcon from '../../assets/Complete.svg';
+import React from 'react';
 
-// const steps = [
-//   { icon: Assignment, label: 'Assignment', status: 'completed',path :"/timeline/assignment" },
-//   { icon: Surveyor, label: 'Surveyor', status: 'current',path :"/timeline/surveyor"  },
-//   { icon: JIR, label: 'JIR', status: 'pending',path :"/timeline/jir"  },
-//   { icon: ILA, label: 'ILA Process', status: 'pending',path :"/timeline/ilaprocess"  },
-//   { icon: LOR, label: 'LOR Process', status: 'pending',path :"/timeline/lorprocess"  },
-//   { icon: Assessment, label: 'Assessment', status: 'pending',path :"/timeline/assessment"  },
-//   { icon: Consent, label: 'Consent', status: 'pending' ,path :"/timeline/consent" },
-//   { icon: FSR, label: 'FSR', status: 'pending',path :"/timeline/fsr"  },
-//   { icon: Invoice, label: 'Invoice', status: 'pending',path :"/timeline/invoice"  },
-//   { icon: DBND, label: 'BBND/DBND', status: 'pending' ,path :"/timeline/bbnddbnd" },
-//   { icon: Delivery, label: 'Delivery', status: 'pending',path :"/timeline/delivery"  },
-//   { icon: Reconcilation, label: 'Reconciliation', status: 'pending',path :"/timeline/reconciliation"  },
-//   { icon: Closed, label: 'Closed', status: 'pending',path :"/timeline/close"  },
-// ];
+/**
+ * Timeline component for displaying claim stages.
+ * @param {Array} steps - Array of step objects (icon, label, status).
+ * @param {Function} onStageClick - Callback when a stage is clicked, receives stageKey.
+ */
+const Timeline = ({ steps, onStageClick }) => {
+  // Map for converting step label to stage key (as in ClaimDetailsPage)
+  const stageMap = {
+    'Assignment': 'assignment',
+    'Surveyor': 'surveyor',
+    'JIR': 'jir',
+    'ILA Process': 'ila-process',
+    'LOR Process': 'lor-process',
+    'Assessment': 'assessment',
+    'Consent': 'consent',
+    'FSR': 'fsr',
+    'Invoice': 'invoice',
+    'BBND/DBND': 'bbnd-dbnd',
+    'Delivery': 'delivery',
+    'Reconciliation': 'reconciliation',
+    'Closed': 'closed',
+  };
 
-// const Timeline = () => {
-//   const [currentStep, setCurrentStep] = useState(0);
-//   const navigate = useNavigate();
+  return (
+    <div className="bg-white rounded-xl shadow p-6 mb-8">
+      <div className="flex items-center justify-between gap-2">
+        {steps.map((step, idx) => {
+          const stageKey = stageMap[step.label];
+          // Make all steps clickable for navigation
+          const isClickable = true;
+          return (
+            <div
+              key={step.label}
+              className="flex flex-col items-center flex-1 relative cursor-pointer"
+              onClick={() => {
+                if (isClickable && onStageClick && stageKey) {
+                  console.log('Timeline click:', stageKey);
+                  onStageClick(stageKey);
+                }
+              }}
+            >
+              <div className={`w-10 h-10 flex items-center justify-center rounded-full border mb-2 relative z-10 ${
+                step.status === 'completed'
+                  ? 'border-green-500 bg-green-50 text-green-600'
+                  : step.status === 'current'
+                  ? 'border-blue-600 bg-blue-50 text-blue-600'
+                  : 'border-gray-300 bg-gray-100 text-gray-400'
+              } ${isClickable ? 'hover:scale-110 transition-transform' : ''}`}>
+                {step.status === 'completed' ? (
+                  <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
+                    <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                ) : step.status === 'current' ? (
+                  <div className="w-5 h-5 flex items-center justify-center" style={{ filter: 'invert(31%) sepia(91%) saturate(5064%) hue-rotate(210deg) brightness(88%) contrast(103%)' }}>
+                    {step.icon}
+                  </div>
+                ) : (
+                  step.icon
+                )}
+              </div>
+              <div className="text-center relative z-10" style={{
+                fontFamily: 'Ubuntu Sans',
+                fontWeight: 500,
+                fontStyle: 'Medium',
+                fontSize: '13px',
+                lineHeight: '100%',
+                letterSpacing: '0%',
+                textAlign: 'center',
+                verticalAlign: 'middle',
+                color: step.status === 'completed' ? '#10B981' : (step.status === 'current' ? '#3B82F6' : 'var(--Text-Colot, rgba(58, 58, 58, 1))')
+              }}>
+                {step.label}
+              </div>
+              {idx < steps.length - 1 && (
+                <div className="absolute left-1/2 right-[-50%] top-5 h-px z-0" style={{
+                  backgroundImage: step.status === 'completed' ? 'none' : 'repeating-linear-gradient(to right, rgb(203, 212, 225) 0px, rgb(203, 212, 225) 4px, transparent 4px, transparent 8px)',
+                  backgroundColor: step.status === 'completed' ? '#10B981' : 'transparent'
+                }} />
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
 
-//   useEffect(() => {
-//     navigate(steps[currentStep].path);
-//   }, [currentStep, navigate]);
-
-//   const handleNext = () => {
-//     if (currentStep < steps.length - 1) {
-//       setCurrentStep((prev) => prev + 1);
-//     }
-//   };
-
-//   const handleBack = () => {
+export default Timeline;
 //     if (currentStep > 0) {
 //       setCurrentStep((prev) => prev - 1);
 //     }

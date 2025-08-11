@@ -12,10 +12,10 @@ import { HTML5Backend } from 'react-dnd-html5-backend'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-     <HashRouter>
+     <BrowserRouter>
     <DndProvider backend={HTML5Backend}>
       <App />
     </DndProvider>
-    </HashRouter>
+    </BrowserRouter>
   </StrictMode>,
 )

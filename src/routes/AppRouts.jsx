@@ -19,6 +19,7 @@ import ILAForm from "../components/TimeLine/ILAForm";
 // import Surveyor from "../components/survey/Surwayer";
 import AssignmentCreate from "../components/claim/AssignmentCreate";
 import LOR from "../components/forms/LOR";
+import LORForm from "../components/TimeLine/LORForm";
 import Consent from "../components/forms/Consent";
 import FSR from "../components/forms/FSR";
 import Invoice from "../components/forms/Invoice";
@@ -91,6 +92,8 @@ const AppRoutes = () => {
       <Route path="/claim/:id" element={<ClaimDetailsPage />} />
             <Route path="/claim/:id/stage/:stage" element={<ClaimDetailsPage />} />
             <Route path="/claim/:id/stage/:stage/tab/:tab" element={<ClaimDetailsPage />} />
+      {/* TEMP: Standalone LORForm preview route */}
+      <Route path="/lorform-preview" element={<LORForm />} />
             <Route path="/claim/:id/timeline" element={<ClaimDetailsPage />} />
             <Route path="/assign-surveyor" element={<AssignSurveyorPage />} />
  <Route path="ila" element={<ILATemplateSelection />} />
