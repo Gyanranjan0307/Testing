@@ -125,7 +125,7 @@ const FileViewerModal = ({ isOpen, file, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <div className="relative w-full max-w-5xl max-h-[90vh] bg-white rounded-lg shadow-xl overflow-hidden">
         <div className="flex justify-between items-center bg-gray-100 p-3 border-b">
           <h3 className="font-medium">{file.name}</h3>

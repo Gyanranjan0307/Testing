@@ -41,7 +41,7 @@ const renderFileCell = (value) => {
                   }}
                 />
               </a>
-              <span className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white text-xs text-center hidden group-hover:block truncate px-1">
+              <span className="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-xs text-center hidden group-hover:block truncate px-1">
                 {file}
               </span>
             </div>

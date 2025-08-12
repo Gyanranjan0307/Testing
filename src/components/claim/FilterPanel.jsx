@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FiChevronDown } from 'react-icons/fi';
+import './FilterPanel.css';
 
 const FilterPanel = ({ open, onClose }) => {
   const [filters, setFilters] = useState({
@@ -69,494 +70,112 @@ const FilterPanel = ({ open, onClose }) => {
   if (!open) return null;
 
   return (
-    <div
-      className="bg-white border border-gray-200 rounded-[10px] mb-4 transition-all duration-300 ease-in-out relative"
-      style={{
-        width: '100%',
-        height: '205px',
-        gap: '10px',
-        angle: '0deg',
-        opacity: 1,
-        borderRadius: '10px',
-        borderWidth: '1px',
-        padding: '16px',
-        maxWidth: '100%',
-        margin: '0 0 0 0'
-      }}
-    >
+    <div className="filter-panel">
       {/* Filter Fields */}
-      <div className="h-full flex flex-col  gap-4" >
-                 <div className="grid grid-cols-6 gap-2 gap-y-4 mb-2" style={{ justifyContent: 'stretch', alignItems: 'flex-start', width: '100%' }}>
-                     {/* Policy Type */}
-           <div  style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-             <label style={{
-               fontFamily: 'Ubuntu Sans',
-               fontWeight: 700,
-               fontStyle: 'Bold',
-               fontSize: '12px',
-               lineHeight: '100%',
-               letterSpacing: '0%',
-               verticalAlign: 'middle', 
-               display: 'block',
-               marginBottom: '4px',
-               color: 'rgba(58, 58, 58, 1)',
-               textAlign: 'left'
-             }}>Policy Type</label>
-             <div className="relative" style={{ width: '100%', height: '28px' }}>
+      <div className="h-full flex flex-col gap-4" >
+        <div className="filter-grid">
+          {/* Policy Type */}
+          <div className="filter-field">
+            <label className="filter-label">Policy Type</label>
+            <div className="select-wrap">
               <select
                 value={filters.policyType}
                 onChange={(e) => handleFilterChange('policyType', e.target.value)}
-                className="appearance-none bg-white focus:outline-none w-full h-full"
-                style={{
-                  borderRadius: '4px',
-                  borderWidth: '1px',
-                  paddingTop: '4px',
-                  paddingBottom: '4px',
-                  paddingLeft: '8px',
-                  paddingRight: '30px',
-                  border: '1px solid rgba(203, 203, 203, 1)',
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: filters.policyType ? 'rgba(0, 0, 0, 1)' : 'rgba(145, 145, 145, 1)'
-                }}
+                className={`select-input ${filters.policyType ? 'text-black' : 'text-[rgba(145,145,145,1)]'}`}
               >
-                <option value="" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: 'rgba(145, 145, 145, 1)'
-                }}>Select Policy Type</option>
-                <option value="Marin Insurance" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Marin Insurance</option>
-                <option value="Fire Insurance" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Fire Insurance</option>
-                <option value="Health Insurance" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Health Insurance</option>
+                <option value="" className="text-[rgba(145,145,145,1)]">Select Policy Type</option>
+                <option value="Marin Insurance">Marin Insurance</option>
+                <option value="Fire Insurance">Fire Insurance</option>
+                <option value="Health Insurance">Health Insurance</option>
               </select>
-              <FiChevronDown
-                size={16}
-                className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
-                style={{ color: 'var(--Menu-Color, rgba(109, 112, 128, 1))' }}
-              />
+              <FiChevronDown size={16} className="select-chevron" />
             </div>
           </div>
 
-                     {/* Status */}
-           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-             <label style={{
-               fontFamily: 'Ubuntu Sans',
-               fontWeight: 700,
-               fontStyle: 'Bold',
-               fontSize: '12px',
-               lineHeight: '100%',
-               letterSpacing: '0%',
-               verticalAlign: 'middle',
-               display: 'block',
-               marginBottom: '4px',
-               color: 'rgba(58, 58, 58, 1)',
-               textAlign: 'left'
-             }}>Status</label>
-             <div className="relative" style={{ width: '100%', height: '28px' }}>
+          {/* Status */}
+          <div className="filter-field">
+            <label className="filter-label">Status</label>
+            <div className="select-wrap">
               <select
                 value={filters.status}
                 onChange={(e) => handleFilterChange('status', e.target.value)}
-                className="appearance-none bg-white focus:outline-none w-full h-full"
-                style={{
-                  borderRadius: '4px',
-                  borderWidth: '1px',
-                  paddingTop: '4px',
-                  paddingBottom: '4px',
-                  paddingLeft: '8px',
-                  paddingRight: '30px',
-                  border: '1px solid rgba(203, 203, 203, 1)',
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: filters.status ? 'rgba(0, 0, 0, 1)' : 'rgba(145, 145, 145, 1)'
-                }}
+                className={`select-input ${filters.status ? 'text-black' : 'text-[rgba(145,145,145,1)]'}`}
               >
-                <option value="" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: 'rgba(145, 145, 145, 1)'
-                }}>Select Status</option>
-                <option value="Appointment" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Appointment</option>
-                <option value="ILA Process" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>ILA Process</option>
-                <option value="Closed" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Closed</option>
+                <option value="" className="text-[rgba(145,145,145,1)]">Select Status</option>
+                <option value="Appointment">Appointment</option>
+                <option value="ILA Process">ILA Process</option>
+                <option value="Closed">Closed</option>
               </select>
-              <FiChevronDown
-                size={16}
-                className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
-                style={{ color: 'var(--Menu-Color, rgba(109, 112, 128, 1))' }}
-              />
+              <FiChevronDown size={16} className="select-chevron" />
             </div>
           </div>
 
-                     {/* Insurer */}
-           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-             <label style={{
-               fontFamily: 'Ubuntu Sans',
-               fontWeight: 700,
-               fontStyle: 'Bold',
-               fontSize: '12px',
-               lineHeight: '100%',
-               letterSpacing: '0%',
-               verticalAlign: 'middle',
-               display: 'block',
-               marginBottom: '4px',
-               color: 'rgba(58, 58, 58, 1)',
-               textAlign: 'left'
-             }}>Insurer</label>
-             <div className="relative" style={{ width: '100%', height: '28px' }}>
+          {/* Insurer */}
+          <div className="filter-field">
+            <label className="filter-label">Insurer</label>
+            <div className="select-wrap">
               <select
                 value={filters.insurer}
                 onChange={(e) => handleFilterChange('insurer', e.target.value)}
-                className="appearance-none bg-white focus:outline-none w-full h-full"
-                style={{
-                  borderRadius: '4px',
-                  borderWidth: '1px',
-                  paddingTop: '4px',
-                  paddingBottom: '4px',
-                  paddingLeft: '8px',
-                  paddingRight: '30px',
-                  border: '1px solid rgba(203, 203, 203, 1)',
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: filters.insurer ? 'rgba(0, 0, 0, 1)' : 'rgba(145, 145, 145, 1)'
-                }}
+                className={`select-input ${filters.insurer ? 'text-black' : 'text-[rgba(145,145,145,1)]'}`}
               >
-                <option value="" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: 'rgba(145, 145, 145, 1)'
-                }}>Select Insurer</option>
-                <option value="ITC LTD" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>ITC LTD</option>
-                <option value="Tata AIG" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Tata AIG</option>
-                <option value="Bajaj Allianz" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Bajaj Allianz</option>
+                <option value="" className="text-[rgba(145,145,145,1)]">Select Insurer</option>
+                <option value="ITC LTD">ITC LTD</option>
+                <option value="Tata AIG">Tata AIG</option>
+                <option value="Bajaj Allianz">Bajaj Allianz</option>
               </select>
-              <FiChevronDown
-                size={16}
-                className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
-                style={{ color: 'var(--Menu-Color, rgba(109, 112, 128, 1))' }}
-              />
+              <FiChevronDown size={16} className="select-chevron" />
             </div>
           </div>
 
-                     {/* COL */}
-           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-             <label style={{
-               fontFamily: 'Ubuntu Sans',
-               fontWeight: 700,
-               fontStyle: 'Bold',
-               fontSize: '12px',
-               lineHeight: '100%',
-               letterSpacing: '0%',
-               verticalAlign: 'middle',
-               display: 'block',
-               marginBottom: '4px',
-               color: 'rgba(58, 58, 58, 1)',
-               textAlign: 'left'
-             }}>COL</label>
-             <div className="relative" style={{ width: '100%', height: '28px' }}>
+          {/* COL */}
+          <div className="filter-field">
+            <label className="filter-label">COL</label>
+            <div className="select-wrap">
               <select
                 value={filters.col}
                 onChange={(e) => handleFilterChange('col', e.target.value)}
-                className="appearance-none bg-white focus:outline-none w-full h-full"
-                style={{
-                  borderRadius: '4px',
-                  borderWidth: '1px',
-                  paddingTop: '4px',
-                  paddingBottom: '4px',
-                  paddingLeft: '8px',
-                  paddingRight: '30px',
-                  border: '1px solid rgba(203, 203, 203, 1)',
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: filters.col ? 'rgba(0, 0, 0, 1)' : 'rgba(145, 145, 145, 1)'
-                }}
+                className={`select-input ${filters.col ? 'text-black' : 'text-[rgba(145,145,145,1)]'}`}
               >
-                <option value="" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: 'rgba(145, 145, 145, 1)'
-                }}>Select COL</option>
-                <option value="Collision" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Collision</option>
-                <option value="Short Circuit" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Short Circuit</option>
-                <option value="Theft" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Theft</option>
+                <option value="" className="text-[rgba(145,145,145,1)]">Select COL</option>
+                <option value="Collision">Collision</option>
+                <option value="Short Circuit">Short Circuit</option>
+                <option value="Theft">Theft</option>
               </select>
-              <FiChevronDown
-                size={16}
-                className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
-                style={{ color: 'var(--Menu-Color, rgba(109, 112, 128, 1))' }}
-              />
+              <FiChevronDown size={16} className="select-chevron" />
             </div>
           </div>
 
-                     {/* NOL */}
-           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-             <label style={{
-               fontFamily: 'Ubuntu Sans',
-               fontWeight: 700,
-               fontStyle: 'Bold',
-               fontSize: '12px',
-               lineHeight: '100%',
-               letterSpacing: '0%',
-               verticalAlign: 'middle',
-               display: 'block',
-               marginBottom: '4px',
-               color: 'rgba(58, 58, 58, 1)',
-               textAlign: 'left'
-             }}>NOL</label>
-             <div className="relative" style={{ width: '100%', height: '28px' }}>
+          {/* NOL */}
+          <div className="filter-field">
+            <label className="filter-label">NOL</label>
+            <div className="select-wrap">
               <select
                 value={filters.nol}
                 onChange={(e) => handleFilterChange('nol', e.target.value)}
-                className="appearance-none bg-white focus:outline-none w-full h-full"
-                style={{
-                  borderRadius: '4px',
-                  borderWidth: '1px',
-                  paddingTop: '4px',
-                  paddingBottom: '4px',
-                  paddingLeft: '8px',
-                  paddingRight: '30px',
-                  border: '1px solid rgba(203, 203, 203, 1)',
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: filters.nol ? 'rgba(0, 0, 0, 1)' : 'rgba(145, 145, 145, 1)'
-                }}
+                className={`select-input ${filters.nol ? 'text-black' : 'text-[rgba(145,145,145,1)]'}`}
               >
-                <option value="" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: 'rgba(145, 145, 145, 1)'
-                }}>Select NOL</option>
-                <option value="Damage" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Damage</option>
-                <option value="Burnout" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Burnout</option>
-                <option value="Loss" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>Loss</option>
+                <option value="" className="text-[rgba(145,145,145,1)]">Select NOL</option>
+                <option value="Damage">Damage</option>
+                <option value="Burnout">Burnout</option>
+                <option value="Loss">Loss</option>
               </select>
-              <FiChevronDown
-                size={16}
-                className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
-                style={{ color: 'var(--Menu-Color, rgba(109, 112, 128, 1))' }}
-              />
+              <FiChevronDown size={16} className="select-chevron" />
             </div>
           </div>
 
-                     {/* Date */}
-           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-             <label style={{
-               fontFamily: 'Ubuntu Sans',
-               fontWeight: 700,
-               fontStyle: 'Bold',
-               fontSize: '12px',
-               lineHeight: '100%',
-               letterSpacing: '0%',
-               verticalAlign: 'middle',
-               display: 'block',
-               marginBottom: '4px',
-               color: 'rgba(58, 58, 58, 1)',
-               textAlign: 'left'
-             }}>Date</label>
-             <div className="relative" style={{ width: '100%', height: '28px' }}>
+          {/* Date */}
+          <div className="filter-field">
+            <label className="filter-label">Date</label>
+            <div className="select-wrap">
               <input
                 type="text"
                 value={filters.date}
                 onChange={(e) => handleFilterChange('date', e.target.value)}
                 placeholder="Select Date"
-                className="appearance-none bg-white focus:outline-none"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  borderRadius: '4px',
-                  borderWidth: '1px',
-                  paddingTop: '8px',
-                  paddingBottom: '8px',
-                  paddingLeft: '12px',
-                  paddingRight: '30px',
-                  border: '1px solid rgba(203, 203, 203, 1)',
-                  boxSizing: 'border-box',
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}
+                className="date-input"
               />
-              <svg className="absolute" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{
-                top: '50%',
-                right: '8px',
-                transform: 'translateY(-50%)',
-                width: '16px',
-                height: '16px',
-                color: '#666666'
-              }}>
+              <svg className="calendar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                 <line x1="16" y1="2" x2="16" y2="6"></line>
                 <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -565,56 +184,18 @@ const FilterPanel = ({ open, onClose }) => {
             </div>
           </div>
 
-                     {/* Date of Loss */}
-           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-             <label style={{
-               fontFamily: 'Ubuntu Sans',
-               fontWeight: 700,
-               fontStyle: 'Bold',
-               fontSize: '12px',
-               lineHeight: '100%',
-               letterSpacing: '0%',
-               verticalAlign: 'middle',
-               display: 'block',
-               marginBottom: '4px',
-               color: 'rgba(58, 58, 58, 1)',
-               textAlign: 'left'
-             }}>Date of Loss</label>
-             <div className="relative" style={{ width: '100%', height: '28px' }}>
+          {/* Date of Loss */}
+          <div className="filter-field">
+            <label className="filter-label">Date of Loss</label>
+            <div className="select-wrap">
               <input
                 type="text"
                 value={filters.dateOfLoss}
                 onChange={(e) => handleFilterChange('dateOfLoss', e.target.value)}
                 placeholder="Select Date"
-                className="appearance-none bg-white focus:outline-none"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  borderRadius: '4px',
-                  borderWidth: '1px',
-                  paddingTop: '8px',
-                  paddingBottom: '8px',
-                  paddingLeft: '12px',
-                  paddingRight: '30px',
-                  border: '1px solid rgba(203, 203, 203, 1)',
-                  boxSizing: 'border-box',
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}
+                className="date-input"
               />
-              <svg className="absolute" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{
-                top: '50%',
-                right: '8px',
-                transform: 'translateY(-50%)',
-                width: '16px',
-                height: '16px',
-                color: '#666666'
-              }}>
+              <svg className="calendar-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                 <line x1="16" y1="2" x2="16" y2="6"></line>
                 <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -623,113 +204,28 @@ const FilterPanel = ({ open, onClose }) => {
             </div>
           </div>
 
-                     {/* DOA */}
-           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-             <label style={{
-               fontFamily: 'Ubuntu Sans',
-               fontWeight: 700,
-               fontStyle: 'Bold',
-               fontSize: '12px',
-               lineHeight: '100%',
-               letterSpacing: '0%',
-               verticalAlign: 'middle',
-               display: 'block',
-               marginBottom: '4px',
-               color: 'rgba(58, 58, 58, 1)',
-               textAlign: 'left'
-             }}>DOA</label>
-             <div className="relative" style={{ width: '100%', height: '28px' }}>
+          {/* DOA */}
+          <div className="filter-field">
+            <label className="filter-label">DOA</label>
+            <div className="select-wrap">
               <select
                 value={filters.doa}
                 onChange={(e) => handleFilterChange('doa', e.target.value)}
-                className="appearance-none bg-white focus:outline-none w-full h-full"
-                style={{
-                  borderRadius: '4px',
-                  borderWidth: '1px',
-                  paddingTop: '4px',
-                  paddingBottom: '4px',
-                  paddingLeft: '8px',
-                  paddingRight: '30px',
-                  border: '1px solid rgba(203, 203, 203, 1)',
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: filters.doa ? 'rgba(0, 0, 0, 1)' : 'rgba(145, 145, 145, 1)'
-                }}
+                className={`select-input ${filters.doa ? 'text-black' : 'text-[rgba(145,145,145,1)]'}`}
               >
-                <option value="" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: 'rgba(145, 145, 145, 1)'
-                }}>Select DOA</option>
-                <option value="DOA 1" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>DOA 1</option>
-                <option value="DOA 2" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>DOA 2</option>
-                <option value="DOA 3" style={{
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '12px',
-                  lineHeight: '100%',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle'
-                }}>DOA 3</option>
+                <option value="" className="text-[rgba(145,145,145,1)]">Select DOA</option>
+                <option value="DOA 1">DOA 1</option>
+                <option value="DOA 2">DOA 2</option>
+                <option value="DOA 3">DOA 3</option>
               </select>
-              <FiChevronDown
-                size={16}
-                className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
-                style={{ color: 'var(--Menu-Color, rgba(109, 112, 128, 1))' }}
-              />
+              <FiChevronDown size={16} className="select-chevron" />
             </div>
           </div>
 
-                     {/* TAG */}
-           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-             <label style={{
-               fontFamily: 'Ubuntu Sans',
-               fontWeight: 700,
-               fontStyle: 'Bold',
-               fontSize: '12px',
-               lineHeight: '100%',
-               letterSpacing: '0%',
-               verticalAlign: 'middle',
-               display: 'block',
-               marginBottom: '4px',
-               color: 'rgba(58, 58, 58, 1)',
-               textAlign: 'left'
-             }}>TAG</label>
-             <div className="flex gap-4" style={{
-               width: '100%',
-               height: '28px',
-               paddingTop: '8px',
-               paddingBottom: '8px',
-               paddingLeft: '0px',
-               alignItems: 'center'
-             }}>
+          {/* TAG */}
+          <div className="filter-field">
+            <label className="filter-label">TAG</label>
+            <div className="tag-group">
               <label className="flex items-center">
                 <input
                   type="radio"
@@ -737,24 +233,9 @@ const FilterPanel = ({ open, onClose }) => {
                   value="Option 1"
                   checked={filters.tag === 'Option 1'}
                   onChange={(e) => handleFilterChange('tag', e.target.value)}
-                  style={{
-                    width: '16px',
-                    height: '16px',
-                    marginRight: '4px'
-                  }}
+                  className="radio-input"
                 />
-                <span style={{
-                  width: '56px',
-                  height: '20px',
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '14px',
-                  lineHeight: '20px',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: 'rgba(0, 0, 0, 1)'
-                }}>Option 1</span>
+                <span className="radio-label">Option 1</span>
               </label>
               <label className="flex items-center">
                 <input
@@ -763,111 +244,60 @@ const FilterPanel = ({ open, onClose }) => {
                   value="Option 2"
                   checked={filters.tag === 'Option 2'}
                   onChange={(e) => handleFilterChange('tag', e.target.value)}
-                  style={{
-                    width: '16px',
-                    height: '16px',
-                    marginRight: '4px'
-                  }}
+                  className="radio-input"
                 />
-                <span style={{
-                  width: '56px',
-                  height: '20px',
-                  fontFamily: 'Ubuntu Sans',
-                  fontWeight: 400,
-                  fontStyle: 'Regular',
-                  fontSize: '14px',
-                  lineHeight: '20px',
-                  letterSpacing: '0%',
-                  verticalAlign: 'middle',
-                  color: 'rgba(0, 0, 0, 1)'
-                }}>Option 2</span>
+                <span className="radio-label">Option 2</span>
               </label>
             </div>
           </div>
         </div>
 
-                                                                       {/* Border Line - Always Visible */}
-           <div className="mb-1">
-             <div className="mb-2" style={{ borderTop: '1px solid rgba(107, 117, 126, 1)' }}></div>
-            
-                        {/* Selected Filters Chips */}
-            {selectedFilters.length > 0 && (
-              <div className="flex flex-wrap gap-1 items-center">
-               {selectedFilters.map((filter, index) => (
-                 <div
-                   key={index}
-                   className="bg-gray-200 text-xs rounded-full px-2 py-0.5 flex items-center gap-1"
-                 >
-                   <span>{filter}</span>
-                   <button
-                     onClick={() => removeFilter(filter)}
-                     className="text-gray-600 hover:text-gray-800"
-                   >
-                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                       <line x1="18" y1="6" x2="6" y2="18"></line>
-                       <line x1="6" y1="6" x2="18" y2="18"></line>
-                     </svg>
-                   </button>
-                 </div>
-               ))}
-               <button
-                 onClick={clearAll}
-                 className="bg-gray-600 text-white px-2 py-0.5 rounded text-xs hover:bg-gray-700 ml-2"
-               >
-                 Clear All
-               </button>
-             </div>
-            )}
-          </div>
+        {/* Border Line - Always Visible */}
+        <div className="mb-1">
+          <div className="filter-divider"></div>
+
+          {/* Selected Filters Chips */}
+          {selectedFilters.length > 0 && (
+            <div className="flex flex-wrap gap-1 items-center">
+              {selectedFilters.map((filter, index) => (
+                <div
+                  key={index}
+                  className="bg-gray-200 text-xs rounded-full px-2 py-0.5 flex items-center gap-1"
+                >
+                  <span>{filter}</span>
+                  <button
+                    onClick={() => removeFilter(filter)}
+                    className="text-gray-600 hover:text-gray-800"
+                  >
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
+              ))}
+              <button
+                onClick={clearAll}
+                className="bg-gray-600 text-white px-2 py-0.5 rounded text-xs hover:bg-gray-700 ml-2"
+              >
+                Clear All
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Action Buttons - Fixed at bottom right */}
-      <div
-        className="flex items-center justify-end gap-3"
-        style={{
-          position: 'absolute',
-          bottom: '16px',
-          right: '16px'
-        }}
-      >
+      <div className="actions">
         <button
           onClick={onClose}
-          className="bg-white border border-gray-300 rounded hover:bg-gray-100 text-gray-700"
-          style={{
-            width: '78px',
-            height: '28px',
-            gap: '6px',
-            angle: '0deg',
-            opacity: 1,
-            fontFamily: 'Ubuntu Sans',
-            fontWeight: 500,
-            fontStyle: 'Medium',
-            fontSize: '12px',
-            lineHeight: '30px',
-            letterSpacing: '0%',
-            textAlign: 'center'
-          }}
+          className="btn-close"
         >
           Close
         </button>
         <button
           onClick={handleSearch}
-          className="bg-blue-600 text-white hover:bg-blue-700"
-          style={{
-            width: '78px',
-            height: '28px',
-            gap: '3px',
-            angle: '0deg',
-            opacity: 1,
-            borderRadius: '4px',
-            fontFamily: 'Ubuntu Sans',
-            fontWeight: 500,
-            fontStyle: 'Medium',
-            fontSize: '12px',
-            lineHeight: '30px',
-            letterSpacing: '0%',
-            textAlign: 'center'
-          }}
+          className="btn-search"
         >
           Search
         </button>
@@ -876,4 +306,4 @@ const FilterPanel = ({ open, onClose }) => {
   );
 };
 
-export default FilterPanel; 
+export default FilterPanel;

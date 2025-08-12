@@ -17,7 +17,7 @@ const App = () => {
       <div className={`flex-1 flex flex-col transition-all duration-300 ${isSidebarExpanded ? 'ml-0 md:ml-[240px]' : 'ml-0 md:ml-[66px]'}`}>
         <Header />
      
-          <main className="flex-1 overflow-auto scrollbar-hide p-2 md:p-4 mt-16 md:mt-20">
+          <main className="flex-1 overflow-auto hide-scrollbar p-2 md:p-4 mt-16 md:mt-20">
             <AppRoutes />
           </main>
         </div>

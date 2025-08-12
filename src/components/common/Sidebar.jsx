@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { FiMenu, FiX, FiChevronDown, FiChevronUp } from "react-icons/fi";
+import './Sidebar.css';
 
 // Import all your custom icons
 import DashboardIcon from "../../assets/icon1.svg";
@@ -270,17 +271,13 @@ const Sidebar = ({ isExpanded, setIsExpanded }) => {
 
   return (
     <aside
-      className={`font-['Ubuntu_Sans'] overflow-x-auto 
-      fixed left-0 top-[66px] h-[calc(100vh-66px)] bg-white shadow-md z-20 
-      transition-all duration-300 ease-in-out
-      ${isExpanded ? "w-[240px]" : "w-[66px] rounded-br-[20px]"}
-    `}
+      className={`sidebar ${isExpanded ? 'sidebar--expanded' : 'sidebar--collapsed'}`}
     >
       {/* Menu Toggle Section */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-100 font-['Ubuntu_Sans']">
+      <div className="sidebar-header">
         <button
           onClick={handleMenuToggle}
-          className="p-2 rounded-lg hover:bg-gray-100 transition-colors mt-2 font-['Ubuntu_Sans']"
+          className="sidebar-toggle-btn"
         >
           {isExpanded ? (
             <FiX size={20} className="text-gray-600 font-['Ubuntu_Sans']" />
@@ -290,20 +287,16 @@ const Sidebar = ({ isExpanded, setIsExpanded }) => {
         </button>
 
         {isExpanded && (
-          <span className="font-['Ubuntu_Sans'] font-medium text-base leading-[30px] text-gray-700 w-[96px] h-[30px] absolute top-[30px] left-[52px]">
+          <span className="sidebar-toggle-title">
             Menu Toggle
           </span>
         )}
       </div>
 
       {/* Navigation Items */}
-      <div className="flex-1  overflow-y-auto py-4 max-h-[calc(100vh-150px)] hide-scrollbar font-['Ubuntu_Sans']">
+      <div className="sidebar-scroll">
         <nav
-          className={`${
-            isExpanded
-              ? "space-y-1"
-              : "space-y-[11px] flex flex-col items-center"
-          } font-['Ubuntu_Sans']`}
+          className={`sidebar-nav ${isExpanded ? 'sidebar-nav--expanded' : 'sidebar-nav--collapsed'}`}
         >
           {menuItems.map((item) => {
             const isActive = location.pathname === item.path;
@@ -323,13 +316,7 @@ const Sidebar = ({ isExpanded, setIsExpanded }) => {
 
                 {/* Sub-items */}
                 {isExpanded && hasSubItems && isExpandedItem && (
-                  <div
-                    className={`${
-                      item.label === "Approval"
-                        ? "bg-blue-50 rounded-lg mx-2 my-1"
-                        : ""
-                    } font-['Ubuntu_Sans']`}
-                  >
+                  <div className={`${item.label === 'Approval' ? 'sidebar-sublist sidebar-sublist--highlight' : 'sidebar-sublist'}`}>
                     {item.subItems.map((subItem) => (
                       <SubItem
                         key={subItem.path}

@@ -1,0 +1,34 @@
+@reference "tailwindcss";
+
+/* Base sidebar */
+.sidebar {
+  @apply font-['Ubuntu_Sans'] overflow-x-auto fixed left-0 top-[66px] h-[calc(100vh-66px)] bg-white shadow-md z-20 transition-all duration-300 ease-in-out;
+}
+.sidebar--expanded { @apply w-[240px]; }
+.sidebar--collapsed { @apply w-[66px] rounded-br-[20px]; }
+
+/* Header */
+.sidebar-header { @apply flex items-center justify-between p-4 border-b border-gray-100; }
+.sidebar-toggle-btn { @apply p-2 rounded-lg hover:bg-gray-100 transition-colors mt-2; }
+.sidebar-toggle-title { @apply font-medium text-base leading-[30px] text-gray-700 w-[96px] h-[30px] absolute top-[30px] left-[52px]; }
+
+/* Scroll area */
+.sidebar-scroll { @apply flex-1 overflow-y-auto py-4 max-h-[calc(100vh-150px)]; }
+
+/* Hide scrollbar for sidebar scroll area */
+.sidebar-scroll {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.sidebar-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Nav layout */
+.sidebar-nav { @apply font-['Ubuntu_Sans']; }
+.sidebar-nav--expanded { @apply space-y-1; }
+.sidebar-nav--collapsed { @apply space-y-[11px] flex flex-col items-center; }
+
+/* Sublist container for section with background (e.g., Approval) */
+.sidebar-sublist { @apply font-['Ubuntu_Sans']; }
+.sidebar-sublist--highlight { @apply bg-blue-50 rounded-lg mx-2 my-1; }

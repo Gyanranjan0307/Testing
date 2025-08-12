@@ -1,0 +1,9 @@
+@reference "tailwindcss";
+
+.userprofile { @apply flex items-center space-x-2 cursor-pointer; }
+.userprofile-avatar { @apply w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center; }
+.userprofile-initial { @apply text-white text-sm font-medium; }
+.userprofile-info { @apply hidden md:block; }
+.userprofile-name { @apply text-sm font-medium text-gray-900; }
+.userprofile-role { @apply text-xs text-gray-500; }
+.userprofile-chevron { @apply text-gray-400 text-xs; }

@@ -1,0 +1,104 @@
+@reference "tailwindcss";
+
+/* Panel container */
+.manage-columns-panel {
+  @apply fixed top-[80px] right-0 h-[calc(100vh-80px)] w-full max-w-xs bg-white shadow-2xl rounded-l-xl flex flex-col z-50 border-l border-gray-100 m-0 p-0;
+  @apply [min-width:340px];
+}
+
+/* Hide scrollbar for manage-columns-panel */
+.manage-columns-panel {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.manage-columns-panel::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Header */
+.panel-header {
+  @apply flex items-center justify-between px-5 py-3 border-b border-gray-100 bg-[#EFF6FF];
+}
+.panel-title {
+  @apply text-[15px] font-semibold text-gray-900;
+}
+.panel-close-btn {
+  @apply text-gray-400 hover:text-gray-600 text-xl font-bold;
+}
+
+/* Toolbar */
+.panel-toolbar {
+  @apply flex items-center gap-2 px-5 py-3 border-b border-gray-100;
+}
+.panel-search-input {
+  @apply w-[120px] px-3 py-1.5 border border-gray-200 rounded-[6px] text-[13px] text-gray-700 placeholder-gray-400 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500;
+}
+.panel-reset-btn {
+  @apply flex items-center gap-1 text-gray-500 text-xs font-medium px-1.5 py-1 rounded hover:bg-gray-100 transition-colors;
+}
+.panel-reset-icon {
+  @apply h-4 w-4 text-gray-400;
+}
+
+/* List */
+.panel-list {
+  @apply flex-1 overflow-y-auto px-0 py-2;
+}
+
+/* Hide scrollbar for panel-list */
+.panel-list {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.panel-list::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Row */
+.row {
+  @apply flex items-center px-5 py-1.5 border-b border-gray-50 last:border-b-0 bg-white;
+}
+.row-hover {
+  @apply cursor-grab hover:shadow-md transition-all duration-200 ease-in-out;
+}
+.row-dragging {
+  @apply opacity-50 cursor-grabbing shadow-2xl transform rotate-2 scale-105;
+}
+.row-handle {
+  @apply flex items-center mr-2 select-none;
+}
+.row-label {
+  @apply flex-1 text-left truncate select-none text-[14px] leading-[100%] text-[#3A3A3A] font-normal;
+  font-family: 'Ubuntu Sans', sans-serif;
+}
+
+/* Toggle switch */
+.toggle {
+  @apply relative inline-flex h-5 w-10 border-2 rounded-full transition-colors duration-200 focus:outline-none cursor-pointer;
+}
+.toggle--on {
+  @apply bg-blue-100 border-blue-500;
+}
+.toggle--off {
+  @apply bg-gray-100 border-gray-200;
+}
+.toggle-knob {
+  @apply inline-block h-4 w-4 rounded-full shadow transform transition-transform duration-200;
+}
+.toggle-knob--on {
+  @apply bg-blue-600 translate-x-5;
+}
+.toggle-knob--off {
+  @apply bg-gray-400 translate-x-0;
+}
+
+/* Footer */
+.panel-footer {
+  @apply flex items-center justify-end gap-2 px-5 py-3 border-t border-gray-100 bg-white;
+}
+.btn-close {
+  @apply px-4 py-2 rounded border border-gray-200 text-gray-700 text-[13px] font-medium hover:bg-gray-50;
+}
+.btn-save {
+  @apply px-4 py-2 rounded bg-blue-600 text-white text-[13px] font-medium hover:bg-blue-700;
+}

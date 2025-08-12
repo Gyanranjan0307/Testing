@@ -66,35 +66,35 @@ const FormComponent = ({
           <div
             className={`absolute top-0 left-0 right-0 h-1/4 border-t-2 transition-opacity ${
               dropIndicator.position === "above"
-                ? "border-blue-500 bg-blue-100 bg-opacity-50"
+                ? "border-blue-500 bg-blue-100/50"
                 : "border-transparent"
             }`}
           />
           <div
             className={`absolute bottom-0 left-0 right-0 h-1/4 border-b-2 transition-opacity ${
               dropIndicator.position === "below"
-                ? "border-blue-500 bg-blue-100 bg-opacity-50"
+                ? "border-blue-500 bg-blue-100/50"
                 : "border-transparent"
             }`}
           />
           <div
             className={`absolute top-0 left-0 bottom-0 w-1/4 border-l-2 transition-opacity ${
               dropIndicator.position === "left"
-                ? "border-blue-500 bg-blue-100 bg-opacity-50"
+                ? "border-blue-500 bg-blue-100/50"
                 : "border-transparent"
             }`}
           />
           <div
             className={`absolute top-0 right-0 bottom-0 w-1/4 border-r-2 transition-opacity ${
               dropIndicator.position === "right"
-                ? "border-blue-500 bg-blue-100 bg-opacity-50"
+                ? "border-blue-500 bg-blue-100/50"
                 : "border-transparent"
             }`}
           />
           <div
             className={`absolute top-1/4 right-1/4 bottom-1/4 left-1/4 border-2 transition-opacity ${
               dropIndicator.position === "center"
-                ? "border-blue-500 bg-blue-100 bg-opacity-50"
+                ? "border-blue-500 bg-blue-100/50"
                 : "border-transparent"
             }`}
           />

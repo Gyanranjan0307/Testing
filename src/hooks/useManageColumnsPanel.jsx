@@ -2,6 +2,7 @@ import React, { useRef, useState, useCallback, useEffect } from 'react';
 import { DndProvider, useDrag, useDrop } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { FiRefreshCw } from 'react-icons/fi';
+import './useManageColumnsPanel.css';
 
 const columnsDefault = [
   { label: 'GR No.', key: 'grNo', enabled: true },
@@ -50,14 +51,10 @@ function DraggableRow({ id, index, moveRow, label, enabled, onToggle }) {
   return (
     <div
       ref={rowRef}
-      className={`flex items-center px-5 py-1.5 border-b border-gray-50 last:border-b-0 bg-white ${isDragging ? 'opacity-50 cursor-grabbing shadow-2xl transform rotate-2 scale-105' : 'cursor-grab hover:shadow-md'}`}
-      style={{ 
-        cursor: isDragging ? 'grabbing' : 'grab',
-        transition: isDragging ? 'none' : 'all 0.2s ease-in-out'
-      }}
+      className={`row ${isDragging ? 'row-dragging' : 'row-hover'}`}
     >
       {/* Drag handle dots (visual only) */}
-      <span className="flex items-center mr-2 select-none">
+      <span className="row-handle">
         <svg width="16" height="16" fill="none" viewBox="0 0 16 16" className="text-gray-300">
           <circle cx="4" cy="5" r="1" fill="currentColor" />
           <circle cx="4" cy="8" r="1" fill="currentColor" />
@@ -67,33 +64,19 @@ function DraggableRow({ id, index, moveRow, label, enabled, onToggle }) {
           <circle cx="8" cy="11" r="1" fill="currentColor" />
         </svg>
       </span>
-      <span
-        className="flex-1 text-left truncate select-none"
-        style={{
-          fontFamily: 'Ubuntu Sans, sans-serif',
-          fontWeight: 400,
-          fontStyle: 'normal',
-          fontSize: '14px',
-          lineHeight: '100%',
-          letterSpacing: 0,
-          verticalAlign: 'middle',
-          color: '#3A3A3A',
-        }}
-      >
+      <span className="row-label">
         {label}
       </span>
       {/* Toggle switch */}
       <button
-        className={`relative inline-flex h-5 w-10 border-2 rounded-full transition-colors duration-200 focus:outline-none ${enabled ? 'bg-blue-100 border-blue-500' : 'bg-gray-100 border-gray-200'} cursor-pointer`}
+        className={`toggle ${enabled ? 'toggle--on' : 'toggle--off'}`}
         tabIndex={0}
         type="button"
         aria-pressed={enabled}
         onClick={e => { e.stopPropagation(); onToggle(); }}
       >
         <span className="sr-only">Toggle {label}</span>
-        <span
-          className={`inline-block h-4 w-4 rounded-full shadow transform transition-transform duration-200 ${enabled ? 'bg-blue-600 translate-x-5' : 'bg-gray-400 translate-x-0'}`}
-        ></span>
+        <span className={`toggle-knob ${enabled ? 'toggle-knob--on' : 'toggle-knob--off'}`}></span>
       </button>
     </div>
   );
@@ -149,26 +132,26 @@ const ManageColumnsPanel = ({ open, onClose, onColumnsChange, initialColumns }) 
   if (!open) return null;
   return (
     <DndProvider backend={HTML5Backend}>
-      <div className="fixed top-[80px] right-0 h-[calc(100vh-80px)] w-full max-w-xs bg-white shadow-2xl rounded-l-xl flex flex-col z-50 border-l border-gray-100 m-0 p-0 scrollbar-hide" style={{ minWidth: 340 }}>
+      <div className="manage-columns-panel">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 bg-[#EFF6FF]">
-          <h3 className="text-[15px] font-semibold text-gray-900">Manage Columns</h3>
-          <button className="text-gray-400 hover:text-gray-600 text-xl font-bold" onClick={onClose} aria-label="Close">&times;</button>
+        <div className="panel-header">
+          <h3 className="panel-title">Manage Columns</h3>
+          <button className="panel-close-btn" onClick={onClose} aria-label="Close">&times;</button>
         </div>
         {/* Search and Reset */}
-        <div className="flex items-center gap-2 px-5 py-3 border-b border-gray-100">
+        <div className="panel-toolbar">
           <input
             type="text"
             placeholder="Search"
-            className="w-[120px] px-3 py-1.5 border border-gray-200 rounded-[6px] text-[13px] text-gray-700 placeholder-gray-400 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="panel-search-input"
           />
-          <button className="flex items-center gap-1 text-gray-500 text-xs font-medium px-1.5 py-1 rounded hover:bg-gray-100 transition-colors" onClick={handleReset}>
-            <FiRefreshCw className="h-4 w-4 text-gray-400" />
+          <button className="panel-reset-btn" onClick={handleReset}>
+            <FiRefreshCw className="panel-reset-icon" />
             <span className="mt-[1px]">Reset</span>
           </button>
         </div>
         {/* Columns List */}
-        <div className="flex-1 overflow-y-auto px-0 py-2 scrollbar-hide">
+        <div className="panel-list">
           {columns.map((col, idx) => (
             <DraggableRow
               key={col.key}
@@ -182,9 +165,9 @@ const ManageColumnsPanel = ({ open, onClose, onColumnsChange, initialColumns }) 
           ))}
         </div>
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2 px-5 py-3 border-t border-gray-100 bg-white">
-          <button className="px-4 py-2 rounded border border-gray-200 text-gray-700 text-[13px] font-medium hover:bg-gray-50" onClick={onClose}>Close</button>
-          <button className="px-4 py-2 rounded bg-blue-600 text-white text-[13px] font-medium hover:bg-blue-700" onClick={handleSave}>Save</button>
+        <div className="panel-footer">
+          <button className="btn-close" onClick={onClose}>Close</button>
+          <button className="btn-save" onClick={handleSave}>Save</button>
         </div>
       </div>
     </DndProvider>

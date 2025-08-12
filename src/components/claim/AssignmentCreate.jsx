@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import editIcon from '../../assets/edit.svg';
 import deleteIcon from '../../assets/Delete.svg';
+import './AssignmentCreate.css';
 
 const initialSharedWith = [
   { person: '', archived: false, inspected: false },
@@ -36,20 +37,14 @@ export default function AssignmentCreate() {
 
   return (
     <div 
-      className="min-h-screen px-6 py-4 font-sans"
-      style={{
-        background: 'rgba(255, 255, 255, 1)'
-      }}
+      className="min-h-screen px-6 py-4 font-sans assignment-container"
     >
       {/* Main Title - Moved to top */}
-      <div className="claim-section-header mb-4" style={{fontSize: '20px'}}>Create Assignment Form</div>
+      <div className="claim-section-header mb-4 assignment-title">Create Assignment Form</div>
       
       {/* Header */}
       <div 
-        className="flex items-center justify-between pb-2 mb-4"
-        style={{
-          borderBottomStyle: 'solid'
-        }}
+        className="flex items-center justify-between pb-2 mb-4 assignment-header-border"
       >
         <div className="flex items-center gap-4">
           <div className="font-['Ubuntu_Sans'] font-bold text-[14px] leading-[100%] tracking-[0%] align-middle text-[rgba(58,58,58,1)]">
@@ -60,44 +55,11 @@ export default function AssignmentCreate() {
           <div className="flex items-center gap-3">
             <input 
               type="text" 
-              className="focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              style={{
-                width: '314px',
-                height: '28px',
-                left: '86px',
-                borderWidth: '1px',
-                gap: '61px',
-                paddingTop: '5px',
-                paddingRight: '8px',
-                paddingBottom: '5px',
-                paddingLeft: '8px',
-                borderRadius: '5px',
-                border: '1px solid rgba(203, 203, 203, 1)'
-              }}
+              className="focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 clone-input"
               placeholder=""
             />
             <button 
-              className="transition-colors"
-              style={{
-                width: '49px',
-                height: '28px',
-                angle: '0deg',
-                opacity: 1,
-                gap: '8px',
-                paddingTop: '4px',
-                paddingRight: '8px',
-                paddingBottom: '4px',
-                paddingLeft: '8px',
-                borderRadius: '4px',
-                backgroundColor: 'rgba(0, 89, 223, 1)',
-                fontFamily: 'Ubuntu Sans',
-                fontWeight: 600,
-                fontStyle: 'SemiBold',
-                fontSize: '12px',
-                lineHeight: '20px',
-                letterSpacing: '0%',
-                color: 'rgba(255, 255, 255, 1)'
-              }}
+              className="transition-colors clone-button"
             >
               Clone
             </button>
@@ -356,7 +318,7 @@ export default function AssignmentCreate() {
                 </div>
                 <div className="flex-1 min-w-[100%]">
                   <label className="font-['Ubuntu_Sans'] font-bold text-sm leading-[100%] tracking-[0%] align-middle text-left block mb-2">Address</label>
-                  <textarea className="w-full border border-[rgba(203,203,203,1)] rounded px-3 py-2 bg-white font-['Ubuntu_Sans'] text-sm" placeholder="Address" rows="3" style={{height: '60px'}} />
+                  <textarea className="w-full border border-[rgba(203,203,203,1)] rounded px-3 py-2 bg-white font-['Ubuntu_Sans'] text-sm address-textarea" placeholder="Address" rows="3" />
                 </div>
                 <div className="flex-1 min-w-[45%]">
                   <label className="font-['Ubuntu_Sans'] font-bold text-sm leading-[100%] tracking-[0%] align-middle text-left block mb-2">Latitude<span className="text-red-500">*</span></label>

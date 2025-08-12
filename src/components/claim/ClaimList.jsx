@@ -180,7 +180,7 @@ const getStatusCell = (claim) => {
     return <span className="status-badge status-ila">ILA Process</span>;
   }
   if (claim.status === 'Closed') {
-    return <span className="status-badge status-closed">Appointment</span>;
+    return <span className="status-badge status-closed">Closed</span>;
   }
   if (claim.status === 'Appointment') {
     return <span className="status-badge status-appointment">Appointment</span>;
@@ -276,7 +276,7 @@ const ClaimList = () => {
   };
   return (
     <DndProvider backend={HTML5Backend}>
-      <div className="min-h-screen bg-[#f7f8fa] p-2 scrollbar-hide overflow-auto">
+      <div className="min-h-screen bg-[#f7f8fa] p-2 hide-scrollbar overflow-auto">
       {/* Title and Controls Row in gray area */}
       <div className="flex items-center justify-between mb-2 max-w-[98%] mx-auto">
                  <h2 className="font-['Ubuntu_Sans'] font-bold text-lg leading-[30px] text-[rgba(58,58,58,1)]">Claim List</h2>
@@ -329,7 +329,7 @@ const ClaimList = () => {
           </div>
           <button className="text-blue-600 text-sm hover:text-blue-800 font-medium transition-colors duration-200 mr-2" onClick={() => setShowManageColumns(true)}>Manage Columns</button>
         </div>
-        <div className="overflow-x-auto w-full scrollbar-hide">
+        <div className="overflow-x-auto w-full hide-scrollbar">
           <table className="min-w-full text-sm">
                                                          <thead>
                                 <tr className="border-b border-slate-200 table-header-row">
