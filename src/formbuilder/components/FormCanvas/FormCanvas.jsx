@@ -56,14 +56,14 @@ const FormCanvas = ({
 
   return (
     <div
-      className="min-h-full w-full px-4 "
+      className="min-h-full w-full px-4  "
       onDragOver={(e) => onDragOver(e, null)}
       onDrop={(e) => onDrop(e, null)}
       onDragLeave={onDragLeave}
     >
-      <div className="max-w-4xl mx-auto bg-white rounded-lg">
+      <div className=" max-w-auto mx-auto bg-white rounded-l scrollbar-hide">
         {rows.length === 0 ? (
-          <div className="h-[calc(100vh-240px)] flex items-center justify-center border-2 border-dashed border-gray-300 rounded-lg">
+          <div className="h-[calc(90vh-240px)] flex items-center justify-center border-2 border-dashed border-gray-300 rounded-lg">
             <div className="text-center">
               <p className="text-gray-500 mb-1">
                 Drag and drop components here
@@ -88,15 +88,15 @@ const FormCanvas = ({
                     className="w-full table-auto border-collapse border "
                   >
                     <tbody>
-                      <tr className="group relative">
+                      <tr className="group relative  ">
                         {/* Row action buttons */}
-                        <td className="absolute -left-10 top-1/2 -translate-y-1/2 flex flex-col gap-1 opacity-0 group-hover:opacity-100 z-10">
+                        <td className="absolute -left-10 top-1/2 -translate-y-1/2 flex flex-col gap-1 opacity-0 group-hover:opacity-100 z-10 ml-5">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
                               onCopyRow(rowNumber);
                             }}
-                            className="p-1 bg-gray-200 rounded hover:bg-gray-300"
+                            className="p-1  bg-gray-200 rounded hover:bg-gray-300"
                             title="Copy Row"
                           >
                             <BiCopy />
