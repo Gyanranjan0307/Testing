@@ -1,0 +1,99 @@
+/* LOR Component Styles - Using Tailwind @layer directive */
+
+@reference "tailwindcss";
+
+@layer components {
+  /* Main Container */
+  .lor-main {
+    @apply min-h-screen bg-gray-50;
+  }
+
+  .lor-container {
+    @apply max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Content Container */
+  .lor-content {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200;
+  }
+
+  .lor-content-inner {
+    @apply p-8;
+  }
+
+  /* Header */
+  .lor-header {
+    @apply flex items-center justify-between mb-4;
+  }
+
+  .lor-title {
+    @apply text-base font-medium text-gray-700;
+  }
+
+  /* Filters */
+  .lor-filters {
+    @apply flex items-center gap-2 mb-4;
+  }
+
+  .lor-select {
+    @apply border border-gray-300 rounded px-2 py-1 text-sm min-w-[120px] text-gray-500 h-8 mr-10;
+  }
+
+  .lor-search-container {
+    @apply flex items-center gap-2;
+  }
+
+  .lor-search-input-container {
+    @apply flex items-center border border-gray-300 rounded px-2 py-1 w-32 bg-white h-8;
+  }
+
+  .lor-search-input {
+    @apply w-full outline-none px-1 py-0.5 text-sm bg-white text-gray-500;
+  }
+
+  .lor-search-btn {
+    @apply ml-1 mr-10 border border-blue-700 text-blue-600 rounded px-2 py-1 text-sm font-semibold flex items-center bg-white h-8;
+  }
+
+  /* Template List Header */
+  .lor-list-header {
+    @apply flex items-center py-2 border-b border-gray-200 font-semibold text-gray-700 text-sm;
+  }
+
+  .lor-header-category {
+    @apply min-w-[200px] text-left mr-8;
+  }
+
+  .lor-header-business {
+    @apply min-w-[120px] text-left mr-8;
+  }
+
+  .lor-header-actions {
+    @apply w-[110px] flex-shrink-0 text-left ml-auto;
+  }
+
+  /* Template List */
+  .lor-list {
+    @apply divide-y divide-gray-200;
+  }
+
+  .lor-item {
+    @apply flex items-center py-3;
+  }
+
+  .lor-item-name {
+    @apply font-semibold text-sm text-gray-800 leading-tight text-left min-w-[200px] mr-8;
+  }
+
+  .lor-item-business {
+    @apply text-sm text-gray-700 text-left min-w-[120px];
+  }
+
+  .lor-item-actions {
+    @apply w-[110px] flex-shrink-0 text-left ml-auto;
+  }
+
+  .lor-use-btn {
+    @apply border border-blue-600 text-blue-600 px-5 py-1.5 rounded font-semibold hover:bg-blue-50 transition text-sm;
+  }
+}

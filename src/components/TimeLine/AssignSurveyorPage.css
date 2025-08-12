@@ -1,0 +1,110 @@
+/* AssignSurveyorPage Component Styles - Using Tailwind @layer directive */
+
+@reference "tailwindcss";
+
+@layer components {
+  /* Modal Overlay */
+  .assign-surveyor-overlay {
+    @apply fixed inset-0 flex items-center justify-center bg-black/80 z-50;
+  }
+
+  /* Modal Container */
+  .assign-surveyor-modal {
+    @apply bg-white rounded-2xl shadow-xl w-full max-w-[43.5rem] p-8 relative;
+  }
+
+  /* Header */
+  .assign-surveyor-header {
+    @apply flex items-center justify-between mb-4;
+  }
+
+  .assign-surveyor-title {
+    @apply text-base font-medium text-gray-700;
+  }
+
+  .assign-surveyor-close-btn {
+    @apply text-gray-400 hover:text-gray-600 text-xl;
+  }
+
+  /* Filters */
+  .assign-surveyor-filters {
+    @apply flex items-center gap-2 mb-4;
+  }
+
+  .assign-surveyor-select {
+    @apply border rounded px-2 py-1 text-sm min-w-[120px];
+  }
+
+  .assign-surveyor-date-input {
+    @apply border rounded px-2 py-1 text-sm min-w-[120px];
+  }
+
+  .assign-surveyor-time-input {
+    @apply border rounded px-2 py-1 text-sm min-w-[90px];
+  }
+
+  .assign-surveyor-search-container {
+    @apply flex items-center gap-2;
+  }
+
+  .assign-surveyor-search-input-container {
+    @apply flex items-center border rounded px-2 py-1 w-32 bg-white;
+  }
+
+  .assign-surveyor-search-input {
+    @apply w-full outline-none px-1 py-0.5 text-sm bg-white;
+  }
+
+  .assign-surveyor-search-btn {
+    @apply ml-1 mr-10 border border-blue-700 text-blue-600 rounded px-2 py-1 text-sm font-semibold flex items-center bg-white;
+  }
+
+  /* Surveyor List */
+  .assign-surveyor-list {
+    @apply divide-y divide-gray-200;
+  }
+
+  .assign-surveyor-item {
+    @apply flex items-center py-3;
+  }
+
+  .assign-surveyor-avatar {
+    @apply w-10 h-10 rounded-full object-cover border-2 border-white shadow mr-3;
+  }
+
+  .assign-surveyor-info {
+    @apply flex-1 flex flex-col sm:flex-row sm:items-center gap-0;
+  }
+
+  .assign-surveyor-name-container {
+    @apply flex flex-col mr-4 min-w-[120px];
+  }
+
+  .assign-surveyor-name {
+    @apply font-semibold text-sm text-gray-800 leading-tight;
+  }
+
+  .assign-surveyor-role {
+    @apply text-xs text-gray-500 leading-tight;
+  }
+
+  .assign-surveyor-distance-container {
+    @apply flex flex-col mr-4 min-w-[70px];
+  }
+
+  .assign-surveyor-distance {
+    @apply text-blue-600 font-semibold text-sm leading-tight;
+  }
+
+  .assign-surveyor-location-container {
+    @apply flex flex-col mr-4 min-w-[160px];
+  }
+
+  .assign-surveyor-location {
+    @apply text-xs text-gray-500 leading-tight;
+  }
+
+  .assign-surveyor-assign-btn {
+    @apply ml-4 border border-blue-600 text-blue-600 px-5 py-1.5 rounded font-semibold hover:bg-blue-50 transition text-sm;
+  }
+}

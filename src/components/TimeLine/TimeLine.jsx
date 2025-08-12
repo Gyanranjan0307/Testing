@@ -1,4 +1,5 @@
 import React from 'react';
+import './TimeLine.css';
 
 /**
  * Timeline component for displaying claim stages.
@@ -24,8 +25,8 @@ const Timeline = ({ steps, onStageClick }) => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow p-6 mb-8">
-      <div className="flex items-center justify-between gap-2">
+    <div className="timeline-main">
+      <div className="timeline-container">
         {steps.map((step, idx) => {
           const stageKey = stageMap[step.label];
           // Make all steps clickable for navigation
@@ -33,7 +34,7 @@ const Timeline = ({ steps, onStageClick }) => {
           return (
             <div
               key={step.label}
-              className="flex flex-col items-center flex-1 relative cursor-pointer"
+              className="timeline-step"
               onClick={() => {
                 if (isClickable && onStageClick && stageKey) {
                   console.log('Timeline click:', stageKey);
@@ -41,45 +42,28 @@ const Timeline = ({ steps, onStageClick }) => {
                 }
               }}
             >
-              <div className={`w-10 h-10 flex items-center justify-center rounded-full border mb-2 relative z-10 ${
-                step.status === 'completed'
-                  ? 'border-green-500 bg-green-50 text-green-600'
-                  : step.status === 'current'
-                  ? 'border-blue-600 bg-blue-50 text-blue-600'
-                  : 'border-gray-300 bg-gray-100 text-gray-400'
-              } ${isClickable ? 'hover:scale-110 transition-transform' : ''}`}>
+              <div className={`timeline-step-circle ${step.status} ${isClickable ? 'clickable' : ''}`}>
                 {step.status === 'completed' ? (
-                  <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
-                    <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                  <div className="timeline-step-icon completed">
+                    <svg className="timeline-check-icon" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
                 ) : step.status === 'current' ? (
-                  <div className="w-5 h-5 flex items-center justify-center" style={{ filter: 'invert(31%) sepia(91%) saturate(5064%) hue-rotate(210deg) brightness(88%) contrast(103%)' }}>
+                  <div className="timeline-step-icon current">
                     {step.icon}
                   </div>
                 ) : (
-                  step.icon
+                  <div className="timeline-step-icon pending">
+                    {step.icon}
+                  </div>
                 )}
               </div>
-              <div className="text-center relative z-10" style={{
-                fontFamily: 'Ubuntu Sans',
-                fontWeight: 500,
-                fontStyle: 'Medium',
-                fontSize: '13px',
-                lineHeight: '100%',
-                letterSpacing: '0%',
-                textAlign: 'center',
-                verticalAlign: 'middle',
-                color: step.status === 'completed' ? '#10B981' : (step.status === 'current' ? '#3B82F6' : 'var(--Text-Colot, rgba(58, 58, 58, 1))')
-              }}>
+              <div className={`timeline-step-label ${step.status}`}>
                 {step.label}
               </div>
               {idx < steps.length - 1 && (
-                <div className="absolute left-1/2 right-[-50%] top-5 h-px z-0" style={{
-                  backgroundImage: step.status === 'completed' ? 'none' : 'repeating-linear-gradient(to right, rgb(203, 212, 225) 0px, rgb(203, 212, 225) 4px, transparent 4px, transparent 8px)',
-                  backgroundColor: step.status === 'completed' ? '#10B981' : 'transparent'
-                }} />
+                <div className={`timeline-step-line ${step.status}`} />
               )}
             </div>
           );

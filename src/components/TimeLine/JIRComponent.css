@@ -1,0 +1,322 @@
+/* JIRComponent Styles - Using Tailwind @layer directive */
+
+@reference "tailwindcss";
+
+@layer components {
+  /* Main Container */
+  .jir-main {
+    @apply min-h-screen;
+  }
+
+  .jir-container {
+    @apply mx-auto bg-white rounded-lg border border-gray-200 shadow-sm;
+  }
+
+  /* Header */
+  .jir-header {
+    @apply border-b border-gray-200 px-6 py-4;
+  }
+
+  .jir-title {
+    @apply text-lg font-semibold text-gray-900 text-left;
+  }
+
+  /* Content */
+  .jir-content {
+    @apply p-6;
+  }
+
+  /* User Info and Comment */
+  .jir-user-section {
+    @apply flex items-start gap-3 mb-6;
+  }
+
+  .jir-user-avatar {
+    @apply w-12 h-12 rounded-full object-cover;
+  }
+
+  .jir-user-info {
+    @apply flex-1;
+  }
+
+  .jir-user-header {
+    @apply flex items-center gap-2 mb-1;
+  }
+
+  .jir-user-name {
+    @apply font-semibold text-gray-900;
+  }
+
+  .jir-user-badge {
+    @apply bg-pink-100 text-red-600 text-xs px-2 py-1 rounded-full;
+  }
+
+  .jir-user-time {
+    @apply text-xs text-gray-500 mb-2 text-left;
+  }
+
+  .jir-user-comment {
+    @apply text-sm text-gray-700 text-left;
+  }
+
+  /* Media Galleries */
+  .jir-media-container {
+    @apply bg-gray-50 rounded-lg mb-6;
+    height: 146px;
+    top: 127px;
+    left: 36px;
+    opacity: 1;
+    gap: 10px;
+    border-radius: 10px;
+    padding-top: 15px;
+    padding-right: 22px;
+    padding-bottom: 20px;
+    padding-left: 22px;
+  }
+
+  .jir-media-grid {
+    @apply flex flex-wrap items-start;
+    gap: 40px;
+  }
+
+  .jir-media-section {
+    /* No additional styles needed */
+  }
+
+  .jir-media-header {
+    @apply mb-3 text-left;
+  }
+
+  .jir-media-title {
+    @apply font-semibold text-sm text-gray-900;
+  }
+
+  .jir-media-count {
+    @apply bg-red-500 text-white text-xs px-2 py-0.5 rounded-full;
+  }
+
+  .jir-photos-grid {
+    @apply flex gap-2 flex-wrap;
+  }
+
+  .jir-photo-item {
+    @apply relative;
+  }
+
+  .jir-photo {
+    @apply w-14 h-14 rounded-md object-cover cursor-pointer hover:opacity-80 transition-opacity;
+  }
+
+  .jir-videos-grid {
+    @apply flex gap-2;
+  }
+
+  .jir-video-item {
+    @apply relative;
+  }
+
+  .jir-video-thumbnail {
+    @apply w-14 h-14 rounded-md object-cover cursor-pointer hover:opacity-80 transition-opacity;
+  }
+
+  .jir-video-overlay {
+    @apply absolute inset-0 flex items-center justify-center cursor-pointer;
+  }
+
+  .jir-video-play-button {
+    @apply bg-black/50 rounded-full w-6 h-6 flex items-center justify-center;
+  }
+
+  .jir-documents-grid {
+    @apply flex gap-3;
+  }
+
+  .jir-document-item {
+    @apply text-center;
+  }
+
+  .jir-document-icon {
+    @apply w-10 h-14 rounded flex items-center justify-center mb-1 cursor-pointer;
+  }
+
+  .jir-document-image {
+    @apply w-full h-full object-contain;
+  }
+
+  .jir-document-name {
+    @apply text-xs text-gray-600 max-w-16 truncate;
+  }
+
+  .jir-report-image {
+    @apply w-14 h-14 rounded-md object-cover cursor-pointer hover:opacity-80 transition-opacity;
+  }
+
+  /* Details Footer */
+  .jir-footer {
+    @apply border-t border-gray-200 pt-4;
+  }
+
+  .jir-footer-grid {
+    @apply grid grid-cols-3 gap-8 text-sm;
+  }
+
+  .jir-footer-section {
+    /* No additional styles needed */
+  }
+
+  .jir-footer-title {
+    @apply font-semibold text-gray-700 mb-2 text-left;
+  }
+
+  .jir-footer-item {
+    @apply flex items-center gap-2 text-gray-600 mb-1;
+  }
+
+  .jir-footer-icon {
+    @apply w-4 h-4;
+  }
+
+  .jir-footer-text {
+    @apply text-gray-600;
+  }
+
+  .jir-address-text {
+    @apply text-gray-600 text-sm leading-relaxed text-left;
+  }
+
+  /* Action Button */
+  .jir-action-container {
+    @apply flex justify-center mt-6;
+  }
+
+  .jir-action-button {
+    @apply px-8 py-2 bg-blue-600 text-white rounded-md shadow hover:bg-blue-700 transition-colors font-semibold;
+  }
+
+  /* Modal Styles */
+  .jir-modal-overlay {
+    @apply fixed inset-0 bg-black/90 flex items-center justify-center z-50;
+  }
+
+  .jir-video-modal-overlay {
+    @apply fixed inset-0 bg-black/95 flex items-center justify-center z-50;
+  }
+
+  .jir-modal-container {
+    @apply relative w-full h-full flex items-center justify-center p-4;
+  }
+
+  .jir-modal-close-button {
+    @apply absolute top-4 right-4 bg-white rounded-full w-10 h-10 flex items-center justify-center text-gray-600 hover:text-gray-800 z-20 transition-colors;
+  }
+
+  .jir-modal-close-icon {
+    @apply w-6 h-6;
+  }
+
+  /* Navigation Arrows */
+  .jir-nav-button {
+    @apply absolute top-1/2 transform -translate-y-1/2 bg-white rounded-full w-12 h-12 flex items-center justify-center text-gray-600 hover:text-gray-800 z-20 transition-colors;
+  }
+
+  .jir-nav-button-left {
+    @apply left-4;
+  }
+
+  .jir-nav-button-right {
+    @apply right-4;
+  }
+
+  .jir-nav-icon {
+    @apply w-6 h-6;
+  }
+
+  /* Image Modal */
+  .jir-image-container {
+    @apply relative max-w-5xl max-h-[90vh] flex flex-col items-center;
+  }
+
+  .jir-modal-image {
+    @apply max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl;
+  }
+
+  .jir-image-info {
+    @apply mt-4 text-white text-center;
+  }
+
+  .jir-image-title {
+    @apply text-lg font-semibold;
+  }
+
+  .jir-image-counter {
+    @apply text-sm text-gray-300;
+  }
+
+  /* Video Modal */
+  .jir-video-container {
+    @apply relative w-full h-full flex flex-col items-center justify-center;
+  }
+
+  .jir-video-wrapper {
+    @apply relative w-full h-full flex items-center justify-center;
+  }
+
+  .jir-modal-video {
+    @apply w-[90vw] h-[90vh] object-contain rounded-lg shadow-2xl;
+  }
+
+  .jir-video-info {
+    @apply mt-4 text-white text-center;
+  }
+
+  .jir-video-title {
+    @apply text-lg font-semibold;
+  }
+
+  .jir-video-counter {
+    @apply text-sm text-gray-300;
+  }
+
+  /* Report Modal */
+  .jir-report-container {
+    @apply relative max-w-6xl max-h-[90vh] flex flex-col items-center;
+  }
+
+  .jir-report-wrapper {
+    @apply relative w-full max-w-4xl;
+  }
+
+  .jir-modal-report {
+    @apply w-full h-auto max-h-[80vh] object-contain rounded-lg shadow-2xl;
+  }
+
+  .jir-report-info {
+    @apply mt-4 text-white text-center;
+  }
+
+  .jir-report-title {
+    @apply text-lg font-semibold;
+  }
+
+  .jir-report-subtitle {
+    @apply text-sm text-gray-300;
+  }
+
+  /* PDF Modal */
+  .jir-pdf-container {
+    @apply relative max-w-4xl w-full h-[80vh] flex flex-col items-center bg-white rounded-lg shadow-2xl;
+  }
+
+  .jir-pdf-iframe {
+    @apply w-full h-full rounded-lg;
+    min-height: 500px;
+  }
+
+  .jir-pdf-info {
+    @apply mt-2 text-center;
+  }
+
+  .jir-pdf-title {
+    @apply text-lg font-semibold text-gray-800;
+  }
+}

@@ -1,24 +1,23 @@
 import React, { useState } from 'react';
+import './LORForm.css';
 
 const StatusButtons = ({ selectedStatus, onChange }) => {
   const statuses = ['Pending', 'Partial', 'Received', 'Waived'];
-  const getClasses = (status) => {
-    const base = 'text-xs px-3 py-1 rounded border transition-colors';
-    const selected = selectedStatus === status;
-    if (status === 'Received') return `${base} ${selected ? 'bg-green-600 text-white border-green-600' : 'bg-white text-gray-700 border-gray-300 hover:bg-green-50'}`;
-    if (status === 'Pending') return `${base} ${selected ? 'bg-orange-500 text-white border-orange-500' : 'bg-white text-gray-700 border-gray-300 hover:bg-orange-50'}`;
-    if (status === 'Waived') return `${base} ${selected ? 'bg-red-500 text-white border-red-500' : 'bg-white text-gray-700 border-gray-300 hover:bg-red-50'}`;
-    // Partial
-    return `${base} ${selected ? 'bg-gray-600 text-white border-gray-600' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'}`;
+  const getStatusClass = (status) => {
+    const baseClass = 'lor-status-btn';
+    const statusClass = `lor-status-${status.toLowerCase()}`;
+    const selectedClass = selectedStatus === status ? 'lor-status-selected' : '';
+    return `${baseClass} ${statusClass} ${selectedClass}`.trim();
   };
+  
   return (
-    <div className="flex gap-2">
+    <div className="lor-status-buttons">
       {statuses.map((status) => (
         <button
           type="button"
           key={status}
           onClick={() => onChange(status)}
-          className={getClasses(status)}
+          className={getStatusClass(status)}
         >
           {status}
         </button>
@@ -29,57 +28,33 @@ const StatusButtons = ({ selectedStatus, onChange }) => {
 
 const DocumentToggle = ({ type, onToggle }) => {
   const isOriginal = type === 'Original';
-  const containerClasses = isOriginal ? 'bg-green-600 text-white' : 'bg-red-500 text-white';
-  const knobTranslate = isOriginal ? 'translate-x-[58px]' : 'translate-x-0';
+  const toggleClass = `lor-document-toggle ${isOriginal ? 'lor-toggle-original' : 'lor-toggle-copy'}`;
+  
   return (
     <button
       type="button"
       onClick={() => onToggle(isOriginal ? 'Copy' : 'Original')}
-      className={`relative inline-flex items-center w-[78px] h-[22px] rounded-[15px] border border-[rgba(221,224,230,1)] transition-colors ${containerClasses}`}
+      className={toggleClass}
       aria-pressed={isOriginal}
-      style={{ opacity: 1 }}
     >
-      <span
-        className={`absolute inset-0 flex items-center text-white text-[12px] font-bold pointer-events-none ${
-          isOriginal ? 'justify-start pl-3' : 'justify-end pr-3'
-        }`}
-      >
+      <span className="lor-document-toggle-text">
         {isOriginal ? 'Original' : 'Copy'}
       </span>
-      <span
-        className={`absolute left-[1px] top-[1px] h-[18px] w-[18px] rounded-full bg-white/90 shadow transform transition-transform ${knobTranslate}`}
-      />
+      <span className="lor-document-toggle-knob" />
     </button>
   );
 };
 
-const CollapsibleSection = ({ title, count, children, defaultExpanded = true, titleClassName = '', headerClassName = '' }) => {
+const CollapsibleSection = ({ title, count, children, defaultExpanded = true, titleClassName = '' }) => {
   const [expanded, setExpanded] = useState(defaultExpanded);
   return (
-    <div className="mb-4 border rounded-[12px] border-[rgba(221,224,230,1)] overflow-hidden">
-      <div
-        className={headerClassName}
-        style={
-          headerClassName
-            ? undefined
-            : {
-                backgroundColor: '#f9f9f9',
-                cursor: 'pointer',
-                padding: '8px 16px',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                userSelect: 'none',
-                borderBottom: '1px solid rgba(221,224,230,1)'
-              }
-        }
-        onClick={() => setExpanded(!expanded)}
-      >
-        <div className={`font-bold text-[16px] ${titleClassName}`}>
-          {title} {count !== undefined && <span style={{ backgroundColor: '#d9534f', color: 'white', borderRadius: '12px', padding: '2px 8px', fontSize: 12, marginLeft: 8 }}>{count}</span>}
+    <div className="lor-collapsible-section">
+      <div className="lor-section-header" onClick={() => setExpanded(!expanded)}>
+        <div className={`lor-section-title ${titleClassName}`}>
+          {title} {count !== undefined && <span className="lor-section-count">{count}</span>}
         </div>
         <svg
-          className={`w-5 h-5 text-gray-600 transition-transform ${expanded ? 'rotate-180' : ''}`}
+          className={`lor-section-chevron ${expanded ? 'lor-chevron-expanded' : ''}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -87,41 +62,32 @@ const CollapsibleSection = ({ title, count, children, defaultExpanded = true, ti
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </div>
-      {expanded && <div className="p-4 bg-white">{children}</div>}
+      {expanded && <div className="lor-section-content">{children}</div>}
     </div>
   );
 };
 
 const DocumentRow = ({ label, checked, onCheckChange, selectDateValue, onDateChange, documentType, onDocumentTypeChange, status, onStatusChange, showAddButton = false }) => {
   return (
-    <div className="mb-4 border border-[rgba(221,224,230,1)] rounded-lg bg-white">
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-[rgba(221,224,230,1)]">
-        <input type="checkbox" className="accent-blue-600" checked={checked} onChange={e => onCheckChange(e.target.checked)} />
-        <span className="font-['Ubuntu_Sans'] font-bold text-sm text-gray-800">{label}</span>
-      </div>
-      <div className="flex flex-wrap items-center gap-4 px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span
-            className="font-['Ubuntu_Sans'] font-bold text-[14px] leading-[100%] tracking-[0%] align-middle"
-            style={{ color: 'var(--Text-Color, rgba(58, 58, 58, 1))' }}
-          >
-            Select Date
-          </span>
-          <input type="date" value={selectDateValue} onChange={e => onDateChange(e.target.value)} className="h-9 min-w-[150px] border border-[rgba(203,203,203,1)] rounded px-2 text-sm" />
+    <div className="lor-document-row">
+      <div className="lor-document-header">
+        <div className="lor-document-label-container">
+          <input type="checkbox" className="lor-document-checkbox" checked={checked} onChange={e => onCheckChange(e.target.checked)} />
+          <span className="lor-document-title">{label}</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span
-            className="font-['Ubuntu_Sans'] font-bold text-[14px] leading-[100%] tracking-[0%] align-middle"
-            style={{ color: 'var(--Text-Color, rgba(58, 58, 58, 1))' }}
-          >
-            Document Type
-          </span>
+        <StatusButtons selectedStatus={status} onChange={onStatusChange} />
+      </div>
+      <div className="lor-document-content">
+        <div className="lor-date-container">
+          <span className="lor-date-label">Select Date</span>
+          <input type="date" value={selectDateValue} onChange={e => onDateChange(e.target.value)} className="lor-date-input" />
+        </div>
+        <div className="lor-document-type-container">
+          <span className="lor-document-type-label">Document Type</span>
           <DocumentToggle type={documentType} onToggle={onDocumentTypeChange} />
         </div>
-        <div className="flex-1" />
-        <StatusButtons selectedStatus={status} onChange={onStatusChange} />
         {showAddButton && (
-          <button type="button" className="ml-2 text-xs border border-[rgba(0,89,223,1)] text-[rgba(0,89,223,1)] bg-[rgba(239,244,251,1)] px-3 py-1 rounded hover:bg-blue-50">+ Add New Document</button>
+          <button type="button" className="lor-add-document-btn">+ Add New Document</button>
         )}
       </div>
     </div>
@@ -129,24 +95,22 @@ const DocumentRow = ({ label, checked, onCheckChange, selectDateValue, onDateCha
 };
 
 const ToggleCheckboxWithLabel = ({ label, checked, onChange }) => (
-  <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
-    <input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)} />
-    <span style={{ fontWeight: 'bold' }}>{label}</span>
+  <label className="lor-toggle-checkbox-container">
+    <input type="checkbox" className="lor-toggle-checkbox" checked={checked} onChange={e => onChange(e.target.checked)} />
+    <span className="lor-toggle-label">{label}</span>
   </label>
 );
 
 const ParagraphSection = ({ label, value, onChange, onFetch }) => (
-  <div style={{ marginBottom: 16 }}>
-    <label style={{ fontWeight: 'bold', display: 'block', marginBottom: 4 }}>{label}</label>
+  <div className="lor-paragraph-section">
+    <label className="lor-paragraph-label">{label}</label>
     <textarea
       rows={4}
       value={value}
       onChange={e => onChange(e.target.value)}
-      style={{ width: '100%', padding: 8, resize: 'vertical', boxSizing: 'border-box' }}
+      className="lor-paragraph-textarea"
     />
-    <button onClick={onFetch} style={{ marginTop: 8, padding: '4px 8px', cursor: 'pointer' }}>
-      Fetch Paragraphs
-    </button>
+    <button onClick={onFetch} className="lor-fetch-btn">Fetch Paragraphs</button>
   </div>
 );
 
@@ -205,16 +169,16 @@ const LORForm = () => {
   };
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8">
+    <div className="lor-form-container">
       {/* Top Toolbar */}
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginBottom: 16 }}>
-        <button onClick={toggleExpandAll} style={{ cursor: 'pointer', padding: '4px 8px' }}>
+      <div className="lor-toolbar">
+        <button onClick={toggleExpandAll} className="lor-toolbar-btn">
           {expandAll ? 'Collapse All' : 'Expand All'}
         </button>
-        <button onClick={toggleExpandAll} style={{ cursor: 'pointer', padding: '4px 8px' }}>
+        <button onClick={toggleExpandAll} className="lor-toolbar-btn">
           {expandAll ? 'Expand All' : 'Collapse All'}
         </button>
-        <button style={{ cursor: 'pointer', padding: '4px 8px' }} title="Edit">
+        <button className="lor-toolbar-btn" title="Edit">
           ✎ Edit
         </button>
       </div>
@@ -225,7 +189,6 @@ const LORForm = () => {
         count={2}
         defaultExpanded={sectionsExpanded.claimDocuments}
         titleClassName="font-['Ubuntu_Sans'] font-bold text-[16px] leading-[30px] tracking-normal"
-        headerClassName="flex items-center justify-between select-none cursor-pointer px-4 py-2 h-[45px] bg-[rgba(239,244,251,1)] border-b border-[rgba(221,224,230,1)] opacity-100"
       >
         <DocumentRow
           label="Claim Form duly filled in/stamped & signed"
@@ -256,7 +219,6 @@ const LORForm = () => {
       <CollapsibleSection
         title="Incident Related"
         defaultExpanded={sectionsExpanded.incidentRelated}
-        headerClassName="flex items-center justify-between select-none cursor-pointer px-4 py-2 h-[45px] bg-[rgba(239,244,251,1)] border-b border-[rgba(221,224,230,1)] opacity-100"
       >
         <div>(No content)</div>
       </CollapsibleSection>
@@ -265,7 +227,6 @@ const LORForm = () => {
       <CollapsibleSection
         title="Insurance Related"
         defaultExpanded={sectionsExpanded.insuranceRelated}
-        headerClassName="flex items-center justify-between select-none cursor-pointer px-4 py-2 h-[45px] bg-[rgba(239,244,251,1)] border-b border-[rgba(221,224,230,1)] opacity-100"
       >
         <DocumentRow
           label="Value at risk statement giving list of items installed"
@@ -296,7 +257,6 @@ const LORForm = () => {
       <CollapsibleSection
         title="ATM Related"
         defaultExpanded={sectionsExpanded.atmRelated}
-        headerClassName="flex items-center justify-between select-none cursor-pointer px-4 py-2 h-[45px] bg-[rgba(239,244,251,1)] border-b border-[rgba(221,224,230,1)] opacity-100"
       >
         <div>(No content)</div>
       </CollapsibleSection>
@@ -305,23 +265,22 @@ const LORForm = () => {
       <CollapsibleSection
         title="Cash Loss Related"
         defaultExpanded={sectionsExpanded.cashLossRelated}
-        headerClassName="flex items-center justify-between select-none cursor-pointer px-4 py-2 h-[45px] bg-[rgba(239,244,251,1)] border-b border-[rgba(221,224,230,1)] opacity-100"
       >
         <div>(No content)</div>
       </CollapsibleSection>
 
       {/* Notice LOR Section */}
-      <div style={{ border: '1px solid #ccc', borderRadius: 6, padding: 16, marginBottom: 16 }}>
+      <div className="lor-notice-section">
         <ToggleCheckboxWithLabel
           label="Notice LOR"
           checked={noticeLORChecked}
           onChange={setNoticeLORChecked}
         />
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+        <div className="lor-toolbar">
           <select
             value={frequencyTemplate}
             onChange={e => setFrequencyTemplate(e.target.value)}
-            style={{ minWidth: 200, padding: 4 }}
+            className="lor-frequency-select"
           >
             <option value="">-- Select Frequency Templates --</option>
             {/* Add options here */}
@@ -342,9 +301,9 @@ const LORForm = () => {
       </div>
 
       {/* Action Buttons */}
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-        <button style={{ padding: '8px 16px', cursor: 'pointer' }}>Cancel</button>
-        <button style={{ padding: '8px 16px', backgroundColor: 'green', color: 'white', border: 'none', cursor: 'pointer' }}>Save</button>
+      <div className="lor-action-buttons">
+        <button className="lor-cancel-btn">Cancel</button>
+        <button className="lor-save-btn">Save</button>
       </div>
     </div>
   );

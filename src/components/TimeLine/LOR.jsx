@@ -1,6 +1,7 @@
 import React from 'react';
 import { FiX, FiSearch } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
+import './LOR.css';
 
 const lorTemplates = [
   {
@@ -52,41 +53,41 @@ const LORTemplateSelection = ({ onTemplateSelected }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+    <div className="lor-main">
+      <div className="lor-container">
         {/* Content Container */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-          <div className="p-8">
+        <div className="lor-content">
+          <div className="lor-content-inner">
             {/* Header */}
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-medium text-gray-700">Select LOR Templates</h2>
+            <div className="lor-header">
+              <h2 className="lor-title">Select LOR Templates</h2>
             </div>
             {/* Filters */}
-            <div className="flex items-center gap-2 mb-4">
-              <select className="border border-gray-300 rounded px-2 py-1 text-sm min-w-[120px] text-gray-500 h-8 mr-10">
+            <div className="lor-filters">
+              <select className="lor-select">
                 <option value="" disabled selected>-Select Category-</option>
               </select>
-              <select className="border border-gray-300 rounded px-2 py-1 text-sm min-w-[120px] text-gray-500 h-8 mr-10">
+              <select className="lor-select">
                 <option value="" disabled selected>-Select Type-</option>
               </select>
-              <div className="flex items-center gap-2">
-                <div className="flex items-center border border-gray-300 rounded px-2 py-1 w-32 bg-white h-8">
-                  <input type="text" className="w-full outline-none px-1 py-0.5 text-sm bg-white text-gray-500" placeholder="Search" />
+              <div className="lor-search-container">
+                <div className="lor-search-input-container">
+                  <input type="text" className="lor-search-input" placeholder="Search" />
                 </div>
-                <button className="ml-1 mr-10 border border-blue-700 text-blue-600 rounded px-2 py-1 text-sm font-semibold flex items-center bg-white h-8">
+                <button className="lor-search-btn">
                   <FiSearch />
                 </button>
               </div>
             </div>
 
             {/* Template List Header */}
-            <div className="flex items-center py-2 border-b border-gray-200 font-semibold text-gray-700 text-sm">
-              <span className="min-w-[200px] text-left mr-8">Category</span>
-              <span className="min-w-[120px] text-left mr-8">Line of Business</span>
-              <span className="w-[110px] flex-shrink-0 text-left ml-auto">Actions</span>
+            <div className="lor-list-header">
+              <span className="lor-header-category">Category</span>
+              <span className="lor-header-business">Line of Business</span>
+              <span className="lor-header-actions">Actions</span>
             </div>
             {/* Template List */}
-            <div className="divide-y divide-gray-200">
+            <div className="lor-list">
               {lorTemplates.map((template, idx) => {
                 let lineOfBusiness = 'Other';
                 if (idx === 0) lineOfBusiness = 'Cargo';
@@ -97,12 +98,12 @@ const LORTemplateSelection = ({ onTemplateSelected }) => {
                 else if (idx === 5) lineOfBusiness = 'Domestic';
                 else if (idx === 6) lineOfBusiness = 'Engineering';
                 return (
-                  <div key={idx} className="flex items-center py-3">
-                    <span className="font-semibold text-sm text-gray-800 leading-tight text-left min-w-[200px] mr-8">{template.name}</span>
-                    <span className="text-sm text-gray-700 text-left min-w-[120px]">{lineOfBusiness}</span>
-                    <div className="w-[110px] flex-shrink-0 text-left ml-auto">
+                  <div key={idx} className="lor-item">
+                    <span className="lor-item-name">{template.name}</span>
+                    <span className="lor-item-business">{lineOfBusiness}</span>
+                    <div className="lor-item-actions">
                       <button 
-                        className="border border-blue-600 text-blue-600 px-5 py-1.5 rounded font-semibold hover:bg-blue-50 transition text-sm"
+                        className="lor-use-btn"
                         onClick={() => handleSelect(template)}
                       >
                         Use

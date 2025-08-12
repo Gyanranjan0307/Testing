@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FiX, FiSearch } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
+import './ILA.css';
 
 const ilaTemplates = [
   {
@@ -118,16 +119,16 @@ const ILATemplateSelection = ({ onTemplateSelected }) => {
     <div className="">
       <div className="">
         {/* Content Container */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-          <div className="p-8">
+        <div className="ila-main">
+          <div className="ila-content">
             {/* Header */}
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-medium text-gray-700">Select ILA Templates</h2>
+            <div className="ila-header">
+              <h2 className="ila-title">Select ILA Templates</h2>
             </div>
             {/* Filters */}
-            <div className="flex items-center gap-2 mb-4">
+            <div className="ila-filters">
               <select 
-                className="border border-gray-300 rounded px-2 py-1 text-sm min-w-[120px] text-gray-500 h-8 mr-10"
+                className="ila-select"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
               >
@@ -137,7 +138,7 @@ const ILATemplateSelection = ({ onTemplateSelected }) => {
                 ))}
               </select>
               <select 
-                className="border border-gray-300 rounded px-2 py-1 text-sm min-w-[120px] text-gray-500 h-8 mr-10"
+                className="ila-select"
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value)}
               >
@@ -146,18 +147,18 @@ const ILATemplateSelection = ({ onTemplateSelected }) => {
                   <option key={type} value={type}>{type}</option>
                 ))}
               </select>
-              <div className="flex items-center gap-2">
-                <div className="flex items-center border border-gray-300 rounded px-2 py-1 w-32 bg-white h-8">
+              <div className="ila-search-container">
+                <div className="ila-search-input-container">
                   <input 
                     type="text" 
-                    className="w-full outline-none px-1 py-0.5 text-sm bg-white text-gray-500" 
+                    className="ila-search-input" 
                     placeholder="Search templates..." 
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
                 </div>
                 <button 
-                  className="ml-1 mr-10 border border-blue-700 text-blue-600 rounded px-2 py-1 text-sm font-semibold flex items-center bg-white h-8 hover:bg-blue-50 transition-colors"
+                  className="ila-search-btn"
                   onClick={() => setSearchTerm('')}
                 >
                   <FiSearch />
@@ -167,7 +168,7 @@ const ILATemplateSelection = ({ onTemplateSelected }) => {
               {(selectedCategory || selectedType || searchTerm) && (
                 <button 
                   onClick={clearFilters}
-                  className="text-blue-600 hover:text-blue-800 text-sm font-medium px-3 py-1 border border-blue-600 rounded hover:bg-blue-50"
+                  className="ila-clear-filters-btn"
                 >
                   Clear Filters
                 </button>
@@ -175,32 +176,32 @@ const ILATemplateSelection = ({ onTemplateSelected }) => {
             </div>
 
             {/* Template List Header */}
-            <div className="flex items-center py-2 border-b border-gray-200 font-semibold text-gray-700 text-sm">
-              <span className="min-w-[200px] text-left">Category</span>
-              <span className="min-w-[120px] text-left">Line of Business</span>
-              <span className="w-[110px] flex-shrink-0 text-left ml-auto">Actions</span>
+            <div className="ila-list-header">
+              <span className="ila-header-category">Category</span>
+              <span className="ila-header-business">Line of Business</span>
+              <span className="ila-header-actions">Actions</span>
             </div>
             {/* Template List */}
-            <div className="divide-y divide-gray-200">
+            <div className="ila-list">
               {filteredTemplates.length > 0 ? (
                 filteredTemplates.map((template, idx) => (
-                  <div key={template.id} className="flex items-center py-3 hover:bg-gray-50 transition-colors">
-                    <div className="flex-1 flex items-center">
-                      <div className="min-w-[200px]">
-                        <span className="font-semibold text-sm text-gray-800 leading-tight">{template.name}</span>
-                        <div className="text-xs text-gray-500 mt-1">Updated: {template.updatedAt}</div>
+                  <div key={template.id} className="ila-item">
+                    <div className="ila-item-content">
+                      <div className="ila-item-category">
+                        <span className="ila-item-name">{template.name}</span>
+                        <div className="ila-item-updated">Updated: {template.updatedAt}</div>
                       </div>
-                      <div className="min-w-[120px]">
-                        <span className="text-sm text-gray-700">{template.lineOfBusiness}</span>
-                        <div className="text-xs text-gray-500 mt-1">{template.category}</div>
+                      <div className="ila-item-business">
+                        <span className="ila-item-business-text">{template.lineOfBusiness}</span>
+                        <div className="ila-item-category-text">{template.category}</div>
                       </div>
-                      <div className="min-w-[100px]">
-                        <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">{template.type}</span>
+                      <div className="ila-item-type">
+                        <span className="ila-item-type-badge">{template.type}</span>
                       </div>
                     </div>
-                    <div className="w-[110px] flex-shrink-0 text-left ml-auto">
+                    <div className="ila-item-actions">
                       <button 
-                        className="border border-blue-600 text-blue-600 px-5 py-1.5 rounded font-semibold hover:bg-blue-50 transition text-sm"
+                        className="ila-use-btn"
                         onClick={() => handleSelect(template)}
                       >
                         Use
@@ -209,9 +210,9 @@ const ILATemplateSelection = ({ onTemplateSelected }) => {
                   </div>
                 ))
               ) : (
-                <div className="py-8 text-center">
-                  <div className="text-gray-500 text-lg mb-2">No templates found</div>
-                  <div className="text-gray-400 text-sm mb-4">
+                <div className="ila-empty-state">
+                  <div className="ila-empty-title">No templates found</div>
+                  <div className="ila-empty-description">
                     {selectedCategory || selectedType || searchTerm 
                       ? "Try adjusting your filters or search terms"
                       : "No ILA templates are currently available"
@@ -220,7 +221,7 @@ const ILATemplateSelection = ({ onTemplateSelected }) => {
                   {(selectedCategory || selectedType || searchTerm) && (
                     <button 
                       onClick={clearFilters}
-                      className="text-blue-600 hover:text-blue-800 text-sm font-medium px-4 py-2 border border-blue-600 rounded hover:bg-blue-50"
+                      className="ila-empty-clear-btn"
                     >
                       Clear All Filters
                     </button>

@@ -1,0 +1,245 @@
+/* LOR Form Component Styles - Using Tailwind @layer directive */
+
+@reference "tailwindcss";
+
+@layer components {
+  /* Status Buttons */
+  .lor-status-buttons {
+    @apply flex gap-2;
+  }
+
+  .lor-status-btn {
+    @apply text-xs px-3 py-1 rounded border transition-all cursor-pointer bg-white text-gray-700 border-gray-300;
+  }
+
+  .lor-status-btn:hover {
+    @apply bg-gray-50;
+  }
+
+  .lor-status-btn.lor-status-pending.lor-status-selected {
+    @apply bg-orange-500 text-white border-orange-500;
+  }
+
+  .lor-status-btn.lor-status-pending:hover {
+    @apply bg-orange-600;
+  }
+
+  .lor-status-btn.lor-status-partial.lor-status-selected {
+    @apply bg-gray-600 text-white border-gray-600;
+  }
+
+  .lor-status-btn.lor-status-partial:hover {
+    @apply bg-gray-700;
+  }
+
+  .lor-status-btn.lor-status-received.lor-status-selected {
+    @apply bg-green-600 text-white border-green-600;
+  }
+
+  .lor-status-btn.lor-status-received:hover {
+    @apply bg-green-700;
+  }
+
+  .lor-status-btn.lor-status-waived.lor-status-selected {
+    @apply bg-red-500 text-white border-red-500;
+  }
+
+  .lor-status-btn.lor-status-waived:hover {
+    @apply bg-red-600;
+  }
+
+  /* Document Toggle */
+  .lor-document-toggle {
+    @apply relative inline-flex items-center w-[78px] h-[22px] rounded-[15px] border border-[rgba(221,224,230,1)] transition-all cursor-pointer opacity-100;
+  }
+
+  .lor-document-toggle.lor-toggle-original {
+    @apply bg-green-600 border-green-700;
+  }
+
+  .lor-document-toggle.lor-toggle-copy {
+    @apply bg-red-500 border-red-700;
+  }
+
+  .lor-document-toggle-text {
+    @apply absolute inset-0 flex items-center text-white text-xs font-bold pointer-events-none;
+  }
+
+  .lor-document-toggle.lor-toggle-original .lor-document-toggle-text {
+    @apply justify-start pl-3;
+  }
+
+  .lor-document-toggle.lor-toggle-copy .lor-document-toggle-text {
+    @apply justify-end pr-3;
+  }
+
+  .lor-document-toggle-knob {
+    @apply absolute left-[1px] top-[1px] h-[18px] w-[18px] rounded-full bg-white/90 shadow transform transition-transform;
+  }
+
+  .lor-document-toggle.lor-toggle-original .lor-document-toggle-knob {
+    @apply translate-x-[58px];
+  }
+
+  /* Collapsible Section */
+  .lor-collapsible-section {
+    @apply mb-4 border rounded-[12px] border-[rgba(221,224,230,1)] overflow-hidden;
+  }
+
+  .lor-section-header {
+    @apply flex items-center justify-between select-none cursor-pointer px-4 py-2 h-[45px] bg-[rgba(239,244,251,1)] border-b border-[rgba(221,224,230,1)] opacity-100;
+  }
+
+  .lor-section-title {
+    @apply font-bold text-base;
+  }
+
+  .lor-section-count {
+    @apply bg-red-500 text-white rounded-xl px-2 py-0.5 text-xs ml-2;
+  }
+
+  .lor-section-chevron {
+    @apply w-5 h-5 text-gray-600 transition-transform;
+  }
+
+  .lor-section-chevron.lor-chevron-expanded {
+    @apply rotate-180;
+  }
+
+  .lor-section-content {
+    @apply p-4 bg-white;
+  }
+
+  /* Document Row */
+  .lor-document-row {
+    @apply mb-4 border-b border-[rgba(221,224,230,1)] pb-4;
+  }
+
+  .lor-document-header {
+    @apply flex items-center justify-between px-4 py-3 border border-[rgba(221,224,230,1)];
+  }
+
+  .lor-document-label-container {
+    @apply flex items-center gap-2;
+  }
+
+  .lor-document-checkbox {
+    @apply accent-blue-600;
+  }
+
+  .lor-document-title {
+    @apply font-['Ubuntu_Sans'] font-bold text-sm text-gray-800;
+  }
+
+  .lor-document-content {
+    @apply flex flex-wrap items-center gap-4 px-4 py-3;
+  }
+
+  .lor-date-container {
+    @apply flex items-center gap-2;
+  }
+
+  .lor-date-label {
+    @apply font-['Ubuntu_Sans'] font-bold text-sm align-middle;
+    color: var(--Text-Color, rgba(58, 58, 58, 1));
+  }
+
+  .lor-date-input {
+    @apply h-9 min-w-[150px] border border-[rgba(203,203,203,1)] rounded px-2 text-sm;
+  }
+
+  .lor-document-type-container {
+    @apply flex items-center gap-2;
+  }
+
+  .lor-document-type-label {
+    @apply font-['Ubuntu_Sans'] font-bold text-sm align-middle;
+    color: var(--Text-Color, rgba(58, 58, 58, 1));
+  }
+
+  .lor-add-document-btn {
+    @apply text-xs border border-[rgba(0,89,223,1)] text-[rgba(0,89,223,1)] bg-[rgba(239,244,251,1)] px-3 py-1 rounded cursor-pointer transition-colors;
+  }
+
+  .lor-add-document-btn:hover {
+    @apply bg-blue-50;
+  }
+
+  /* Toggle Checkbox */
+  .lor-toggle-checkbox-container {
+    @apply flex items-center gap-2 mb-4;
+  }
+
+  .lor-toggle-checkbox {
+    @apply accent-blue-600;
+  }
+
+  .lor-toggle-label {
+    @apply font-bold;
+  }
+
+  /* Paragraph Section */
+  .lor-paragraph-section {
+    @apply mb-4;
+  }
+
+  .lor-paragraph-label {
+    @apply font-bold block mb-1;
+  }
+
+  .lor-paragraph-textarea {
+    @apply w-full p-2 resize-y box-border border border-gray-300 rounded;
+  }
+
+  .lor-fetch-btn {
+    @apply mt-2 px-2 py-1 cursor-pointer bg-gray-100 border border-gray-300 rounded;
+  }
+
+  /* Notice LOR Section */
+  .lor-notice-section {
+    @apply border border-gray-300 rounded-md p-4 mb-4;
+  }
+
+  .lor-frequency-select {
+    @apply min-w-[200px] p-1 border border-gray-300 rounded;
+  }
+
+  /* Action Buttons */
+  .lor-action-buttons {
+    @apply flex justify-end gap-2;
+  }
+
+  .lor-cancel-btn {
+    @apply px-4 py-2 cursor-pointer bg-white border border-gray-300 rounded;
+  }
+
+  .lor-save-btn {
+    @apply px-4 py-2 bg-green-600 text-white border-none cursor-pointer rounded;
+  }
+
+  /* Top Toolbar */
+  .lor-toolbar {
+    @apply flex justify-end gap-2 mb-4;
+  }
+
+  .lor-toolbar-btn {
+    @apply cursor-pointer px-2 py-1 bg-gray-100 border border-gray-300 rounded;
+  }
+
+  /* Main Container */
+  .lor-form-container {
+    @apply w-full px-4;
+  }
+
+  @media (min-width: 640px) {
+    .lor-form-container {
+      @apply px-6;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .lor-form-container {
+      @apply px-8;
+    }
+  }
+}

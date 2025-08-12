@@ -6,7 +6,7 @@ import ManageColumnsPanel from '../../hooks/useManageColumnsPanel';
 import FilterPanel from './FilterPanel';
 import sort from '../../assets/sort.svg'
 import plus from '../../assets/plus.svg'
-
+import './ClaimList.css'
 
 const claims = [
   {
@@ -149,10 +149,10 @@ const claims = [
 
 const getRowClass = (claim) => {
   if (claim.isHighlighted && claim.highlightType === 'orange') {
-    return '';
+    return 'row-highlight-orange';
   }
   if (claim.isHighlighted && claim.highlightType === 'red') {
-    return '';
+    return 'row-highlight-red';
   }
   if (claim.status === 'Appointment') {
     return '';
@@ -161,7 +161,7 @@ const getRowClass = (claim) => {
     return 'bg-red-50 border-l-4 border-red-400';
   }
   if (claim.status === 'ILA Process') {
-    return '';
+    return 'row-ila-bold';
   }
   if (claim.status === 'Closed') {
     return 'bg-gray-50 text-gray-400';
@@ -171,281 +171,38 @@ const getRowClass = (claim) => {
 
 const getStatusCell = (claim) => {
   if (claim.isHighlighted && claim.highlightType === 'orange') {
-    return <span className="first-row-status-badge" style={{
-      width: '75.26585388183594px',
-      height: '20.106340408325195px',
-      top: '369.53px',
-      left: '1190.86px',
-      gap: '10.13px',
-      borderWidth: '1.01px',
-      borderRadius: '12.16px',
-      paddingTop: '4.05px',
-      paddingRight: '10.13px',
-      paddingBottom: '4.05px',
-      paddingLeft: '10.13px',
-      borderColor: 'rgba(255, 81, 81, 1)',
-      borderStyle: 'solid',
-      display: 'inline-flex',
-      alignItems: 'center',
-      fontFamily: 'Ubuntu Sans',
-      fontWeight: 600,
-      fontStyle: 'normal',
-      fontSize: '10.13px',
-      lineHeight: '100%',
-      letterSpacing: '0%',
-      verticalAlign: 'middle',
-      color: 'rgba(255, 81, 81, 1)',
-      backgroundColor: 'var(--BG-Danger-Color, rgba(255, 223, 223, 1))'
-    }}>Unassigned</span>;
+    return <span className="status-badge status-unassigned">Unassigned</span>;
   }
   if (claim.isHighlighted && claim.highlightType === 'red') {
-    return <span className="second-row-status-badge" style={{
-      width: '75.26585388183594px',
-      height: '20.106340408325195px',
-      top: '369.53px',
-      left: '1190.86px',
-      gap: '10.13px',
-      borderWidth: '1.01px',
-      borderRadius: '12.16px',
-      paddingTop: '4.05px',
-      paddingRight: '10.13px',
-      paddingBottom: '4.05px',
-      paddingLeft: '10.13px',
-      borderColor: 'rgba(255, 81, 81, 1)',
-      borderStyle: 'solid',
-      display: 'inline-flex',
-      alignItems: 'center',
-      fontFamily: 'Ubuntu Sans',
-      fontWeight: 600,
-      fontStyle: 'normal',
-      fontSize: '10.13px',
-      lineHeight: '100%',
-      letterSpacing: '0%',
-      verticalAlign: 'middle',
-      color: 'rgba(255, 81, 81, 1)',
-      backgroundColor: 'var(--BG-Danger-Color, rgba(255, 223, 223, 1))'
-    }}>Unassigned</span>;
+    return <span className="status-badge status-unassigned">Unassigned</span>;
   }
   if (claim.status === 'ILA Process') {
-    return <span className="third-row-status-badge" style={{
-      width: '75.26585388183594px',
-      height: '20.106340408325195px',
-      top: '369.53px',
-      left: '1190.86px',
-      gap: '10.13px',
-      borderWidth: '1.01px',
-      borderRadius: '12.16px',
-      paddingTop: '4.05px',
-      paddingBottom: '4.05px',
-      borderColor: 'var(--Warning-Color, rgba(255, 147, 14, 1))',
-      borderStyle: 'solid',
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontFamily: 'Ubuntu Sans',
-      fontWeight: 600,
-      fontStyle: 'normal',
-      fontSize: '10.13px',
-      lineHeight: '100%',
-      letterSpacing: '0%',
-      verticalAlign: 'middle',
-      color: 'rgba(255, 147, 14, 1)',
-      backgroundColor: 'var(--BG-Warning-Color, rgba(255, 237, 216, 1))'
-    }}>ILA Process</span>;
+    return <span className="status-badge status-ila">ILA Process</span>;
   }
   if (claim.status === 'Closed') {
-    return <span className="fourth-row-status-badge" style={{
-      width: '75.26585388183594px',
-      height: '20.106340408325195px',
-      top: '369.53px',
-      left: '1190.86px',
-      gap: '10.13px',
-      borderWidth: '1.01px',
-      borderRadius: '12.16px',
-      paddingTop: '4.05px',
-      paddingBottom: '4.05px',
-      borderColor: 'var(--Success-Color, rgba(10, 173, 70, 1))',
-      borderStyle: 'solid',
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontFamily: 'Ubuntu Sans',
-      fontWeight: 600,
-      fontStyle: 'normal',
-      fontSize: '10.13px',
-      lineHeight: '100%',
-      letterSpacing: '0%',
-      verticalAlign: 'middle',
-      color: 'var(--Success-Color, rgba(10, 173, 70, 1))',
-      backgroundColor: 'var(--BG-Success-Color, rgba(220, 252, 231, 1))'
-    }}>Appointment</span>;
+    return <span className="status-badge status-closed">Appointment</span>;
   }
   if (claim.status === 'Appointment') {
-    return <span className="fourth-row-status-badge" style={{
-      width: '75.26585388183594px',
-      height: '20.106340408325195px',
-      top: '369.53px',
-      left: '1190.86px',
-      gap: '10.13px',
-      borderWidth: '1.01px',
-      borderRadius: '12.16px',
-      paddingTop: '4.05px',
-      paddingBottom: '4.05px',
-      borderColor: 'var(--Success-Color, rgba(10, 173, 70, 1))',
-      borderStyle: 'solid',
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontFamily: 'Ubuntu Sans',
-      fontWeight: 600,
-      fontStyle: 'normal',
-      fontSize: '10.13px',
-      lineHeight: '100%',
-      letterSpacing: '0%',
-      verticalAlign: 'middle',
-      color: 'var(--Success-Color, rgba(10, 173, 70, 1))',
-      backgroundColor: 'var(--BG-Outline-success, rgba(240, 253, 244, 1))'
-    }}>Appointment</span>;
+    return <span className="status-badge status-appointment">Appointment</span>;
   }
   if (claim.status === 'Appointment (Urgent)') {
     return <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">Appointment (Urgent)</span>;
   }
   if (claim.status === 'Investigation Pending') {
-    return <span className="sixth-row-status-badge" style={{
-      width: '123.26585388183594px',
-      height: '20.106340408325195px',
-      top: '603.69px',
-      left: '1190.86px',
-      gap: '10.13px',
-      borderWidth: '1.01px',
-      borderRadius: '12.16px',
-      paddingTop: '4.05px',
-      paddingBottom: '4.05px',
-      borderColor: 'rgba(159, 10, 173, 1)',
-      borderStyle: 'solid',
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontFamily: 'Ubuntu Sans',
-      fontWeight: 600,
-      fontStyle: 'SemiBold',
-      fontSize: '10.13px',
-      lineHeight: '100%',
-      letterSpacing: '0%',
-      verticalAlign: 'middle',
-      color: 'rgba(159, 10, 173, 1)',
-      backgroundColor: 'rgba(253, 236, 255, 1)'
-    }}>Investigation Pending</span>;
+    return <span className="status-badge status-investigation">Investigation Pending</span>;
   }
   if (claim.status === 'Dispatched Pending') {
-    return <span className="seventh-row-status-badge" style={{
-      width: '114.26585388183594px',
-      height: '20.106340408325195px',
-      top: '648.29px',
-      left: '1190.86px',
-      gap: '10.13px',
-      borderWidth: '1.01px',
-      borderRadius: '12.16px',
-      paddingTop: '4.05px',
-      paddingBottom: '4.05px',
-      borderColor: 'rgba(41, 125, 251, 1)',
-      borderStyle: 'solid',
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontFamily: 'Ubuntu Sans',
-      fontWeight: 600,
-      fontStyle: 'SemiBold',
-      fontSize: '10.13px',
-      lineHeight: '100%',
-      letterSpacing: '0%',
-      verticalAlign: 'middle',
-      color: 'rgba(41, 125, 251, 1)',
-      backgroundColor: 'var(--BG-lignt-Blue, rgba(239, 244, 251, 1))'
-    }}>Dispatched Pending</span>;
+    return <span className="status-badge status-dispatched">Dispatched Pending</span>;
   }
-           if (claim.status === 'Fee Pending') {
-      return <span className="eighth-row-status-badge" style={{
-        width: '78.26585388183594px',
-        height: '20.106340408325195px',
-        top: '693.91px',
-        left: '1190.86px',
-        gap: '10.13px',
-        borderWidth: '1.01px',
-        borderRadius: '12.16px',
-        paddingTop: '4.05px',
-        paddingBottom: '4.05px',
-        borderColor: 'rgba(97, 65, 225, 1)',
-        borderStyle: 'solid',
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontFamily: 'Ubuntu Sans',
-        fontWeight: 600,
-        fontStyle: 'SemiBold',
-        fontSize: '10.13px',
-        lineHeight: '100%',
-        letterSpacing: '0%',
-        verticalAlign: 'middle',
-        color: 'rgba(97, 65, 225, 1)',
-        backgroundColor: 'rgba(233, 228, 255, 1)'
-      }}>Fee Pending</span>;
+  if (claim.status === 'Fee Pending') {
+      return <span className="status-badge status-fee">Fee Pending</span>;
     }
-         if (claim.status === 'Invoice Pending') {
-       return <span className="ninth-row-status-badge" style={{
-         width: '94.26585388183594px',
-         height: '20.106340408325195px',
-         top: '738.51px',
-         left: '1190.86px',
-         gap: '10.13px',
-         borderWidth: '1.01px',
-         borderRadius: '12.16px',
-         paddingTop: '4.05px',
-         paddingBottom: '4.05px',
-         borderColor: 'var(--Text-Colot, rgba(58, 58, 58, 1))',
-         borderStyle: 'solid',
-         display: 'inline-flex',
-         alignItems: 'center',
-         justifyContent: 'center',
-         fontFamily: 'Ubuntu Sans',
-         fontWeight: 600,
-         fontStyle: 'SemiBold',
-         fontSize: '10.13px',
-         lineHeight: '100%',
-         letterSpacing: '0%',
-         verticalAlign: 'middle',
-         color: 'var(--Text-Colot, rgba(58, 58, 58, 1))',
-         backgroundColor: 'rgba(238, 238, 238, 1)'
-       }}>Invoice Pending</span>;
-     }
-                                                                                               if (claim.status === 'Closed Lost') {
-           return <span className="tenth-row-status-badge" style={{
-             width: '75.26585388183594px',
-             height: '20.106340408325195px',
-             top: '783.11px',
-             left: '1190.86px',
-             gap: '10.13px',
-             borderWidth: '1.01px',
-             borderRadius: '12.16px',
-             paddingTop: '4.05px',
-             paddingBottom: '4.05px',
-             borderColor: 'var(--danger-Color, rgba(255, 81, 81, 1))',
-             borderStyle: 'solid',
-             backgroundColor: 'var(--BG-Danger-Color, rgba(255, 223, 223, 1))',
-             display: 'inline-flex',
-             alignItems: 'center',
-             justifyContent: 'center',
-             textAlign: 'center',
-             fontFamily: 'Ubuntu Sans',
-             fontWeight: 600,
-             fontStyle: 'SemiBold',
-             fontSize: '10.13px',
-             lineHeight: '100%',
-             letterSpacing: '0%',
-             verticalAlign: 'middle',
-             color: 'var(--danger-Color, rgba(255, 81, 81, 1))'
-           }}>Closed Lost</span>;
-         }
+  if (claim.status === 'Invoice Pending') {
+    return <span className="status-badge status-invoice">Invoice Pending</span>;
+  }
+  if (claim.status === 'Closed Lost') {
+    return <span className="status-badge status-closed-lost">Closed Lost</span>;
+  }
   return <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">{claim.status}</span>;
 };
 
@@ -482,11 +239,7 @@ function DraggableHeader({ id, index, moveColumn, children }) {
   return (
     <th 
       ref={headerRef}
-      className={`px-4 py-3 text-left font-['Ubuntu_Sans'] font-semibold text-sm leading-[100%] align-middle text-slate-700 ${isDragging ? 'opacity-50 shadow-2xl transform rotate-1 scale-105' : 'hover:shadow-md'}`}
-      style={{ 
-        cursor: isDragging ? 'grabbing' : 'grab',
-        transition: isDragging ? 'none' : 'all 0.2s ease-in-out'
-      }}
+      className={`px-4 py-3 text-left font-['Ubuntu_Sans'] font-semibold text-sm leading-[100%] align-middle text-slate-700 draggable-header ${isDragging ? 'is-dragging opacity-50 shadow-2xl transform rotate-1 scale-105' : 'hover:shadow-md'}`}
     >
       {children}
     </th>
@@ -579,10 +332,7 @@ const ClaimList = () => {
         <div className="overflow-x-auto w-full scrollbar-hide">
           <table className="min-w-full text-sm">
                                                          <thead>
-                                <tr className="border-b border-slate-200" style={{
-                   background: 'rgba(255, 255, 255, 1)',
-                   border: '1.01px solid var(--border, rgba(221, 224, 230, 1))'
-                 }}>
+                                <tr className="border-b border-slate-200 table-header-row">
                    {columns.filter(col => col.enabled).map((column, index) => (
                      <DraggableHeader
                        key={column.id}
@@ -604,27 +354,13 @@ const ClaimList = () => {
               </thead>
                          <tbody>
                               {claims.map((claim, idx) => (
-                  <tr key={idx} className={`border-b border-slate-100 hover:bg-blue-50 transition-colors duration-200 ${getRowClass(claim)}`} style={{ 
-                    fontWeight: claim.status === 'ILA Process' ? 600 : 400,
-                    backgroundColor: claim.isHighlighted && claim.highlightType === 'orange' ? 'rgba(255, 245, 232, 1)' : 
-                                    claim.isHighlighted && claim.highlightType === 'red' ? 'rgba(255, 230, 230, 1)' : undefined,
-                    borderBottom: claim.isHighlighted && claim.highlightType === 'orange' ? '2px solid rgba(255, 147, 14, 1)' : 
-                                 claim.isHighlighted && claim.highlightType === 'red' ? '2px solid rgba(255, 81, 81, 1)' : undefined
-                  }}>
+                  <tr key={idx} className={`border-b border-slate-100 hover:bg-blue-50 transition-colors duration-200 ${getRowClass(claim)} ${claim.status === 'ILA Process' ? 'row-ila-bold' : ''} ${claim.isHighlighted && claim.highlightType === 'orange' ? 'row-highlight-orange' : ''} ${claim.isHighlighted && claim.highlightType === 'red' ? 'row-highlight-red' : ''}`}>
                     {columns.filter(col => col.enabled).map((column) => {
                       const renderCell = () => {
                         switch (column.key) {
                           case 'ageing':
                             return claim.isHighlighted ? (
-                              <span className={`flex items-center gap-1 ${claim.highlightType === 'orange' ? 'text-orange-600' : 'text-red-600'}`} style={{
-                                fontFamily: 'Ubuntu Sans',
-                                fontStyle: 'Regular',
-                                fontSize: '14.19px',
-                                lineHeight: '100%',
-                                letterSpacing: '0%',
-                                verticalAlign: 'middle',
-                                textAlign: 'left'
-                              }}>
+                              <span className={`flex items-center gap-1 cell-text ${claim.highlightType === 'orange' ? 'text-orange-600' : 'text-red-600'}`}>
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" fill="none" />
                                   <path d="M12 6v6l4 2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -636,16 +372,8 @@ const ClaimList = () => {
                             );
                           case 'grNo':
                             return (
-                              <button className="text-blue-600 hover:text-blue-800 cursor-pointer font-medium transition-colors duration-200 underline" 
-                              onClick={() => navigate(`/claim/${claim.grNo}/stage/surveyor/tab/single-pager`)} style={{
-                                fontFamily: 'Ubuntu Sans',
-                                fontStyle: 'Regular',
-                                fontSize: '14.19px',
-                                lineHeight: '100%',
-                                letterSpacing: '0%',
-                                verticalAlign: 'middle',
-                                textAlign: 'left'
-                              }}>
+                              <button className="text-blue-600 hover:text-blue-800 cursor-pointer font-medium transition-colors duration-200 underline cell-text" 
+                              onClick={() => navigate(`/claim/${claim.grNo}/stage/surveyor/tab/single-pager`)}>
                                 {claim.grNo}
                               </button>
                             );
@@ -653,15 +381,7 @@ const ClaimList = () => {
                             return getStatusCell(claim);
                           default:
                             return (
-                              <span style={{
-                                fontFamily: 'Ubuntu Sans',
-                                fontStyle: 'Regular',
-                                fontSize: '14.19px',
-                                lineHeight: '100%',
-                                letterSpacing: '0%',
-                                verticalAlign: 'middle',
-                                textAlign: 'left'
-                              }}>
+                              <span className="cell-text">
                                 {claim[column.key]}
                               </span>
                             );
@@ -669,7 +389,7 @@ const ClaimList = () => {
                       };
 
                       return (
-                        <td key={column.id} className={`px-4 py-3 text-left ${column.key === 'status' ? 'font-medium' : 'text-slate-900'}`}>
+                        <td key={column.id} className={`px-4 py-3 text-left ${column.key === 'status' ? 'font-medium' : 'text-slate-900'} table-cell`}>
                           {renderCell()}
                         </td>
                       );

@@ -1,0 +1,104 @@
+/* ILAForm Component Styles - Using Tailwind @layer directive */
+
+@reference "tailwindcss";
+
+@layer components {
+  /* Main Container */
+  .ila-form-main {
+    @apply bg-white rounded-xl shadow p-6 mb-8;
+  }
+
+  /* Header */
+  .ila-form-header {
+    @apply flex items-center justify-between mb-6;
+  }
+
+  .ila-form-title {
+    @apply text-lg font-semibold text-gray-800;
+  }
+
+  /* Section Container */
+  .ila-form-section {
+    @apply mb-6;
+  }
+
+  /* Section Header */
+  .ila-form-section-header {
+    @apply flex items-center justify-between p-4 bg-gray-50 rounded-lg cursor-pointer;
+  }
+
+  .ila-form-section-title {
+    @apply text-base font-semibold text-gray-700;
+  }
+
+  .ila-form-section-icon {
+    @apply w-5 h-5 text-gray-600 transition-transform;
+  }
+
+  .ila-form-section-icon.expanded {
+    @apply rotate-180;
+  }
+
+  /* Form Grid */
+  .ila-form-grid {
+    @apply mt-4 grid grid-cols-2 gap-4;
+  }
+
+  /* Form Field Container */
+  .ila-form-field {
+    /* No additional styles needed */
+  }
+
+  /* Labels */
+  .ila-form-label {
+    @apply block text-sm font-medium text-gray-700 mb-2 text-left;
+  }
+
+  .ila-form-required {
+    @apply text-red-500;
+  }
+
+  /* Input Fields */
+  .ila-form-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
+  }
+
+  /* Select Fields */
+  .ila-form-select {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
+  }
+
+  /* Date Input Container */
+  .ila-form-date-container {
+    @apply relative;
+  }
+
+  .ila-form-date-input {
+    @apply w-full px-3 py-2 pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
+  }
+
+  .ila-form-date-icon {
+    @apply absolute pointer-events-none;
+    top: 8px;
+    right: 12px;
+  }
+
+  .ila-form-date-svg {
+    @apply size-5;
+    color: #3B82F6;
+  }
+
+  /* Action Buttons Container */
+  .ila-form-actions {
+    @apply flex justify-end gap-3 pt-6 border-t border-gray-200;
+  }
+
+  /* Action Buttons */
+  .ila-form-btn-secondary {
+    @apply px-4 py-2 text-gray-600 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors;
+  }
+
+  .ila-form-btn-primary {
+    @apply px-4 py-2 text-white bg-green-600 rounded-lg hover:bg-green-700 transition-colors;
+  }
+}

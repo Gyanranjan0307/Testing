@@ -1,0 +1,139 @@
+/* ILA Component Styles - Using Tailwind @layer directive */
+
+@reference "tailwindcss";
+
+@layer components {
+  /* Main Container */
+  .ila-main {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200;
+  }
+
+  .ila-content {
+    @apply p-8;
+  }
+
+  /* Header */
+  .ila-header {
+    @apply flex items-center justify-between mb-4;
+  }
+
+  .ila-title {
+    @apply text-base font-medium text-gray-700;
+  }
+
+  /* Filters */
+  .ila-filters {
+    @apply flex items-center gap-2 mb-4;
+  }
+
+  .ila-select {
+    @apply border border-gray-300 rounded px-2 py-1 text-sm min-w-[120px] text-gray-500 h-8 mr-10;
+  }
+
+  .ila-search-container {
+    @apply flex items-center gap-2;
+  }
+
+  .ila-search-input-container {
+    @apply flex items-center border border-gray-300 rounded px-2 py-1 w-32 bg-white h-8;
+  }
+
+  .ila-search-input {
+    @apply w-full outline-none px-1 py-0.5 text-sm bg-white text-gray-500;
+  }
+
+  .ila-search-btn {
+    @apply ml-1 mr-10 border border-blue-700 text-blue-600 rounded px-2 py-1 text-sm font-semibold flex items-center bg-white h-8 hover:bg-blue-50 transition-colors;
+  }
+
+  .ila-clear-filters-btn {
+    @apply text-blue-600 hover:text-blue-800 text-sm font-medium px-3 py-1 border border-blue-600 rounded hover:bg-blue-50;
+  }
+
+  /* Template List Header */
+  .ila-list-header {
+    @apply flex items-center py-2 border-b border-gray-200 font-semibold text-gray-700 text-sm;
+  }
+
+  .ila-header-category {
+    @apply min-w-[200px] text-left;
+  }
+
+  .ila-header-business {
+    @apply min-w-[120px] text-left;
+  }
+
+  .ila-header-actions {
+    @apply w-[110px] flex-shrink-0 text-left ml-auto;
+  }
+
+  /* Template List */
+  .ila-list {
+    @apply divide-y divide-gray-200;
+  }
+
+  .ila-item {
+    @apply flex items-center py-3 hover:bg-gray-50 transition-colors;
+  }
+
+  .ila-item-content {
+    @apply flex-1 flex items-center;
+  }
+
+  .ila-item-category {
+    @apply min-w-[200px];
+  }
+
+  .ila-item-name {
+    @apply font-semibold text-sm text-gray-800 leading-tight;
+  }
+
+  .ila-item-updated {
+    @apply text-xs text-gray-500 mt-1;
+  }
+
+  .ila-item-business {
+    @apply min-w-[120px];
+  }
+
+  .ila-item-business-text {
+    @apply text-sm text-gray-700;
+  }
+
+  .ila-item-category-text {
+    @apply text-xs text-gray-500 mt-1;
+  }
+
+  .ila-item-type {
+    @apply min-w-[100px];
+  }
+
+  .ila-item-type-badge {
+    @apply text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full;
+  }
+
+  .ila-item-actions {
+    @apply w-[110px] flex-shrink-0 text-left ml-auto;
+  }
+
+  .ila-use-btn {
+    @apply border border-blue-600 text-blue-600 px-5 py-1.5 rounded font-semibold hover:bg-blue-50 transition text-sm;
+  }
+
+  /* Empty State */
+  .ila-empty-state {
+    @apply py-8 text-center;
+  }
+
+  .ila-empty-title {
+    @apply text-gray-500 text-lg mb-2;
+  }
+
+  .ila-empty-description {
+    @apply text-gray-400 text-sm mb-4;
+  }
+
+  .ila-empty-clear-btn {
+    @apply text-blue-600 hover:text-blue-800 text-sm font-medium px-4 py-2 border border-blue-600 rounded hover:bg-blue-50;
+  }
+}

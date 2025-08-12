@@ -1,0 +1,490 @@
+@reference "tailwindcss";
+
+/* ClaimDetailsPage Component Styles - Using Tailwind @layer directive */
+
+@reference "tailwindcss";
+
+@layer components {
+  /* Main Container */
+  .claim-details-main {
+    @apply w-full;
+  }
+
+  /* Primary Information Section */
+  .claim-details-primary-section {
+    @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8;
+  }
+
+  /* Claim Details Title */
+  .claim-details-title-container {
+    @apply flex items-center justify-between mb-6;
+  }
+
+  .claim-details-title {
+    @apply text-gray-900;
+    font-family: 'Ubuntu Sans';
+    font-weight: 700;
+    font-style: 'Bold';
+    font-size: 16px;
+    line-height: 30px;
+    letter-spacing: 0%;
+  }
+
+  .claim-details-last-updated {
+    @apply text-sm text-gray-500;
+  }
+
+  /* Main Content Layout */
+  .claim-details-content {
+    @apply flex items-center gap-4 w-full;
+  }
+
+  /* Section 1 - Avatar, Name, Status, GR No. */
+  .claim-details-section-1 {
+    @apply flex items-center justify-between px-4 py-3 rounded-lg h-12;
+  }
+
+  .claim-details-avatar-container {
+    @apply relative;
+  }
+
+  .claim-details-avatar {
+    @apply w-16 h-16 rounded-full object-cover;
+  }
+
+  .claim-details-status-indicator {
+    @apply absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-500 rounded-full border-2 border-white;
+  }
+
+  .claim-details-claimant-info {
+    @apply flex-1 ml-4;
+  }
+
+  .claim-details-claimant-name {
+    @apply font-bold text-gray-900 text-xs mb-1;
+  }
+
+  .claim-details-claimant-role {
+    @apply text-gray-500 text-xs mb-1;
+  }
+
+  .claim-details-claimant-status {
+    @apply text-red-600 font-semibold text-xs;
+  }
+
+  .claim-details-divider {
+    @apply w-px h-12 bg-gray-300 mx-4;
+  }
+
+  .claim-details-gr-container {
+    @apply text-right;
+  }
+
+  .claim-details-gr-label {
+    @apply text-gray-500 text-xs;
+  }
+
+  .claim-details-gr-number {
+    @apply text-blue-600 font-medium text-xs;
+  }
+
+  /* Section 2 - Claim Amount and Details */
+  .claim-details-section-2 {
+    @apply flex items-center px-4 py-3 rounded-lg h-12 relative;
+  }
+
+  .claim-details-details-label {
+    @apply absolute left-0 top-0 bottom-0 bg-white border border-blue-600 flex items-center justify-center;
+    width: 23px;
+    height: 48px;
+    border-radius: 4px;
+    border-width: 1px;
+  }
+
+  .claim-details-details-text {
+    @apply text-blue-600 transform -rotate-90 whitespace-nowrap;
+    font-family: 'Ubuntu Sans';
+    font-weight: 600;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .claim-details-claim-info {
+    @apply flex flex-col justify-center items-start ml-5 flex-1;
+  }
+
+  .claim-details-claim-amount {
+    @apply font-bold text-gray-900 text-base mb-1;
+  }
+
+  .claim-details-claim-type {
+    @apply text-gray-700 text-xs mb-0.5;
+  }
+
+  .claim-details-claim-location {
+    @apply text-gray-700 text-xs;
+  }
+
+  /* Section 3 - Insurer Information */
+  .claim-details-section-3 {
+    @apply flex items-center justify-between px-4 py-3 rounded-lg h-12 relative;
+  }
+
+  .claim-details-insurer-label {
+    @apply absolute left-0 top-0 bottom-0 bg-white border border-blue-600 flex items-center justify-center;
+    width: 23px;
+    height: 48px;
+    border-radius: 4px;
+    border-width: 1px;
+  }
+
+  .claim-details-insurer-text {
+    @apply text-blue-600 transform -rotate-90 whitespace-nowrap;
+    font-family: 'Ubuntu Sans';
+    font-weight: 600;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .claim-details-insurer-info {
+    @apply flex flex-col justify-center ml-5 flex-1;
+  }
+
+  .claim-details-insurer-name {
+    @apply font-bold text-gray-900 text-xs mb-1;
+  }
+
+  .claim-details-insurer-company {
+    @apply text-gray-700 text-xs mb-1;
+  }
+
+  .claim-details-insurer-type {
+    @apply text-blue-600 font-medium text-xs;
+  }
+
+  /* Surveyor Stage */
+  .surveyor-stage-container {
+    @apply bg-white rounded-xl shadow p-8 mb-6 w-full;
+  }
+
+  .surveyor-assignment-container {
+    @apply space-y-8 -mr-8;
+  }
+
+  .surveyor-assignment-header {
+    @apply mb-6;
+  }
+
+  .surveyor-assignment-title {
+    @apply text-gray-700 text-left;
+    font-family: 'Ubuntu Sans';
+    font-weight: 600;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 30px;
+    letter-spacing: 0%;
+  }
+
+  /* Filters */
+  .surveyor-assignment-filters {
+    @apply flex items-center gap-3 mb-6;
+  }
+
+  .surveyor-zone-select-container {
+    @apply relative;
+    width: 163px;
+    height: 40px;
+  }
+
+  .surveyor-zone-select {
+    @apply rounded px-3 py-2 w-full h-full appearance-none;
+    border-radius: 6px;
+    border: 1px solid rgba(203, 203, 203, 1);
+    color: rgba(82, 82, 82, 1);
+    font-family: 'Ubuntu Sans';
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    padding-right: 30px;
+  }
+
+  .surveyor-city-select-container {
+    @apply relative;
+    width: 147px;
+    height: 40px;
+  }
+
+  .surveyor-city-select {
+    @apply rounded px-3 py-2 w-full h-full appearance-none;
+    border-radius: 6px;
+    border: 1px solid rgba(203, 203, 203, 1);
+    color: rgba(82, 82, 82, 1);
+    font-family: 'Ubuntu Sans';
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    padding-right: 30px;
+  }
+
+  .surveyor-date-container {
+    @apply relative;
+    width: 122px;
+    height: 40px;
+  }
+
+  .surveyor-date-input {
+    @apply rounded px-3 py-2 w-full h-full appearance-none;
+    width: 122px;
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid rgba(203, 203, 203, 1);
+    color: rgba(82, 82, 82, 1);
+    font-family: 'Ubuntu Sans';
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    padding-right: 30px;
+  }
+
+  .surveyor-time-container {
+    @apply relative;
+    width: 120px;
+    height: 40px;
+  }
+
+  .surveyor-time-input {
+    @apply rounded px-3 py-2 w-full h-full appearance-none;
+    width: 120px;
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid rgba(203, 203, 203, 1);
+    color: rgba(82, 82, 82, 1);
+    font-family: 'Ubuntu Sans';
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    padding-right: 30px;
+  }
+
+  .surveyor-search-container {
+    @apply flex items-center gap-2;
+  }
+
+  .surveyor-search-input {
+    @apply rounded px-3 py-2 w-full h-full appearance-none;
+    width: 192px;
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid rgba(203, 203, 203, 1);
+    color: rgba(82, 82, 82, 1);
+    font-family: 'Ubuntu Sans';
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+  }
+
+  .surveyor-search-btn {
+    @apply flex items-center justify-center bg-white border border-blue-700;
+    width: 37px;
+    height: 37px;
+    border-radius: 6px;
+  }
+
+  .surveyor-clear-filters-btn {
+    @apply text-blue-600 hover:text-blue-800 text-sm font-medium px-3 py-2 border border-blue-600 rounded hover:bg-blue-50;
+  }
+
+  /* Surveyor List */
+  .surveyor-list-container {
+    @apply divide-y divide-gray-200 bg-white rounded-lg border border-gray-200;
+  }
+
+  .surveyor-list-item {
+    @apply flex items-center py-2 px-2 hover:bg-gray-50;
+  }
+
+  .surveyor-avatar {
+    @apply w-12 h-12 rounded-full object-cover border-2 border-white shadow mr-4;
+  }
+
+  .surveyor-details {
+    @apply flex-1 flex items-center gap-44;
+  }
+
+  .surveyor-name-role {
+    @apply flex flex-col min-w-[140px] items-start;
+  }
+
+  .surveyor-name {
+    @apply font-semibold text-sm text-gray-800;
+    font-family: 'Ubuntu Sans';
+    font-weight: 600;
+    font-style: 'SemiBold';
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+  }
+
+  .surveyor-role {
+    @apply text-xs text-gray-500;
+  }
+
+  .surveyor-distance-location {
+    @apply min-w-[180px] flex flex-col items-start;
+  }
+
+  .surveyor-distance-text {
+    color: var(--Primary-Color, rgba(0, 89, 223, 1));
+    font-family: 'Ubuntu Sans';
+    font-weight: 600;
+    font-style: 'SemiBold';
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+  }
+
+  .surveyor-location-text {
+    @apply text-xs text-gray-500;
+  }
+
+  .surveyor-assign-btn {
+    @apply border border-blue-600 text-blue-600 px-6 py-2 rounded font-semibold hover:bg-blue-50 transition text-sm mr-12;
+  }
+
+  /* Empty State */
+  .surveyor-empty-state {
+    @apply py-8 text-center;
+  }
+
+  .surveyor-empty-title {
+    @apply text-gray-500 text-lg mb-2;
+  }
+
+  .surveyor-empty-description {
+    @apply text-gray-400 text-sm mb-4;
+  }
+
+  .surveyor-empty-clear-btn {
+    @apply text-blue-600 hover:text-blue-800 text-sm font-medium px-4 py-2 border border-blue-600 rounded hover:bg-blue-50;
+  }
+
+  /* Submit Button */
+  .surveyor-submit-container {
+    @apply flex justify-center pt-8;
+  }
+
+  .surveyor-submit-btn {
+    @apply bg-blue-600 text-white px-10 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors text-base;
+  }
+
+  /* Selected Surveyor Card */
+  .selected-surveyor-card {
+    @apply space-y-6;
+  }
+
+  .selected-surveyor-container {
+    @apply bg-gray-50 rounded-lg p-6 border border-gray-200;
+  }
+
+  .selected-surveyor-header {
+    @apply flex items-center justify-between mb-4;
+  }
+
+  .selected-surveyor-title {
+    @apply text-lg font-semibold text-gray-800;
+  }
+
+  .selected-surveyor-change-btn {
+    @apply text-blue-600 hover:text-blue-800 text-sm font-medium;
+  }
+
+  .selected-surveyor-content {
+    @apply flex items-center gap-4;
+  }
+
+  .selected-surveyor-avatar {
+    @apply w-16 h-16 rounded-full object-cover;
+  }
+
+  .selected-surveyor-info {
+    @apply flex-1;
+  }
+
+  .selected-surveyor-name {
+    @apply font-semibold text-lg mb-2;
+  }
+
+  .selected-surveyor-details {
+    @apply space-y-1 text-sm text-gray-600;
+  }
+
+  .selected-surveyor-detail-item {
+    @apply flex items-center gap-2;
+  }
+
+  .selected-surveyor-fee-container {
+    @apply text-right;
+  }
+
+  .selected-surveyor-fee-label {
+    @apply text-sm text-gray-500;
+  }
+
+  .selected-surveyor-fee-amount {
+    @apply font-semibold text-lg;
+  }
+
+  .selected-surveyor-submit-container {
+    @apply flex justify-center;
+  }
+
+  .selected-surveyor-submit-btn {
+    @apply bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors;
+  }
+
+  /* Tab Styles (Hidden but kept for reference) */
+  .claim-details-tab-container-fixed {
+    @apply flex border border-blue-600 rounded-lg overflow-hidden;
+  }
+
+  .claim-details-single-pager-tab-btn {
+    @apply font-semibold text-sm transition-colors px-3 py-2;
+  }
+
+  .claim-details-activity-timeline-tab-btn {
+    @apply font-semibold text-sm transition-colors px-3 py-2;
+  }
+
+  .claim-details-single-pager-tab-label {
+    @apply block;
+  }
+
+  .claim-details-activity-timeline-tab-label {
+    @apply block;
+  }
+}

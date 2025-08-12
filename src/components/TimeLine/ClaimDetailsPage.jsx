@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { BsCalendar, BsFileEarmarkText, BsClipboardCheck, BsClipboardData, BsPencil, BsFileEarmark, BsFileEarmarkSpreadsheet, BsBox, BsBank, BsGear, BsPlus, BsEye, BsTelephone, BsEnvelope, BsGeoAlt, BsCamera, BsCameraVideo, BsSticky, BsArrowsExpand, BsX, BsChevronDown, BsCalendarDate } from 'react-icons/bs'
 import { FiSearch } from 'react-icons/fi'
 import { useNavigate, useParams } from 'react-router-dom'
+import './ClaimDetailsPage.css'
 import AssignSurveyorPage from './AssignSurveyorPage'
 import ILAForm from './ILAForm'
 import ILATemplateSelection from './ILA'
@@ -301,7 +302,7 @@ const ClaimDetailsPage = () => {
   const currentSteps = getStepsForStage(currentStage);
 
   return (
-    <div className="w-full">
+    <div className="claim-details-main">
 
       {/* Breadcrumb Navigation */}
       {/* <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-4">
@@ -322,70 +323,68 @@ const ClaimDetailsPage = () => {
       </div> */}
 
       {/* Primary Information Section */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
+      <div className="claim-details-primary-section">
         {/* Claim Details Title */}
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-gray-900" style={{ fontFamily: 'Ubuntu Sans', fontWeight: 700, fontStyle: 'Bold', fontSize: '16px', lineHeight: '30px', letterSpacing: '0%' }}>Claim Details</h2>
-          <div className="text-sm text-gray-500">Last updated: 56 mins ago</div>
+        <div className="claim-details-title-container">
+          <h2 className="claim-details-title">Claim Details</h2>
+          <div className="claim-details-last-updated">Last updated: 56 mins ago</div>
         </div>
         
         {/* Main Content - Single Horizontal Layout */}
-        <div className="flex items-center gap-4 w-full">
+        <div className="claim-details-content">
           {/* Section 1 - Avatar, Name, Status, GR No. */}
-          <div className="flex items-center justify-between px-4 py-3 rounded-lg h-12">
+          <div className="claim-details-section-1">
             {/* Left side - Avatar */}
-            <div className="relative">
-              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Claimant" className="w-16 h-16 rounded-full object-cover" />
-              <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+            <div className="claim-details-avatar-container">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Claimant" className="claim-details-avatar" />
+              <div className="claim-details-status-indicator"></div>
             </div>
             
             {/* Middle section - Claimant Information */}
-            <div className="flex-1 ml-4">
-              <div className="font-bold text-gray-900 text-xs mb-1">Dipak Krishna Maloo</div>
-              <div className="text-gray-500 text-xs mb-1">Back Office</div>
-              <div className="text-red-600 font-semibold text-xs">Unassigned</div>
+            <div className="claim-details-claimant-info">
+              <div className="claim-details-claimant-name">Dipak Krishna Maloo</div>
+              <div className="claim-details-claimant-role">Back Office</div>
+              <div className="claim-details-claimant-status">Unassigned</div>
             </div>
             
             {/* Vertical Divider */}
-            <div className="w-px h-12 bg-gray-300 mx-4"></div>
+            <div className="claim-details-divider"></div>
             
             {/* Right side - GR No. */}
-            <div className="text-right">
-              <div className="text-gray-500 text-xs">GR No.</div>
-              <div className="text-blue-600 font-medium text-xs">{id || 'IN11-1514-1545-0000'}</div>
+            <div className="claim-details-gr-container">
+              <div className="claim-details-gr-label">GR No.</div>
+              <div className="claim-details-gr-number">{id || 'IN11-1514-1545-0000'}</div>
             </div>
           </div>
 
           {/* Section 2 - Claim Amount and Details */}
-          <div className="flex items-center px-4 py-3 rounded-lg h-12 relative">
+          <div className="claim-details-section-2">
             {/* Details Label */}
-            <div className="absolute left-0 top-0 bottom-0 bg-white border border-blue-600 flex items-center justify-center" style={{ width: '23px', height: '48px', borderRadius: '4px', borderWidth: '1px' }}>
-              <span className="text-blue-600 transform -rotate-90 whitespace-nowrap" style={{ fontFamily: 'Ubuntu Sans', fontWeight: 600, fontStyle: 'normal', fontSize: '12px', lineHeight: '100%', letterSpacing: '0%', textAlign: 'center', verticalAlign: 'middle' }}>Details</span>
+            <div className="claim-details-details-label">
+              <span className="claim-details-details-text">Details</span>
             </div>
             {/* Claim Information */}
-            <div className="flex flex-col justify-center items-start ml-5 flex-1">
-              <div className="font-bold text-gray-900 text-base mb-1">₹ 250,000</div>
-              <div className="text-gray-700 text-xs mb-0.5">Collision - Damage</div>
-              <div className="text-gray-700 text-xs mb-0.5">Electronic Parts-Variable Capacitors</div>
-              <div className="text-gray-700 text-xs">Durgapur, West Bengal</div>
+            <div className="claim-details-claim-info">
+              <div className="claim-details-claim-amount">₹ 250,000</div>
+              <div className="claim-details-claim-type">Collision - Damage</div>
+              <div className="claim-details-claim-type">Electronic Parts-Variable Capacitors</div>
+              <div className="claim-details-claim-location">Durgapur, West Bengal</div>
             </div>
           </div>
 
           {/* Section 3 - Insurer Information and Action Buttons */}
-          <div className="flex items-center justify-between px-4 py-3 rounded-lg h-12 relative">
+          <div className="claim-details-section-3">
             {/* Insurer Label */}
-            <div className="absolute left-0 top-0 bottom-0 bg-white border border-blue-600 flex items-center justify-center" style={{ width: '23px', height: '48px', borderRadius: '4px', borderWidth: '1px' }}>
-              <span className="text-blue-600 transform -rotate-90 whitespace-nowrap" style={{ fontFamily: 'Ubuntu Sans', fontWeight: 600, fontStyle: 'normal', fontSize: '12px', lineHeight: '100%', letterSpacing: '0%', textAlign: 'center', verticalAlign: 'middle' }}>Insurer</span>
+            <div className="claim-details-insurer-label">
+              <span className="claim-details-insurer-text">Insurer</span>
             </div>
             
             {/* Left Component - Insurer Information */}
-            <div className="flex flex-col justify-center ml-5 flex-1">
-              <div className="font-bold text-gray-900 text-xs mb-1">Reliance General Insurance Co Ltd</div>
-              <div className="text-gray-700 text-xs mb-1">Jupiter International Ltd</div>
-              <div className="text-blue-600 font-medium text-xs">Marine Cargo</div>
+            <div className="claim-details-insurer-info">
+              <div className="claim-details-insurer-name">Reliance General Insurance Co Ltd</div>
+              <div className="claim-details-insurer-company">Jupiter International Ltd</div>
+              <div className="claim-details-insurer-type">Marine Cargo</div>
             </div>
-
-            
           </div>
         </div>
       </div>
@@ -429,21 +428,20 @@ const ClaimDetailsPage = () => {
 
       {/* Surveyor Stage */}
       {currentStage === 'surveyor' && (
-        <div className="bg-white rounded-xl shadow p-8 mb-6 w-full">
+        <div className="surveyor-stage-container">
           {!selectedSurveyor ? (
             /* Integrated Surveyor Assignment Content - Properly aligned like image 2 */
-            <div className="surveyor-assignment-container space-y-8 -mr-8">
+            <div className="surveyor-assignment-container">
               {/* Header */}
-              <div className="surveyor-assignment-header mb-6">
-                <h2 className="surveyor-assignment-title text-gray-700 text-left" style={{ fontFamily: 'Ubuntu Sans', fontWeight: 600, fontStyle: 'normal', fontSize: '18px', lineHeight: '30px', letterSpacing: '0%' }}>Assign a New Surveyor</h2>
+              <div className="surveyor-assignment-header">
+                <h2 className="surveyor-assignment-title">Assign a New Surveyor</h2>
               </div>
               
               {/* Filters */}
-              <div className="surveyor-assignment-filters flex items-center gap-3 mb-6">
-                <div className="surveyor-zone-select-container relative" style={{ width: '163px', height: '40px' }}>
+              <div className="surveyor-assignment-filters">
+                <div className="surveyor-zone-select-container">
                   <select 
-                    className="surveyor-zone-select rounded px-3 py-2 w-full h-full appearance-none" 
-                    style={{ borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle', paddingRight: '30px' }}
+                    className="surveyor-zone-select" 
                     value={selectedZone}
                     onChange={(e) => setSelectedZone(e.target.value)}
                   >
@@ -460,10 +458,9 @@ const ClaimDetailsPage = () => {
                     </svg>
                   </div>
                 </div>
-                <div className="surveyor-city-select-container relative" style={{ width: '147px', height: '40px' }}>
+                <div className="surveyor-city-select-container">
                   <select 
-                    className="surveyor-city-select rounded px-3 py-2 w-full h-full appearance-none" 
-                    style={{ borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle', paddingRight: '30px' }}
+                    className="surveyor-city-select" 
                     value={selectedCity}
                     onChange={(e) => setSelectedCity(e.target.value)}
                   >
@@ -481,11 +478,10 @@ const ClaimDetailsPage = () => {
                     </svg>
                   </div>
                 </div>
-                <div className="surveyor-date-container relative" style={{ width: '122px', height: '40px' }}>
+                <div className="surveyor-date-container">
                   <input 
                     type="date" 
-                    className="surveyor-date-input rounded px-3 py-2 w-full h-full appearance-none" 
-                    style={{ width: '122px', height: '40px', borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle', paddingRight: '30px' }} 
+                    className="surveyor-date-input" 
                     value={selectedDate}
                     onChange={(e) => setSelectedDate(e.target.value)}
                     readOnly
@@ -496,11 +492,10 @@ const ClaimDetailsPage = () => {
                     </svg>
                   </div>
                 </div>
-                <div className="surveyor-time-container relative" style={{ width: '120px', height: '40px' }}>
+                <div className="surveyor-time-container">
                   <input 
                     type="time" 
-                    className="surveyor-time-input rounded px-3 py-2 w-full h-full appearance-none" 
-                    style={{ width: '120px', height: '40px', borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle', paddingRight: '30px' }} 
+                    className="surveyor-time-input" 
                     value={selectedTime}
                     readOnly
                     onChange={(e) => setSelectedTime(e.target.value)}
@@ -511,18 +506,16 @@ const ClaimDetailsPage = () => {
                     </svg>
                   </div>
                 </div>
-                <div className="surveyor-search-container flex items-center gap-2">
+                <div className="surveyor-search-container">
                   <input 
                     type="text" 
-                    className="surveyor-search-input rounded px-3 py-2 w-full h-full appearance-none" 
-                    style={{ width: '192px', height: '40px', borderRadius: '6px', border: '1px solid rgba(203, 203, 203, 1)', color: 'rgba(82, 82, 82, 1)', fontFamily: 'Ubuntu Sans', fontWeight: 400, fontStyle: 'normal', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', verticalAlign: 'middle' }} 
+                    className="surveyor-search-input" 
                     placeholder="Search surveyors..." 
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
                   <button 
-                    className="surveyor-search-btn flex items-center justify-center bg-white border border-blue-700" 
-                    style={{ width: '37px', height: '37px', borderRadius: '6px' }}
+                    className="surveyor-search-btn" 
                     onClick={() => setSearchTerm('')}
                   >
                     <FiSearch className="text-blue-700" style={{ width: '20px', height: '20px', top: '10px', left: '16px', opacity: 1 }} />
@@ -532,7 +525,7 @@ const ClaimDetailsPage = () => {
                 {(selectedZone || selectedCity || searchTerm) && (
                   <button 
                     onClick={clearFilters}
-                    className="text-blue-600 hover:text-blue-800 text-sm font-medium px-3 py-2 border border-blue-600 rounded hover:bg-blue-50"
+                    className="surveyor-clear-filters-btn"
                   >
                     Clear Filters
                   </button>
@@ -540,36 +533,19 @@ const ClaimDetailsPage = () => {
               </div>
               
               {/* Surveyor List */}
-              <div className="surveyor-list-container divide-y divide-gray-200 bg-white rounded-lg border border-gray-200">
+              <div className="surveyor-list-container">
                 {filteredSurveyors.length > 0 ? (
                   filteredSurveyors.map((s, idx) => (
-                    <div key={s.id} className="surveyor-list-item flex items-center py-2 px-2 hover:bg-gray-50">
-                      <img src={s.avatar} alt={s.name} className="surveyor-avatar w-12 h-12 rounded-full object-cover border-2 border-white shadow mr-4" />
-                      <div className="surveyor-details flex-1 flex items-center gap-44">
-                        <div className="surveyor-name-role flex flex-col min-w-[140px] items-start">
-                          <span className="surveyor-name font-semibold text-sm text-gray-800" style={{
-                            fontFamily: 'Ubuntu Sans',
-                            fontWeight: 600,
-                            fontStyle: 'SemiBold',
-                            fontSize: '16px',
-                            lineHeight: '100%',
-                            letterSpacing: '0%',
-                            verticalAlign: 'middle'
-                          }}>{s.name}</span>
-                          <span className="surveyor-role text-xs text-gray-500">{s.role}</span>
+                    <div key={s.id} className="surveyor-list-item">
+                      <img src={s.avatar} alt={s.name} className="surveyor-avatar" />
+                      <div className="surveyor-details">
+                        <div className="surveyor-name-role">
+                          <span className="surveyor-name">{s.name}</span>
+                          <span className="surveyor-role">{s.role}</span>
                         </div>
-                        <div className="surveyor-distance-location min-w-[180px] flex flex-col items-start">
-                          <span className="surveyor-distance-text" style={{
-                            color: 'var(--Primary-Color, rgba(0, 89, 223, 1))',
-                            fontFamily: 'Ubuntu Sans',
-                            fontWeight: 600,
-                            fontStyle: 'SemiBold',
-                            fontSize: '16px',
-                            lineHeight: '100%',
-                            letterSpacing: '0%',
-                            verticalAlign: 'middle'
-                          }}>{s.distance}</span>
-                          <span className="surveyor-location-text text-xs text-gray-500">{s.location}</span>
+                        <div className="surveyor-distance-location">
+                          <span className="surveyor-distance-text">{s.distance}</span>
+                          <span className="surveyor-location-text">{s.location}</span>
                         </div>
                         {/* <div className="surveyor-fee min-w-[80px] flex flex-col items-start">
                           <span className="surveyor-fee-text text-sm text-gray-600">Fee</span>
@@ -577,7 +553,7 @@ const ClaimDetailsPage = () => {
                         </div> */}
                       </div>
                       <button 
-                        className="surveyor-assign-btn border border-blue-600 text-blue-600 px-6 py-2 rounded font-semibold hover:bg-blue-50 transition text-sm mr-12"
+                        className="surveyor-assign-btn"
                         onClick={() => handleAssignSurveyor(s)}
                       >
                         Assign
@@ -585,9 +561,9 @@ const ClaimDetailsPage = () => {
                     </div>
                   ))
                 ) : (
-                  <div className="py-8 text-center">
-                    <div className="text-gray-500 text-lg mb-2">No surveyors found</div>
-                    <div className="text-gray-400 text-sm mb-4">
+                  <div className="surveyor-empty-state">
+                    <div className="surveyor-empty-title">No surveyors found</div>
+                    <div className="surveyor-empty-description">
                       {selectedZone || selectedCity || searchTerm 
                         ? "Try adjusting your filters or search terms"
                         : "No surveyors are currently available"
@@ -596,7 +572,7 @@ const ClaimDetailsPage = () => {
                     {(selectedZone || selectedCity || searchTerm) && (
                       <button 
                         onClick={clearFilters}
-                        className="text-blue-600 hover:text-blue-800 text-sm font-medium px-4 py-2 border border-blue-600 rounded hover:bg-blue-50"
+                        className="surveyor-empty-clear-btn"
                       >
                         Clear All Filters
                       </button>
@@ -606,9 +582,9 @@ const ClaimDetailsPage = () => {
               </div>
               
               {/* Next Stage Button */}
-              <div className="surveyor-submit-container flex justify-center pt-8">
+              <div className="surveyor-submit-container">
                 <button 
-                  className="surveyor-submit-btn bg-blue-600 text-white px-10 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors text-base"
+                  className="surveyor-submit-btn"
                   onClick={() => handleSubmit('surveyor')}
                 >
                   Next Stage
@@ -617,47 +593,47 @@ const ClaimDetailsPage = () => {
             </div>
           ) : (
             /* Show Selected Surveyor Card */
-            <div className="space-y-6">
-              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-lg font-semibold text-gray-800">Selected Surveyor</h3>
+            <div className="selected-surveyor-card">
+              <div className="selected-surveyor-container">
+                <div className="selected-surveyor-header">
+                  <h3 className="selected-surveyor-title">Selected Surveyor</h3>
                   <button 
-                    className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+                    className="selected-surveyor-change-btn"
                     onClick={() => setSelectedSurveyor(null)}
                   >
                     Change Surveyor
                   </button>
                 </div>
-                <div className="flex items-center gap-4">
-                  <img src={selectedSurveyor.avatar} alt={selectedSurveyor.name} className="w-16 h-16 rounded-full object-cover" />
-                  <div className="flex-1">
-                    <div className="font-semibold text-lg mb-2">{selectedSurveyor.name}</div>
-                    <div className="space-y-1 text-sm text-gray-600">
-                      <div className="flex items-center gap-2">
+                <div className="selected-surveyor-content">
+                  <img src={selectedSurveyor.avatar} alt={selectedSurveyor.name} className="selected-surveyor-avatar" />
+                  <div className="selected-surveyor-info">
+                    <div className="selected-surveyor-name">{selectedSurveyor.name}</div>
+                    <div className="selected-surveyor-details">
+                      <div className="selected-surveyor-detail-item">
                         <BsTelephone size={14} />
                         <span>{selectedSurveyor.phone}</span>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="selected-surveyor-detail-item">
                         <BsEnvelope size={14} />
                         <span>{selectedSurveyor.email}</span>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="selected-surveyor-detail-item">
                         <BsGeoAlt size={14} />
                         <span>{selectedSurveyor.location}</span>
                       </div>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <div className="text-sm text-gray-500">Fee</div>
-                    <div className="font-semibold text-lg">{selectedSurveyor.fee}</div>
+                  <div className="selected-surveyor-fee-container">
+                    <div className="selected-surveyor-fee-label">Fee</div>
+                    <div className="selected-surveyor-fee-amount">{selectedSurveyor.fee}</div>
                   </div>
                 </div>
               </div>
               
               {/* Next Stage Button */}
-              <div className="flex justify-center">
+              <div className="selected-surveyor-submit-container">
                 <button 
-                  className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+                  className="selected-surveyor-submit-btn"
                   onClick={() => handleSubmit('surveyor')}
                 >
                   Next Stage
