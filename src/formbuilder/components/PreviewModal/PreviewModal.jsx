@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { MdKeyboardArrowDown,MdOutlineKeyboardArrowUp  } from "react-icons/md";
+
 const PreviewModal = ({
   isOpen,
   onClose,
@@ -8,7 +10,16 @@ const PreviewModal = ({
 }) => {
   if (!isOpen) return null;
 
-  // Group components into rows while maintaining their exact positions
+  // Local open/close state for sections inside preview
+  const [openSections, setOpenSections] = useState({});
+  const isSectionOpen = (section) =>
+    openSections[section.id] ?? (section.props?.isOpen ?? true);
+  const toggleSection = (section) =>
+    setOpenSections((prev) => ({
+      ...prev,
+      [section.id]: !(prev[section.id] ?? (section.props?.isOpen ?? true)),
+    }));
+
   const rows = {};
   components.forEach((component) => {
     const row = component.row || 0;
@@ -18,7 +29,6 @@ const PreviewModal = ({
     rows[row].push(component);
   });
 
-  // Sort rows and sort components within each row by columnIndex
   const sortedRows = Object.keys(rows)
     .sort((a, b) => parseInt(a) - parseInt(b))
     .map((rowKey) => {
@@ -49,7 +59,7 @@ const PreviewModal = ({
     switch (type) {
       case "input":
       case "email":
-      case "password":
+      case "phone":
       case "number":
         return (
           <input
@@ -164,7 +174,6 @@ const PreviewModal = ({
 
         return (
           <div className="flex items-center  gap-4">
-            {/* Field Label */}
             <span
               className={`text-sm font-medium ${
                 props.disabled ? "text-gray-400" : "text-gray-700"
@@ -174,7 +183,6 @@ const PreviewModal = ({
               {props.required && <span className="text-red-500 ml-1">*</span>}
             </span>
 
-            {/* Toggle */}
             <label className="relative inline-flex items-center cursor-pointer">
               <input
                 type="checkbox"
@@ -188,14 +196,12 @@ const PreviewModal = ({
                 required={props.required}
               />
 
-              {/* Track with labels */}
               <div
                 className={`w-20 h-8 rounded-full relative transition-colors duration-200
                     ${isChecked ? "bg-blue-600" : "bg-gray-300"}
                     ${props.disabled ? "opacity-50 cursor-not-allowed" : ""}
                   `}
               >
-                {/* ON Label (visible when checked) */}
                 <span
                   className={`absolute left-2 top-1/2 transform -translate-y-1/2 text-xs font-semibold
                       ${isChecked ? "text-white" : "text-transparent"}
@@ -204,7 +210,6 @@ const PreviewModal = ({
                   {onLabel}
                 </span>
 
-                {/* OFF Label (visible when not checked) */}
                 <span
                   className={`absolute right-2 top-1/2 transform -translate-y-1/2 text-xs font-semibold
                       ${isChecked ? "text-transparent" : "text-gray-700"}
@@ -214,7 +219,6 @@ const PreviewModal = ({
                 </span>
               </div>
 
-              {/* Thumb */}
               <div
                 className={`absolute top-1 w-6 h-6 bg-white rounded-full transition-transform duration-200
                     ${isChecked ? "translate-x-14" : "translate-x-1"}
@@ -308,7 +312,7 @@ const PreviewModal = ({
                 if (file && file.type.startsWith("image/")) {
                   const reader = new FileReader();
                   reader.onload = () => {
-                    props.imageUrl = reader.result; // update for preview
+                    props.imageUrl = reader.result;
                     const previewImg = document.getElementById(
                       `preview-img-${component.id}`
                     );
@@ -411,6 +415,92 @@ const PreviewModal = ({
       default:
         return null;
     }
+  };
+
+  const nonLabelTypes = new Set([
+    "checkbox",
+    "radio",
+    "button",
+    "header",
+    "label",
+    "divider",
+    "file",
+    "file-multiple",
+  ]);
+
+  const renderComponentBlock = (component) => {
+    return (
+      <div className={`${component.type === "button" ? "flex items-end" : ""}`}>
+        {!nonLabelTypes.has(component.type) && (
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            {component.props.label}
+            {component.props.required && (
+              <span className="text-red-500 ml-1">*</span>
+            )}
+          </label>
+        )}
+
+        {component.props.description && (
+          <p className="text-xs text-gray-500 mb-1">
+            {component.props.description}
+          </p>
+        )}
+
+        {renderField(component)}
+
+        {component.props.helperText && (
+          <p className="mt-1 text-xs text-gray-500">
+            {component.props.helperText}
+          </p>
+        )}
+      </div>
+    );
+  };
+
+  const renderSection = (section) => {
+    const childRows = (section.children || []).reduce((acc, child) => {
+      const r = child.row ?? 0;
+      if (!acc[r]) acc[r] = [];
+      acc[r].push({ ...child, row: r, columnIndex: child.columnIndex ?? 0 });
+      return acc;
+    }, {});
+
+    const sortedChildRows = Object.keys(childRows)
+      .map((k) => parseInt(k))
+      .sort((a, b) => a - b)
+      .map((r) => childRows[r].sort((a, b) => a.columnIndex - b.columnIndex));
+
+    const open = isSectionOpen(section);
+
+    return (
+      <div className=" rounded-md bg-blue-50">
+        <button
+          type="button"
+          className="w-full flex justify-between items-center p-3 bg-blue-50 cursor-pointer rounded-md"
+          onClick={() => toggleSection(section)}
+        >
+          <span className="font-bold">{section.props?.label || "Untitled Section"}</span>
+          <span>{open ? <MdOutlineKeyboardArrowUp /> : <MdKeyboardArrowDown/>}</span>
+        </button>
+        {open && (
+          <div className="p-3 space-y-3 bg-white">
+            {sortedChildRows.length === 0 ? (
+              <div className="h-20 flex items-center justify-center border-2 border-dashed border-gray-300 rounded-lg">
+                <p className="text-gray-500">No fields</p>
+              </div>
+            ) : (
+              sortedChildRows.map((rowChildren, idx) => (
+                <div key={idx} className={`grid ${getGridColsClass(rowChildren.length)} gap-4`}>
+                  {rowChildren.map((child) => (
+                    <div key={child.id}>{renderComponentBlock(child)}</div>
+                  ))}
+                </div>
+              ))
+            )}
+          </div>
+        )}
+      </div>
+    );
   };
 
   return (
@@ -526,43 +616,10 @@ const PreviewModal = ({
                   )} gap-4 mb-4 w-full ${wasPrevTable ? "mt-6" : ""}`}
                 >
                   {rowComponents.map((component) => (
-                    <div
-                      key={component.id}
-                      className={`${
-                        component.type === "button" ? "flex items-end" : ""
-                      }`}
-                    >
-                      {![
-                        "checkbox",
-                        "radio",
-                        "button",
-                        "header",
-                        "label",
-                        "divider",
-                        "file",
-                        "file-multiple",
-                      ].includes(component.type) && (
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                          {component.props.label}
-                          {component.props.required && (
-                            <span className="text-red-500 ml-1">*</span>
-                          )}
-                        </label>
-                      )}
-
-                      {component.props.description && (
-                        <p className="text-xs text-gray-500 mb-1">
-                          {component.props.description}
-                        </p>
-                      )}
-
-                      {renderField(component)}
-
-                      {component.props.helperText && (
-                        <p className="mt-1 text-xs text-gray-500">
-                          {component.props.helperText}
-                        </p>
-                      )}
+                    <div key={component.id}>
+                      {component.type === "section"
+                        ? renderSection(component)
+                        : renderComponentBlock(component)}
                     </div>
                   ))}
                 </div>
@@ -579,15 +636,10 @@ const PreviewModal = ({
           >
             Close
           </button>
-          {/* <button
-            type="submit"
-            className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            Submit
-          </button> */}
         </div>
       </div>
     </div>
+    </>
   );
 };
 

@@ -1,11 +1,12 @@
 import React from 'react';
+import { COUNTRIES } from '../../../utils/countries';
 
 const DefaultProperties = ({ component, onUpdate }) => {
   // Components that can have validation
   const validatableComponents = [
-    "input", "email", "password", "number", "textarea",
+    "input", "email", "phone", "number", "textarea",
     "checkbox", "radio", "select", "date", "image", "file", "file-multiple",
-    "toggle"
+    "toggle", "section"
   ];
 
   return (
@@ -26,7 +27,7 @@ const DefaultProperties = ({ component, onUpdate }) => {
       )}
 
       {/* Input Fields Properties */}
-      {["input", "email", "password", "number", "textarea"].includes(component.type) && (
+      {["input", "email", "phone", "number", "textarea"].includes(component.type) && (
         <div>
           <label className="block text-sm font-medium text-gray-700">
             Placeholder
@@ -38,6 +39,40 @@ const DefaultProperties = ({ component, onUpdate }) => {
             className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
+      )}
+
+      {/* Phone specific properties */}
+      {component.type === "phone" && (
+        <>
+          <div className="flex items-center">
+            <input
+              type="checkbox"
+              id="showFlag"
+              checked={component.props.showFlag || false}
+              onChange={(e) => onUpdate("showFlag", e.target.checked)}
+              className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+            />
+            <label htmlFor="showFlag" className="ml-2 block text-sm text-gray-700">
+              Show Country Flag
+            </label>
+          </div>
+          {component.props.showFlag && (
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Country</label>
+              <select
+                value={component.props.countryCode || 'IN'}
+                onChange={(e) => onUpdate("countryCode", e.target.value)}
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                {COUNTRIES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.flag} {c.name} ({c.dialCode})
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+        </>
       )}
 
       {/* Number Field Properties */}
@@ -120,20 +155,12 @@ const DefaultProperties = ({ component, onUpdate }) => {
           )}
         </>
       )}
+      
+
       {/* Toggle Field Properties */}
       {component.type === "toggle" && (
         <div className="space-y-4">
-          {/* Label input */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700">Label Text</label>
-            <input
-              type="text"
-              value={component.props.label || ''}
-              onChange={(e) => onUpdate("label", e.target.value)}
-              className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
-
+          
           {/* ON/OFF labels */}
           <div className="grid grid-cols-2 gap-4">
             <div>

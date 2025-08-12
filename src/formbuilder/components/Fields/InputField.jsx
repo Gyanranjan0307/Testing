@@ -1,4 +1,5 @@
 import React from 'react';
+import { COUNTRIES, getCountryByCode } from '../../utils/countries';
 
 const InputField = ({
   label,
@@ -14,6 +15,8 @@ const InputField = ({
   errorMessage,
   size = "default",
   variant = "outline",
+  showFlag,
+  countryCode,
 }) => {
   const [error, setError] = React.useState("");
   const [touched, setTouched] = React.useState(false);
@@ -59,10 +62,23 @@ const InputField = ({
         return errorMessage || `Value must be at most ${max}`;
       }
     }
+    if (type === "tel") {
+      const onlyDigits = (val || '').replace(/\D/g, '');
+      if (min !== undefined && onlyDigits.length < min) {
+        return errorMessage || `Phone must be at least ${min} digits`;
+      }
+      if (max !== undefined && onlyDigits.length > max) {
+        return errorMessage || `Phone must be at most ${max} digits`;
+      }
+    }
     return "";
   };
 
   const handleChange = (val) => {
+    if (type === 'tel') {
+      // Allow only digits, spaces, +, -, and parentheses
+      val = val.replace(/[^\d\s+\-()]/g, '');
+    }
     const validationError = validate(val);
     setError(validationError);
     onChange(val);
@@ -72,6 +88,39 @@ const InputField = ({
     setTouched(true);
     setError(validate(value));
   };
+
+  if (type === 'tel') {
+    const country = getCountryByCode(countryCode || 'IN') || COUNTRIES[0];
+    return (
+      <div className="space-y-2">
+        <label className={`block font-medium text-gray-700 ${size === "small" ? "text-sm" : size === "large" ? "text-lg" : "text-left"}`}>
+          {label} {required && <span className="text-red-500">*</span>}
+        </label>
+        <div className="flex items-stretch gap-2">
+          {showFlag && (
+            <div className="flex items-center gap-2 px-3 py-2 border border-gray-300 rounded-md bg-gray-50">
+              <span>{country.flag}</span>
+              <span className="text-gray-700 text-sm">{country.dialCode}</span>
+            </div>
+          )}
+          <input
+            type="tel"
+            value={value || ''}
+            onChange={(e) => handleChange(e.target.value)}
+            onBlur={handleBlur}
+            placeholder={placeholder || `Enter ${phoneMin || ''}-${phoneMax || ''} digit number`}
+            required={required}
+            className={`${inputClasses}`}
+          />
+        </div>
+        {touched && error && (
+          <p className={`text-red-600 ${size === "small" ? "text-sm" : size === "large" ? "text-left" : "text-left"}`}>
+            {error}
+          </p>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-2">

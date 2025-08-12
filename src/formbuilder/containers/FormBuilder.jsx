@@ -24,10 +24,14 @@ import useFormLoader from "../hooks/useFormLoader";
 import useDragDrop from "../hooks/useDragDrop";
 import { getDefaultProps } from "../utils/getDefaultProps";
 import { transformBackendComponents } from "../utils/transformBackendComponents";
+import SectionField from "../components/Fields/Sectionfield";
 const FormBuilder = () => {
   const { formId: urlFormId } = useParams();
   const location = useLocation();
-
+  const [selectedSectionChildId, setSelectedSectionChildId] = useState(null);
+  const navigate = useNavigate();
+  const [selectedComponentId, setSelectedComponentId] = useState(null);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const {
     formId,
     setFormId,
@@ -49,11 +53,15 @@ const FormBuilder = () => {
     handleDragLeave,
     handleDragEnd,
     handleDrop,
-  } = useDragDrop({ components, setComponents, getDefaultProps });
-
-  const navigate = useNavigate();
-  const [selectedComponentId, setSelectedComponentId] = useState(null);
-  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+    isInsideSection
+  } = useDragDrop({ 
+    components, 
+    setComponents,
+    getDefaultProps,
+    selectedComponentId
+  });
+  
+ 
 
   const moveComponent = (id, direction) => {
     const index = components.findIndex((c) => c.id === id);
@@ -75,6 +83,18 @@ const FormBuilder = () => {
   const removeComponent = (id) => {
     const componentToRemove = components.find((c) => c.id === id);
     if (!componentToRemove) return;
+
+    // If it's a section, remove all its children first
+    if (componentToRemove.type === "section") {
+      // Remove the section and all its children
+      const updatedComponents = components.filter((c) => c.id !== id);
+      setComponents(updatedComponents);
+      if (selectedComponentId === id) {
+        setSelectedComponentId(null);
+        setSelectedSectionChildId(null);
+      }
+      return;
+    }
 
     const componentsInRow = components.filter(
       (c) => c.row === componentToRemove.row
@@ -111,6 +131,45 @@ const FormBuilder = () => {
     );
   };
 
+  const updateSectionChild = (sectionId, childId, props) => {
+    setComponents(prev => 
+      prev.map(comp => 
+        comp.id === sectionId
+          ? {
+              ...comp,
+              children: comp.children.map(child => 
+                child.id === childId ? { ...child, props: { ...child.props, ...props } } : child
+              )
+            }
+          : comp
+      )
+    );
+  };
+
+  const addFieldToSection = (sectionId, fieldType) => {
+    const section = components.find(c => c.id === sectionId);
+    if (!section) return;
+
+    const newField = {
+      id: Date.now() + Math.random(),
+      type: fieldType,
+      props: getDefaultProps(fieldType),
+      row: (section.children || []).length,
+      columnIndex: 0
+    };
+
+    setComponents(prev => 
+      prev.map(comp => 
+        comp.id === sectionId
+          ? {
+              ...comp,
+              children: [...(comp.children || []), newField]
+            }
+          : comp
+      )
+    );
+  };
+
   const renderComponent = (component) => {
     const commonProps = {
       id: component.id,
@@ -122,7 +181,7 @@ const FormBuilder = () => {
     switch (component.type) {
       case "input":
       case "email":
-      case "password":
+      case "phone":
       case "number":
         return <InputField {...commonProps} />;
       case "textarea":
@@ -149,7 +208,133 @@ const FormBuilder = () => {
         return <DateField {...commonProps} />;
       case "label":
         return <LabelField {...component.props} />;
+        case "section":
+  return (
+    <SectionField
+      key={component.id}
+      id={component.id}
+      label={component.props.label}
+      isOpen={component.props.isOpen ?? true}
+      childrenFields={component.children || []}
+      isSelected={selectedComponentId === component.id}
+      selectedChildId={selectedSectionChildId}
+      onClick={() => {
+        setSelectedComponentId(component.id);
+        setSelectedSectionChildId(null);
+      }}
+      onToggle={(id) => {
+        setComponents(prev =>
+          prev.map(c =>
+            c.id === id 
+              ? { ...c, props: { ...c.props, isOpen: !c.props.isOpen } } 
+              : c
+          )
+        );
+      }}
+      onRemoveChild={(childId) => {
+        setComponents(prev => 
+          prev.map(comp => 
+            comp.id === component.id
+              ? { 
+                  ...comp, 
+                  children: comp.children.filter(child => child.id !== childId) 
+                }
+              : comp
+          )
+        );
+        if (selectedSectionChildId === childId) {
+          setSelectedSectionChildId(null);
+        }
+      }}
+      onSelectChild={(childId) => {
+        setSelectedSectionChildId(childId);
+        setSelectedComponentId(component.id);
+      }}
+      onUpdateSectionChild={(sectionId, updates) => {
+        setComponents(prev => 
+          prev.map(comp => 
+            comp.id === sectionId
+              ? { ...comp, ...updates }
+              : comp
+          )
+        );
+      }}
+      renderComponent={renderComponent}
+      // Pass all form builder functionality
+      onDragStart={handleDragStart}
+      onDragOver={handleDragOver}
+      onDrop={handleDrop}
+      onDragLeave={handleDragLeave}
+      onDragEnd={handleDragEnd}
+      dropIndicator={dropIndicator}
+      onMoveComponent={(id, direction) => {
+        if (!component.children) return;
+        
+        const childIndex = component.children.findIndex(c => c.id === id);
+        if (
+          (direction === "up" && childIndex === 0) ||
+          (direction === "down" && childIndex === component.children.length - 1)
+        ) return;
 
+        const newIndex = direction === "up" ? childIndex - 1 : childIndex + 1;
+        
+        setComponents(prev =>
+          prev.map(c =>
+            c.id === component.id
+              ? {
+                  ...c,
+                  children: (() => {
+                    const newChildren = [...c.children];
+                    [newChildren[childIndex], newChildren[newIndex]] = [
+                      newChildren[newIndex],
+                      newChildren[childIndex],
+                    ];
+                    return newChildren;
+                  })(),
+                }
+              : c
+          )
+        );
+      }}
+      onCopyRow={(rowIndex) => {
+        const rowFields = component.children?.filter(f => f.row === rowIndex) || [];
+        setCopiedRow(rowFields);
+      }}
+      onPasteRow={(targetRowIndex) => {
+        if (!copiedRow) return;
+
+        const newFields = copiedRow.map(field => ({
+          ...field,
+          id: Date.now() + Math.random(),
+          row: targetRowIndex + 1,
+        }));
+
+        // Update row numbers for fields below the insertion point
+        const updatedChildren = (component.children || []).map(child => {
+          if (child.row > targetRowIndex) {
+            return { ...child, row: child.row + 1 };
+          }
+          return child;
+        });
+
+        setComponents(prev =>
+          prev.map(c =>
+            c.id === component.id
+              ? {
+                  ...c,
+                  children: [
+                    ...updatedChildren,
+                    ...newFields,
+                  ].sort((a, b) => a.row - b.row || a.columnIndex - b.columnIndex),
+                }
+              : c
+          )
+        );
+      }}
+      canPasteRow={!!copiedRow}
+    />
+  );
+ 
       default:
         return null;
     }
@@ -338,6 +523,7 @@ const FormBuilder = () => {
       </div>
     );
   }
+  const selectedComponent = components.find(c => c.id === selectedComponentId);
 
   return (
     <div>
@@ -351,17 +537,17 @@ const FormBuilder = () => {
         />
       </div>
 
-      <div className="flex flex-col w-full h-screen ">
+      <div className="flex flex-col w-full h-[calc(100vh-240px)] ">
         <div className="flex flex-1 gap-2 overflow-hidden w-full">
           <ComponentLibrary onDragStart={handleDragStart} />
 
-          <div className="flex bg-white flex-1 w-full flex-col min-w-0 ">
-            <div className="p-3  bg-white">
+          <div className="flex bg-white flex-1 w-full flex-col min-w-0  rounded-xl">
+            <div className=" p-3  bg-white mt-1 rounded-xl">
               <input
                 type="text"
                 value={formName}
                 onChange={(e) => setFormName(e.target.value)}
-                className="w-full text-xl text-gray-500 font-bold bg-transparent border-2 border-white rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-gray-300"
+                className="w-full text-xl text-gray-500 font-bold bg-transparent border-2 border-white rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500 hover:border-gray-300"
                 placeholder="Enter form name..."
               />
             </div>
@@ -373,7 +559,7 @@ const FormBuilder = () => {
                 onClose={() => setShowTableView(false)}
               />
             )}
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto pl-6 ">
               <FormCanvas
                 formName={formName}
                 onFormNameChange={setFormName}
@@ -398,12 +584,23 @@ const FormBuilder = () => {
           </div>
 
           <div className="w-65 bg-white rounded-xl flex flex-col h-full overflow-y-auto">
-            <PropertyPanel
-              selectedComponent={components.find(
-                (c) => c.id === selectedComponentId
-              )}
-              onUpdateComponent={updateComponent}
-            />
+          {selectedComponent && selectedComponent.type === "section" && selectedSectionChildId ? (
+  // Show properties for the selected child field
+  <PropertyPanel
+    selectedComponent={
+      selectedComponent.children.find(c => c.id === selectedSectionChildId)
+    }
+    onUpdateComponent={(id, props) => {
+      updateSectionChild(selectedComponent.id, id, props);
+    }}
+  />
+) : (
+  // Show properties for the section itself
+  <PropertyPanel
+    selectedComponent={selectedComponent}
+    onUpdateComponent={updateComponent}
+  />
+)}
           </div>
         </div>
 
