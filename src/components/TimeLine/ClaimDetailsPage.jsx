@@ -21,6 +21,10 @@ import Reconcilation from '../../assets/Reconcilation.svg'
 import Closed from '../../assets/Closed.svg'
 import JIRComponent from './JIRComponent';
 import Timeline from './Timeline';
+import BuildIcon from '../../assets/build.svg';
+import PhoneIcon from '../../assets/phone.svg';
+import EmailIcon from '../../assets/em.svg';
+import LocationIcon from '../../assets/loc.svg';
 
 const steps = [
   { icon: <img src={Assignment} alt="Assignment" style={{ width: '20px', height: '20px' }} />, label: 'Assignment', status: 'completed' },
@@ -38,16 +42,79 @@ const steps = [
   { icon: <img src={Closed} alt="Closed" style={{ width: '20px', height: '20px' }} />, label: 'Closed', status: 'pending' },
 ]
 
+const VerticalLabel = ({ text, width, height }) => (
+  <div style={{
+    writingMode: 'vertical-rl',
+    textOrientation: 'mixed',
+    padding: width || height ? 0 : '6px 8px',
+    border: '1px solid #0d6efd',
+    borderRadius: '4px',
+    color: '#0d6efd',
+    fontWeight: '600',
+    fontSize: '12px',
+    width: width ? `${width}px` : undefined,
+    height: height ? `${height}px` : '80px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    opacity: 1,
+    userSelect: 'none',
+    cursor: 'pointer',
+    margin: '0 8px',
+  }}>
+    <span style={{ display: 'inline-block', transform: 'rotate(180deg)' }}>{text}</span>
+  </div>
+);
+
+const ContactItem = ({ icon, children }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '12px', color: '#555' }}>
+    <span role="img" aria-label="icon">{icon}</span>
+    {children}
+  </div>
+);
+
+const InfoCell = ({ label, value, children }) => {
+  // Define the labels that need special styling
+  const specialLabels = [
+    'GR Owner', 'GR No.', 'Closing Date', 'Insured', 'Branch', 
+    'Policy Type', 'COL', 'Insurer Office', 'Policy Department', 
+    'Broker Claim No.', 'Insurer Claim No.', 'Pipeline', 'Broker Office', 
+    'Stage', 'NOL', 'Amount'
+  ];
+  
+  const isSpecialLabel = specialLabels.includes(label);
+  
+  return (
+    <div style={{ marginBottom: 12, maxWidth: '220px' }}>
+      <div style={{ 
+        fontSize: isSpecialLabel ? '13px' : '12px', 
+        color: '#888', 
+        marginBottom: 6, 
+        fontWeight: isSpecialLabel ? '700' : '600',
+        fontFamily: isSpecialLabel ? 'Ubuntu Sans' : 'inherit',
+        fontStyle: isSpecialLabel ? 'normal' : 'inherit',
+        lineHeight: isSpecialLabel ? '100%' : 'inherit',
+        letterSpacing: isSpecialLabel ? '0%' : 'inherit',
+        verticalAlign: isSpecialLabel ? 'middle' : 'inherit'
+      }}>{label}</div>
+      {typeof value === 'string' ? (
+        <div style={{ fontSize: 14 }}>{value}</div>
+      ) : value}
+      {children}
+    </div>
+  );
+};
+
 const ClaimDetailsPage = () => {
   const navigate = useNavigate();
-  // const location = useLocation();
-  const { id, stage, tab } = useParams(); // Get the claim ID, stage, and tab from the URL
+  const { id, stage, tab } = useParams();
   
   // Initialize state from URL parameters or defaults
   const [activeTab, setActiveTab] = useState(tab || 'single-pager');
   const [currentStage, setCurrentStage] = useState(stage || 'surveyor');
   const [showAssignSurveyor, setShowAssignSurveyor] = useState(false);
   const [selectedSurveyor, setSelectedSurveyor] = useState(null);
+  const [isCollapsed, setIsCollapsed] = useState(false);
   
   // Surveyor filtering state
   const [selectedZone, setSelectedZone] = useState('');
@@ -245,22 +312,6 @@ const ClaimDetailsPage = () => {
     }
   };
 
-  // Function to expand all ILA sections
-  // const handleExpandAll = () => {
-  //   setIlaSections({
-  //     snapShort: true,
-  //     consignment: true
-  //   });
-  // };
-
-  // Function to collapse all ILA sections
-  // const handleCollapseAll = () => {
-  //   setIlaSections({
-  //     snapShort: false,
-  //     consignment: false
-  //   });
-  // };
-
   // Function to get steps based on current stage
   const getStepsForStage = (stage) => {
     if (stage === 'appointment') {
@@ -303,90 +354,218 @@ const ClaimDetailsPage = () => {
 
   return (
     <div className="claim-details-main">
-
-      {/* Breadcrumb Navigation */}
-      {/* <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-4">
-        <div className="flex items-center gap-2 text-sm">
-          <button 
-            onClick={navigateBack}
-            className="text-blue-600 hover:text-blue-800 font-medium"
-          >
-            Claims
+      {/* New Claim Details Layout */}
+      <div className="bg-white rounded-xl shadow p-6 mb-8" style={{ position: 'relative', paddingTop: 56, paddingBottom: isCollapsed ? 0 : undefined, height: isCollapsed ? '148px' : undefined, minHeight: isCollapsed ? undefined : '600px' }}>
+        <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '6px', backgroundColor: '#EF4444', borderTopLeftRadius: '8px', borderBottomLeftRadius: '8px' }} />
+        <div style={{ position: 'absolute', top: 8, left: 16, fontFamily: 'Ubuntu Sans', fontWeight: 700, fontSize: 16, lineHeight: '30px', letterSpacing: 0, color: '#3A3A3A' }}>Claim Details</div>
+        <div style={{ position: 'absolute', left: 16, right: 16, top: 40, height: '1px', backgroundColor: '#E5E7EB', zIndex: 2 }} />
+        
+        {/* Top Section */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 24, borderBottom: isCollapsed ? 'none' : '1px solid #ccc', paddingBottom: isCollapsed ? 0 : 12, marginBottom: isCollapsed ? 0 : 16 }}>
+          
+          {/* Profile */}
+          <div style={{ display: 'flex',background: "red", alignItems: 'center', flex: '1 1 30%' }}>
+            <img src="https://i.pravatar.cc/50?img=5" alt="Profile" style={{ borderRadius: '50%', marginRight: 12 }} />
+            <div>
+              <div style={{ fontFamily: 'Ubuntu Sans', fontWeight: 600, fontSize: 14, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle' }}>Dipakbhai Krishna Madhasiya</div>
+              <div style={{ fontFamily: 'Ubuntu Sans', fontWeight: 500, fontSize: 12, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle', color: 'rgba(115, 115, 115, 1)' }}>Back Office</div>
+              <div style={{ fontWeight: 'bold', fontSize: 12, color: '#c82333' }}>Unassigned</div>
+            </div>
+          </div>
+          
+          {/* GR No */}
+          <div style={{ flex: '1 1 15%', background: "orange", borderLeft: '1px solid #ccc', paddingLeft: 16, marginLeft: 16, borderRight: '1px solid #ccc', paddingRight: 0, marginRight: 0 }}>
+            <div style={{ fontWeight: '600', fontSize: 12, marginBottom: 6 }}>GR No.</div>
+            <a href="#!" style={{ color: '#0d6efd', textDecoration: 'underline', fontWeight: '600' }}>IN11-1514-1545-0000</a>
+          </div>
+          
+          {/* Details vertical label */}
+          <VerticalLabel text="Details" width={23} height={74} />
+          
+          {/* Claim info */}
+          <div style={{ flex: '2 1 30%', padding: '0 16px', borderRight: '1px solid #ccc' }}>
+            <div style={{ fontWeight: '700', fontSize: 16 }}>₹ 250,000</div>
+            <div style={{ fontWeight: '700', fontSize: 14, marginBottom: 6 }}>Collision - Damage</div>
+            <div style={{ fontSize: 12, color: '#555' }}>Electronic Parts-Variable Capacitors & Others</div>
+            <div style={{ fontSize: 12, color: '#555' }}>Durgapur, West Bengal</div>
+          </div>
+          
+          {/* Insurer vertical label */}
+          <VerticalLabel text="Insurer" width={23} height={74} />
+          
+          {/* Insurer info */}
+          <div style={{ flex: '1 1 30%' }}>
+            <div style={{ fontWeight: '600', fontSize: 14 }}>Reliance General Insurance Co Ltd</div>
+            <div style={{ fontSize: 12, color: '#666', marginBottom: 6 }}>Jupiter International Ltd</div>
+            <a href="#!" style={{ color: '#0d6efd', textDecoration: 'underline', fontSize: 12 }}>Marin Cargo</a>
+          </div>
+          
+          {/* Edit and collapse buttons */}
+          <div style={{ position: 'absolute', top: 8, right: 16, position: 'absolute', zIndex: 3, width: 105, height: 28 }}>
+            <button style={{ 
+              background: 'white', 
+              border: '1px solid #3B82F6', 
+              borderRadius: '4px',
+              cursor: 'pointer', 
+              fontSize: 14,
+              padding: '0 8px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              color: '#3B82F6',
+              fontWeight: '500',
+              width: '69px',
+              height: '28px',
+              position: 'absolute',
+              left: 0,
+              top: 0
+            }} title="Edit">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M18.5 2.50023C18.8978 2.1025 19.4374 1.87891 20 1.87891C20.5626 1.87891 21.1022 2.1025 21.5 2.50023C21.8978 2.89795 22.1214 3.43757 22.1214 4.00023C22.1214 4.56288 21.8978 5.1025 21.5 5.50023L12 15.0002L8 16.0002L9 12.0002L18.5 2.50023Z" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              Edit
+            </button>
+            <button style={{ 
+              background: 'white', 
+              border: '1px solid #3B82F6', 
+              borderRadius: '4px',
+              cursor: 'pointer', 
+              fontSize: 16,
+              padding: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#3B82F6',
+              width: '28px',
+              height: '28px',
+              position: 'absolute',
+              left: 77,
+              top: 0
+            }} title="Collapse" onClick={() => setIsCollapsed(prev => !prev)}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                {isCollapsed ? (
+                  <path d="M18 15L12 9L6 15" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                ) : (
+                  <path d="M6 9L12 15L18 9" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                )}
+              </svg>
           </button>
-          <span className="text-gray-400">/</span>
-          <span className="text-gray-600 font-medium">{id}</span>
-          <span className="text-gray-400">/</span>
-          <span className="text-gray-600 font-medium capitalize">{currentStage.replace('-', ' ')}</span>
-          <span className="text-gray-400">/</span>
-          <span className="text-gray-600 font-medium capitalize">{activeTab.replace('-', ' ')}</span>
         </div>
-      </div> */}
-
-      {/* Primary Information Section */}
-      <div className="claim-details-primary-section">
-        {/* Claim Details Title */}
-        <div className="claim-details-title-container">
-          <h2 className="claim-details-title">Claim Details</h2>
-          <div className="claim-details-last-updated">Last updated: 56 mins ago</div>
+          
         </div>
         
-        {/* Main Content - Single Horizontal Layout */}
-        <div className="claim-details-content">
-          {/* Section 1 - Avatar, Name, Status, GR No. */}
-          <div className="claim-details-section-1">
-            {/* Left side - Avatar */}
-            <div className="claim-details-avatar-container">
-              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Claimant" className="claim-details-avatar" />
-              <div className="claim-details-status-indicator"></div>
+        {!isCollapsed && (
+        /* Company and Insured Details */
+        <div style={{ display: 'flex', gap: 24, marginBottom: 32 }}>
+          
+          {/* Company details */}
+          <div style={{ flex: 1, borderRight: '1px solid #ccc', paddingRight: 24 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
+              <span style={{ fontFamily: 'Ubuntu Sans', fontWeight: 700, fontSize: 16, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle' }}>Company Details</span>
+              {/* <button style={{ cursor: 'pointer', background: 'none', border: 'none', fontSize: 16, color: '#0d6efd' }} title="Edit">✎</button> */}
             </div>
-            
-            {/* Middle section - Claimant Information */}
-            <div className="claim-details-claimant-info">
-              <div className="claim-details-claimant-name">Dipak Krishna Maloo</div>
-              <div className="claim-details-claimant-role">Back Office</div>
-              <div className="claim-details-claimant-status">Unassigned</div>
+            <div style={{ display: 'flex', gap: 12 }}>
+              <img src="https://i.pravatar.cc/40?img=7" alt="Company" style={{ 
+                width: '36px', 
+                height: '36px', 
+                borderRadius: '50%',
+                opacity: 1,
+                border: '1px solid #ccc'
+              }} />
+              <div>
+                <div style={{ fontFamily: 'Ubuntu Sans', fontWeight: 700, fontSize: 14, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle' }}>Nirmal Kumar Sukla</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '14px', color: '#555', fontFamily: 'Ubuntu Sans', fontWeight: 500, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle', marginTop: 4 }}>
+                  <img src={BuildIcon} alt="Building" style={{ width: '16px', height: '16px' }} />
+                  MB Son, Mumbai Central Branch
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '14px', color: '#555', fontFamily: 'Ubuntu Sans', fontWeight: 500, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle', marginTop: 4 }}>
+                  <img src={PhoneIcon} alt="Phone" style={{ width: '16px', height: '16px' }} />
+                  95625 56562
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '14px', color: '#555', fontFamily: 'Ubuntu Sans', fontWeight: 500, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle', marginTop: 4 }}>
+                  <img src={EmailIcon} alt="Email" style={{ width: '16px', height: '16px' }} />
+                  nirmalsskla@example.com
+                </div>
             </div>
-            
-            {/* Vertical Divider */}
-            <div className="claim-details-divider"></div>
-            
-            {/* Right side - GR No. */}
-            <div className="claim-details-gr-container">
-              <div className="claim-details-gr-label">GR No.</div>
-              <div className="claim-details-gr-number">{id || 'IN11-1514-1545-0000'}</div>
-            </div>
-          </div>
-
-          {/* Section 2 - Claim Amount and Details */}
-          <div className="claim-details-section-2">
-            {/* Details Label */}
-            <div className="claim-details-details-label">
-              <span className="claim-details-details-text">Details</span>
-            </div>
-            {/* Claim Information */}
-            <div className="claim-details-claim-info">
-              <div className="claim-details-claim-amount">₹ 250,000</div>
-              <div className="claim-details-claim-type">Collision - Damage</div>
-              <div className="claim-details-claim-type">Electronic Parts-Variable Capacitors</div>
-              <div className="claim-details-claim-location">Durgapur, West Bengal</div>
             </div>
           </div>
 
-          {/* Section 3 - Insurer Information and Action Buttons */}
-          <div className="claim-details-section-3">
-            {/* Insurer Label */}
-            <div className="claim-details-insurer-label">
-              <span className="claim-details-insurer-text">Insurer</span>
+          {/* Insured details */}
+          <div style={{ flex: 1, paddingLeft: 24 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
+              <span style={{ fontFamily: 'Ubuntu Sans', fontWeight: 700, fontSize: 16, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle' }}>Insured Details</span>
+              {/* <button style={{ cursor: 'pointer', background: 'none', border: 'none', fontSize: 16, color: '#0d6efd' }} title="Edit">✎</button> */}
             </div>
+            <div style={{ display: 'flex', gap: 12 }}>
+              <img src="https://i.pravatar.cc/40?img=8" alt="Insured" style={{ 
+                width: '36px', 
+                height: '36px', 
+                borderRadius: '50%',
+                opacity: 1,
+                border: '1px solid #ccc'
+              }} />
+              <div>
+                <div style={{ fontFamily: 'Ubuntu Sans', fontWeight: 700, fontSize: 14, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle' }}>Kamlesh Sahoo</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '14px', color: '#555', fontFamily: 'Ubuntu Sans', fontWeight: 500, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle', marginTop: 4 }}>
+                  <img src={PhoneIcon} alt="Phone" style={{ width: '16px', height: '16px' }} />
+                  52656 02366
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '14px', color: '#555', fontFamily: 'Ubuntu Sans', fontWeight: 500, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle', marginTop: 4 }}>
+                  <img src={EmailIcon} alt="Email" style={{ width: '16px', height: '16px' }} />
+                  kam2656@example.com
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '14px', color: '#555', fontFamily: 'Ubuntu Sans', fontWeight: 500, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle', marginTop: 4 }}>
+                  <img src={LocationIcon} alt="Location" style={{ width: '16px', height: '16px' }} />
+                  255B M.G. Road, Kolkata 700018
+                </div>
+              </div>
+            </div>
+          </div>
+
+            </div>
+        )}
+        
+        {/* Line separator */}
+        {!isCollapsed && (
+          <div style={{ height: '1px', backgroundColor: '#E5E7EB', marginBottom: 24 }} />
+        )}
+        
+        {/* GR Information */}
+        {!isCollapsed && (
+        <div>
+          <h3 style={{ margin: 0, marginBottom: 16, fontFamily: 'Ubuntu Sans', fontWeight: 700, fontSize: 16, lineHeight: '100%', letterSpacing: 0, verticalAlign: 'middle' }}>GR Information</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', fontSize: 14, color: '#444' }}>
             
-            {/* Left Component - Insurer Information */}
-            <div className="claim-details-insurer-info">
-              <div className="claim-details-insurer-name">Reliance General Insurance Co Ltd</div>
-              <div className="claim-details-insurer-company">Jupiter International Ltd</div>
-              <div className="claim-details-insurer-type">Marine Cargo</div>
-            </div>
+            <InfoCell label="GR Owner" value="Dipak Krishna Maloo" />
+            <InfoCell label="GR No." value="IN11-1514-1545-0000" />
+            <InfoCell label="Closing Date" value="30/7/2025" />
+            <InfoCell label="Amount" value="₹ 250,000" >
+              {/* <div style={{ marginTop: 4, display: 'flex', gap: 8 }}>
+                <button title="Edit" style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#0d6efd' }}>✎</button>
+                <button title="Save" style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'green' }}>💾</button>
+            </div> */}
+            </InfoCell>
+            
+            <InfoCell label="Insured" value="Reliance General Insurance Co Ltd" />
+            <InfoCell label="Branch" value="Jupiter International Ltd" />
+            {/* <InfoCell label="Policy Type" value={<><span>Marin Cargo</span> <span style={{color: 'green', marginLeft: 4}}>✔</span></>} /> */}
+            <InfoCell label="Stage" value={<span style={{ backgroundColor: '#f8d7da', color: '#721c24', borderRadius: 16, padding: '2px 12px', fontWeight: '600' }}>Unassigned</span>} />
+            
+            <InfoCell label="NOL" value="Damage" />
+            <InfoCell label="COL" value="Collision" />
+            <InfoCell label="Insurer Office" value="Vasai, Mumbai" />
+            <InfoCell label="Broker Office" value="Navagam, Mumbai" />
+            
+            <InfoCell label="Insurer Claim No." value="66466/912656/3589" />
+            <InfoCell label="Broker Claim No." value="996666357900001" />
+            <InfoCell label="Policy Department" value="--" />
+            <InfoCell label="Pipeline" value="Standard" />
+            
           </div>
         </div>
+        )}
+        
       </div>
 
       {/* Progress Timeline */}
@@ -394,32 +573,6 @@ const ClaimDetailsPage = () => {
         steps={currentSteps}
         onStageClick={navigateToStage}
       />
-
-      {/* Tabs Section - Below Timeline - HIDDEN */}
-      {/* <div className="flex justify-end mb-6">
-        <div className="claim-details-tab-container-fixed flex border border-blue-600 rounded-lg overflow-hidden">
-          <button
-            onClick={() => navigateToTab('single-pager')}
-            className={`claim-details-single-pager-tab-btn font-semibold text-sm transition-colors px-3 py-2 ${
-              activeTab === 'single-pager'
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-blue-600 hover:bg-gray-50'
-            }`}
-          >
-            <span className="claim-details-single-pager-tab-label">Single Pager</span>
-          </button>
-          <button
-            onClick={() => navigateToTab('activity-timeline')}
-            className={`claim-details-activity-timeline-tab-btn font-semibold text-sm transition-colors px-3 py-2 ${
-              activeTab === 'activity-timeline'
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-blue-600 hover:bg-gray-50'
-            }`}
-          >
-            <span className="claim-details-activity-timeline-tab-label">Activity Timeline</span>
-          </button>
-        </div>
-      </div> */}
 
       {/* ILA Template Selection */}
       {currentStage === 'ila-process' && (
@@ -547,10 +700,6 @@ const ClaimDetailsPage = () => {
                           <span className="surveyor-distance-text">{s.distance}</span>
                           <span className="surveyor-location-text">{s.location}</span>
                         </div>
-                        {/* <div className="surveyor-fee min-w-[80px] flex flex-col items-start">
-                          <span className="surveyor-fee-text text-sm text-gray-600">Fee</span>
-                          <span className="surveyor-fee-amount font-semibold text-sm text-gray-800">{s.fee}</span>
-                        </div> */}
                       </div>
                       <button 
                         className="surveyor-assign-btn"
@@ -648,38 +797,10 @@ const ClaimDetailsPage = () => {
       {currentStage === 'jir' && (
         <JIRComponent />
       )}
+
 {currentStage === 'ila-form' && (
         <ILAForm />
       )}
-
-
-      {/* Appointment Stage - Now empty since Assign Surveyor moved to Surveyor stage */}
-      {/* {currentStage === 'appointment' && (
-        <div className="bg-white rounded-xl shadow p-8 mb-6 w-full">
-          <div className="text-center">
-            <h2 className="text-gray-700 text-left mb-4" style={{ fontFamily: 'Ubuntu Sans', fontWeight: 600, fontStyle: 'normal', fontSize: '18px', lineHeight: '30px', letterSpacing: '0%' }}>Assignment Stage</h2>
-            <p className="text-gray-500">Assignment stage content will be implemented here.</p>
-          </div>
-        </div>
-      )} */}
-
-      {/* Single Pager Content - Hidden for now */}
-      {/* {currentStage === 'surveyor' && activeTab === 'single-pager' && (
-        <div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            // ... Surveyor and JIR cards content
-          </div>
-          
-          <div className="flex justify-center">
-            <button 
-              className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
-              onClick={() => handleSubmit('surveyor')}
-            >
-              Next Stage
-            </button>
-          </div>
-        </div>
-      )} */}
 
       {/* Assign Surveyor Modal */}
       {showAssignSurveyor && (

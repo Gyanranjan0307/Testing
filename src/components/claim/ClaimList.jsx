@@ -295,7 +295,7 @@ const ClaimList = () => {
             <span className="claim-table-create-button-text">Create</span>
           </button>
           <button
-            className="claim-table-filter-button bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 flex items-center gap-3 font-medium text-sm"
+            className="claim-table-filter-button bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200 font-medium flex items-center gap-2 text-sm"
             onClick={() => setShowFilterPanel(!showFilterPanel)}
           >
             <svg className="claim-table-filter-button-icon" width="11" height="12" viewBox="0 0 11 12" fill="none" xmlns="http://www.w3.org/2000/svg">

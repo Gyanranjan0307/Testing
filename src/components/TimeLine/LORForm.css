@@ -5,7 +5,7 @@
 @layer components {
   /* Status Buttons */
   .lor-status-buttons {
-    @apply flex gap-2;
+    @apply flex relative;
   }
 
   .lor-status-btn {
@@ -46,6 +46,29 @@
 
   .lor-status-btn.lor-status-waived:hover {
     @apply bg-red-600;
+  }
+
+  /* Pending Button Specific Styling */
+  .lor-status-btn.lor-status-pending {
+    @apply w-[82px] h-[36px] opacity-100 rounded-l-md border border-solid pt-2 pr-[15px] pb-2 pl-[15px] gap-2;
+  }
+
+  /* Partial Button Specific Styling */
+  .lor-status-btn.lor-status-partial {
+    @apply w-[71px] h-[36px] opacity-100 border border-solid pt-2 pr-[15px] pb-2 pl-[15px] gap-2;
+    left: 81px;
+  }
+
+  /* Received Button Specific Styling */
+  .lor-status-btn.lor-status-received {
+    @apply w-[87px] h-[36px] opacity-100 border border-solid pt-2 pr-[15px] pb-2 pl-[15px] gap-2;
+    left: 151px;
+  }
+
+  /* Waived Button Specific Styling */
+  .lor-status-btn.lor-status-waived {
+    @apply w-[76px] h-[36px] opacity-100 rounded-r-md border border-solid pt-2 pr-[15px] pb-2 pl-[15px] gap-2;
+    left: 238px;
   }
 
   /* Document Toggle */
